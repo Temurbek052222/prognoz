@@ -4,6 +4,8 @@
 //   node tools/mix.js <video.mp4> <chiqish.mp4> --music assets/music/wedding-nasheed.mp3
 //        [--music-start 0] [--voice ovoz.wav]
 const { execFileSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
 
 const [video, out] = process.argv.slice(2);
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i === -1 ? d : process.argv[i + 1]; };
@@ -30,6 +32,7 @@ if (voice) {
     `afade=t=in:d=0.5,afade=t=out:st=${fadeOut}:d=1.8,loudnorm=I=-14:TP=-1.5:LRA=11[a]`;
 }
 
+fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', filter,
   '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
   '-t', String(dur), '-movflags', '+faststart', out]);
