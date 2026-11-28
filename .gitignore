@@ -1,0 +1,6 @@
+# Katta va qayta yaratiladigan fayllar
+out/
+build/
+node_modules/
+*.part
+cache/

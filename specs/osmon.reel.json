@@ -1,0 +1,40 @@
+{
+  "design": "osmon",
+  "raw": "out/raw/osmon.mp4",
+  "music": "assets/music/wedding-nasheed.mp3",
+  "segments": [[0.0, 2.9], [2.9, 11.5], [51.5, 55.0], [64.0, 74.5]],
+  "captions": [
+    { "t0": 0.0, "pos": "bottom",
+      "text": "Mehmonlaringiz buni ochganda<br>nima bo‘lishini ko‘ring 👇",
+      "say": "Mehmonlaringiz buni ochganda nima bo‘lishini ko‘ring." },
+    { "t0": 3.85, "pos": "bottom",
+      "text": "Ismlaringiz yulduzlardan chiziladi ✨",
+      "say": "Ismlaringiz osmonda yulduzlardan chiziladi." },
+    { "t0": 7.55, "pos": "bottom",
+      "text": "Mehmonlarga bitta havola yuborasiz",
+      "say": "Mehmonlarga esa bitta havola yuborasiz." },
+    { "t0": 11.6, "pos": "top",
+      "text": "Taklif — oilangiz nomidan 💌",
+      "say": "Taklif oilangiz nomidan yoziladi." },
+    { "t0": 15.1, "t1": 18.5, "pos": "bottom",
+      "text": "To‘y kechasining haqiqiy osmoni 🌙",
+      "say": "To‘y kechasining haqiqiy yulduzli osmoni." }
+  ],
+  "end": {
+    "dur": 7.0,
+    "brand": "Taklifim",
+    "tag": "🌌 YULDUZLI OSMON",
+    "big": "Shu dizaynda<br>bepul yaratib ko‘ring",
+    "sub": "2–3 daqiqa · avval bepul ko‘rasiz,<br>yoqsa to‘laysiz",
+    "cta": "Telegram: @taklifimuz_bot",
+    "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Shu dizaynda bepul yaratib ko‘ring — yoqsa, to‘laysiz. Telegram’da: taklifimuz bot."
+  },
+  "theme": {
+    "cap-bg": "rgba(9,12,34,.74)",
+    "cap-border": "rgba(216,178,110,.55)",
+    "end-bg": "rgba(8,11,30,.94)",
+    "accent": "#D8B26E",
+    "accent-ink": "#1A1530"
+  }
+}
