@@ -1,0 +1,21 @@
+{
+  "step": "7-qadam · Mehmonlar javobi",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "link" } ],
+  "beats": [
+    { "say": "Mehmonlardan kim keladi, kim kelmaydi — buni qayerdan bilasiz?",
+      "cap": "Kim keladi — qayerdan bilaman? 🤔" },
+    { "say": "Pastdagi menyudan «Mening taklifnomalarim»ni bosasiz.",
+      "cap": "«📂 Mening taklifnomalarim» ni bosing",
+      "actions": [ { "at": 2.3, "tap": "kb:📂 Mening taklifnomalarim" }, { "at": 2.6, "user": "📂 Mening taklifnomalarim" }, { "at": 3.2, "bot": "my" } ] },
+    { "say": "Keyin «Javoblar»ni bosasiz.",
+      "cap": "«📊 Javoblar» ni bosing",
+      "actions": [ { "at": 1.0, "tap": "📊 Javoblar" }, { "at": 1.6, "bot": "answers" } ] },
+    { "say": "Mana: nechta mehmon keladi, jami necha kishi, hatto tilaklari ham — hammasi telefoningizda.",
+      "cap": "Necha kishi keladi — hammasi telefonda 📊" },
+    { "say": "Mehmon esa saytning o‘zida «Kelaman» yoki «Kela olmayman» deb bosadi, xolos.",
+      "cap": "Mehmon saytda «Kelaman» ni bosadi ✅" }
+  ],
+  "end": { "big": "To‘yga kim kelishini<br>oldindan biling", "sub": "javoblar va kishilar soni ·<br>hammasi botda", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot." }
+}

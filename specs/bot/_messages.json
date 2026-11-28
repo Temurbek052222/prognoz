@@ -1,0 +1,187 @@
+{
+  "welcome": {
+    "text": "Assalomu alaykum! 🌸 To‘y yoki tug‘ilgan kun uchun onlayn taklifnoma — musiqa, sana, xarita va mehmonlar javobi bilan chiroyli sayt. ✨ Ismlar va sanani yozasiz — 2–3 daqiqada taklifnomangizni bepul ko‘rasiz. Yoqsa, to‘laysiz.",
+    "buttons": [
+      [
+        "✨ Bepul yaratib ko‘rish"
+      ],
+      [
+        "👀 Namunalar"
+      ]
+    ]
+  },
+  "type": {
+    "text": "Qanday taklifnoma kerak?",
+    "buttons": [
+      [
+        "💍 To‘y va marosimlar"
+      ],
+      [
+        "🎂 Tug‘ilgan kun"
+      ]
+    ]
+  },
+  "q1": {
+    "text": "📝 **Savol 1/8**\n\n🎨 Dizaynni tanlang. Har birining namunasini ochib ko‘rishingiz mumkin 👇",
+    "buttons": [
+      [
+        "💃 Our Story",
+        "🌿 Yashil bog‘"
+      ],
+      [
+        "🌸 Pushti bog‘",
+        "🌌 Yulduzli osmon"
+      ],
+      [
+        "🕊 Klassik",
+        "🪡 Suzani"
+      ],
+      [
+        "✈️ Bulutlar ustida",
+        "📖 3D sehrli kitob"
+      ],
+      [
+        "🎬 Kino uslubida"
+      ]
+    ]
+  },
+  "q2": {
+    "text": "📝 **Savol 2/8**\n\n🎉 Marosim turini tanlang:",
+    "buttons": [
+      [
+        "Nikoh to‘yi (kechki)"
+      ],
+      [
+        "Nikoh to‘yi (kunduzgi)"
+      ],
+      [
+        "Qiz uzatish",
+        "Nahorgi osh"
+      ],
+      [
+        "Fotiha to‘yi",
+        "Kelin salom"
+      ]
+    ]
+  },
+  "q3": {
+    "text": "📝 **Savol 3/8**\n\n🤵 Kuyovning ismini yozing:"
+  },
+  "q4": {
+    "text": "📝 **Savol 4/8**\n\n👰 Kelinning ismini yozing:"
+  },
+  "q5": {
+    "text": "📝 **Savol 5/8**\n\n📅 To‘y sanasini yozing.\nMasalan: 16.11.2026"
+  },
+  "q6": {
+    "text": "📝 **Savol 6/8**\n\n🕰 Boshlanish vaqtini tanlang yoki yozing:",
+    "buttons": [
+      [
+        "17:00",
+        "18:00",
+        "19:00"
+      ]
+    ]
+  },
+  "q7": {
+    "text": "📝 **Savol 7/8**\n\n🏛 To‘yxona nomini yozing.\nMasalan: Bahor to‘yxonasi"
+  },
+  "q8": {
+    "text": "📝 **Savol 8/8**\n\n📍 Manzilni yozing.\nMasalan: Toshkent shahri, Chilonzor tumani"
+  },
+  "ready": {
+    "text": "🎉 **Taklifnomangiz tayyor!**\n\n🎨 Dizayn: Yulduzli osmon\n💍 Nikoh to‘yi (kechki)\n🤵👰 Jasur & Madina\n📅 16.05.2027 · 18:00\n🏛 Bahor to‘yxonasi\n📍 Toshkent shahri, Chilonzor tumani\n🎵 Musiqa: Wedding Nasheed\n💰 Narx: 70 000 so‘m",
+    "buttons": [
+      [
+        "👀 Ko‘rib chiqish"
+      ],
+      [
+        "✏️ O‘zgartirish",
+        "💳 To‘lov qilish"
+      ]
+    ]
+  },
+  "edit": {
+    "text": "✏️ Nimani o‘zgartiramiz?",
+    "buttons": [
+      [
+        "🎨 Dizayn",
+        "🎉 Marosim"
+      ],
+      [
+        "🤵 Kuyov ismi",
+        "👰 Kelin ismi"
+      ],
+      [
+        "📅 Sana",
+        "🕰 Vaqt"
+      ],
+      [
+        "🏛 To‘yxona",
+        "📍 Manzil"
+      ],
+      [
+        "🗺 Xarita",
+        "💌 Kimning nomidan"
+      ],
+      [
+        "🗓 To‘y dasturi",
+        "👗 Kiyinish uslubi"
+      ],
+      [
+        "🎵 Musiqa"
+      ]
+    ]
+  },
+  "pay": {
+    "text": "💳 **To‘lov**\n\nSumma: **70 000 so‘m**\nKarta: •••• •••• •••• ••••\n\nPulni kartaga o‘tkazing va **chek rasmini (skrinshot)** shu yerga yuboring 📸"
+  },
+  "receipt_ok": {
+    "text": "🧾 Chek qabul qilindi! Tekshirib, tez orada tasdiqlaymiz. Odatda bu bir necha daqiqa oladi."
+  },
+  "paid": {
+    "text": "✅ To‘lovingiz tasdiqlandi! Saytingiz tayyorlanmoqda — 1–2 daqiqada havolani yuboramiz 🎉"
+  },
+  "link": {
+    "text": "🎉 **Saytingiz tayyor!**\n\n👉 [[jasur-madina.documen.uz]]\n\nHavolani mehmonlarga yuboring 💌",
+    "preview": {
+      "title": "Jasur & Madina — Taklifnoma",
+      "desc": "To‘yimizga marhamat! 16-may, 18:00"
+    }
+  },
+  "my": {
+    "text": "📂 **Mening taklifnomalarim**\n\n🌌 Jasur & Madina · 16.05.2027",
+    "buttons": [
+      [
+        "🌐 Ochish",
+        "✏️ O‘zgartirish"
+      ],
+      [
+        "📊 Javoblar"
+      ],
+      [
+        "🎬 Instagram uchun video"
+      ]
+    ]
+  },
+  "answers": {
+    "text": "📊 **Javoblar**\n\n✅ Keladi: 48 ta javob (112 kishi)\n❌ Kela olmaydi: 6 ta\n\n💬 Oxirgi tilaklar:\n«Baxtli bo‘linglar!» — Sardor\n«Muborak bo‘lsin!» — Laylo"
+  },
+  "resume": {
+    "text": "⏳ Taklifnomangiz yarim yo‘lda qoldi. To‘xtagan joyingizdan davom ettiramizmi?",
+    "buttons": [
+      [
+        "▶️ Davom ettirish"
+      ]
+    ]
+  },
+  "edit_date": {
+    "text": "📅 Yangi sanani yozing.\nMasalan: 16.11.2026"
+  },
+  "edit_ok": {
+    "text": "✅ Sana o‘zgartirildi: 23.05.2027"
+  },
+  "map_ok": {
+    "text": "🗺 Xarita saqlandi! Endi mehmonlar to‘yxonani xaritada aniq ko‘radi."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "step": "4-qadam · O‘zgartirish",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "ready" } ],
+  "beats": [
+    { "say": "Ismni xato yozib qo‘ydingizmi yoki sana o‘zgardimi? Hech qisi yo‘q!",
+      "cap": "Xato yozib qo‘ydingizmi? 😅" },
+    { "say": "«O‘zgartirish» tugmasini bosasiz-da, nimani tuzatish kerakligini tanlaysiz.",
+      "cap": "«✏️ O‘zgartirish» ni bosing",
+      "actions": [ { "at": 1.9, "tap": "✏️ O‘zgartirish" }, { "at": 2.5, "bot": "edit" } ] },
+    { "say": "Masalan, sanani bosib, yangisini yozasiz. Bo‘ldi, tuzatildi!",
+      "cap": "Masalan: 📅 Sana → yangisini yozing",
+      "actions": [ { "at": 1.0, "tap": "📅 Sana" }, { "at": 1.6, "bot": "edit_date" }, { "at": 2.2, "type": "23.05.2027" }, { "at": 3.7, "bot": "edit_ok" } ] },
+    { "say": "Xaritani ham to‘g‘rilab qo‘ying: qisqich belgisini bosib, joylashuvni yuborsangiz, mehmonlar to‘yxonani adashmay topadi.",
+      "cap": "📎 → «Joylashuv» — mehmon adashmaydi 📍",
+      "actions": [ { "at": 3.2, "tap": "CLIP" }, { "at": 4.2, "loc": true }, { "at": 5.0, "bot": "map_ok" } ] },
+    { "say": "To‘lovdan keyin ham o‘zgartirsa bo‘ladi — taxminan bir daqiqada saytda yangilanadi.",
+      "cap": "To‘lovdan keyin ham — 1 daqiqada yangilanadi ⏱" }
+  ],
+  "end": { "big": "Qayta chop etish<br>shart emas", "sub": "Sana yoki manzil o‘zgarsa —<br>botda 1 daqiqada tuzatasiz", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot." }
+}

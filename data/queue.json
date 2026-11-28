@@ -1,0 +1,50 @@
+[
+  {
+    "name": "bot-01-start",
+    "kind": "bot",
+    "spec": "specs/bot/01-start.json",
+    "caption": "captions/bot-01-start.txt"
+  },
+  {
+    "name": "bot-02-questions",
+    "kind": "bot",
+    "spec": "specs/bot/02-questions.json",
+    "caption": "captions/bot-02-questions.txt"
+  },
+  {
+    "name": "bot-03-preview",
+    "kind": "bot",
+    "spec": "specs/bot/03-preview.json",
+    "caption": "captions/bot-03-preview.txt"
+  },
+  {
+    "name": "bot-05-payment",
+    "kind": "bot",
+    "spec": "specs/bot/05-payment.json",
+    "caption": "captions/bot-05-payment.txt"
+  },
+  {
+    "name": "bot-04-edit",
+    "kind": "bot",
+    "spec": "specs/bot/04-edit.json",
+    "caption": "captions/bot-04-edit.txt"
+  },
+  {
+    "name": "bot-06-share",
+    "kind": "bot",
+    "spec": "specs/bot/06-share.json",
+    "caption": "captions/bot-06-share.txt"
+  },
+  {
+    "name": "bot-07-answers",
+    "kind": "bot",
+    "spec": "specs/bot/07-answers.json",
+    "caption": "captions/bot-07-answers.txt"
+  },
+  {
+    "name": "bot-08-resume",
+    "kind": "bot",
+    "spec": "specs/bot/08-resume.json",
+    "caption": "captions/bot-08-resume.txt"
+  }
+]

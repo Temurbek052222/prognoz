@@ -1,0 +1,22 @@
+{
+  "step": "6-qadam · Mehmonlarga yuborish",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "paid" }, { "bot": "link" } ],
+  "beats": [
+    { "say": "Saytingiz tayyor bo‘ldi — endi mehmonlarga qanday yuborasiz?",
+      "cap": "Mehmonlarga qanday yuboraman? 💌" },
+    { "say": "Havolani nusxalaysiz-da, Telegram, WhatsApp, Instagram yoki SMS orqali tashlaysiz.",
+      "cap": "Havolani nusxalang → istalgan joyga yuboring",
+      "actions": [ { "at": 1.2, "tap": "LINK" }, { "at": 1.6, "toast": "Havola nusxalandi" } ] },
+    { "say": "Telegram’da havola rasm va sarlavha bilan chiroyli bo‘lib chiqadi.",
+      "cap": "Telegram’da chiroyli ko‘rinishda chiqadi ✨" },
+    { "say": "Mehmon havolani ochadi — mana bunday sayt chiqadi!",
+      "cap": "Mehmon ochadi — mana bunday! 👇",
+      "actions": [ { "at": 1.4, "tap": "LINK" },
+                   { "at": 1.8, "block": false, "site": { "raw": "out/raw/osmon.mp4", "from": 1.8, "dur": 8.5, "domain": "jasur-madina.documen.uz", "stamp": false } } ] },
+    { "say": "Uzoqdagi qarindoshlarga ham bir soniyada yetib boradi. Chop etish ham, tarqatish ham yo‘q!",
+      "cap": "Uzoqdagilarga ham — bir soniyada 🚀" }
+  ],
+  "end": { "big": "Bitta havola —<br>hamma mehmonga", "sub": "Telegram · WhatsApp ·<br>Instagram · SMS", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot." }
+}

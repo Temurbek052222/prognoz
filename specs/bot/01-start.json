@@ -1,0 +1,28 @@
+{
+  "step": "1-qadam · Botni ochish",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]],
+  "beats": [
+    { "say": "Taklifim botiga kirdingizu, nima qilishni bilmay turibsizmi?",
+      "cap": "Botga kirdingiz… endi nima? 🤔" },
+    { "say": "Hech qiyin joyi yo‘q! Pastdagi «Start» tugmasini bosasiz.",
+      "cap": "Pastdagi <b>START</b> ni bosing 👇",
+      "actions": [ { "at": 2.3, "tap": "START" }, { "at": 2.55, "user": "/start" }, { "at": 3.2, "bot": "welcome" }, { "at": 3.3, "keyboard": true } ] },
+    { "say": "Bot salom beradi. Shu yerda «Bepul yaratib ko‘rish» tugmasini bosasiz.",
+      "cap": "«✨ Bepul yaratib ko‘rish» ni bosing",
+      "actions": [ { "at": 3.0, "tap": "✨ Bepul yaratib ko‘rish" }, { "at": 3.6, "bot": "type" } ] },
+    { "say": "To‘y qilyapsizmi yoki tug‘ilgan kunmi — keraklisini tanlaysiz.",
+      "cap": "To‘y yoki tug‘ilgan kun — tanlang",
+      "actions": [ { "at": 2.5, "tap": "💍 To‘y va marosimlar" }, { "at": 3.1, "bot": "q1" } ] },
+    { "say": "Bo‘ldi, savollar boshlandi! Hammasi ikki-uch daqiqalik ish.",
+      "cap": "Savollar boshlandi — 2–3 daqiqa ⏱" },
+    { "say": "Eng zo‘ri — hozir hech qanday pul so‘ralmaydi. Avval taklifnomangizni ko‘rasiz, yoqsa keyin to‘laysiz.",
+      "cap": "Avval <b>bepul</b> ko‘rasiz —<br>yoqsa to‘laysiz ✅" }
+  ],
+  "end": {
+    "big": "Hoziroq bepul<br>sinab ko‘ring",
+    "sub": "2–3 daqiqa · avval bepul ko‘rasiz,<br>yoqsa to‘laysiz",
+    "cta": "Telegram: @taklifimuz_bot",
+    "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot."
+  }
+}

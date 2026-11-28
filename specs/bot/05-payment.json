@@ -1,0 +1,23 @@
+{
+  "step": "5-qadam · To‘lov",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "ready" } ],
+  "beats": [
+    { "say": "Taklifnoma yoqdimi? Endi qanday to‘lashni ko‘rsataman — hech qiyin joyi yo‘q.",
+      "cap": "Qanday to‘lanadi? 💳" },
+    { "say": "«To‘lov qilish» tugmasini bosasiz. Bot summa bilan karta raqamini yuboradi.",
+      "cap": "«💳 To‘lov qilish» ni bosing",
+      "actions": [ { "at": 1.8, "tap": "💳 To‘lov qilish" }, { "at": 2.4, "bot": "pay" } ] },
+    { "say": "Yetmish ming so‘mni shu kartaga o‘tkazasiz-da, chekni skrinshot qilib, shu botga tashlaysiz.",
+      "cap": "70 000 so‘m o‘tkazing → <b>chekni</b> yuboring 📸",
+      "actions": [ { "at": 3.6, "tap": "CLIP" }, { "at": 4.4, "photo": "receipt" }, { "at": 5.2, "bot": "receipt_ok" } ] },
+    { "say": "Admin chekni tekshiradi — odatda bir necha daqiqada tasdiqlaydi.",
+      "cap": "Admin odatda bir necha daqiqada tasdiqlaydi ⏳",
+      "actions": [ { "at": 2.4, "bot": "paid" } ] },
+    { "say": "Bir-ikki daqiqadan keyin saytingiz havolasi keladi. «Namuna» yozuvi ham olib tashlanadi.",
+      "cap": "Havola keladi — «NAMUNA» yo‘qoladi 🎉",
+      "actions": [ { "at": 1.6, "bot": "link" } ] }
+  ],
+  "end": { "big": "Bor-yo‘g‘i<br>70 000 so‘m", "sub": "avval bepul ko‘rasiz,<br>yoqsa to‘laysiz", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot." }
+}

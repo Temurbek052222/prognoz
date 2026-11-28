@@ -1,0 +1,19 @@
+{
+  "step": "Maslahat · Davom ettirish",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "q2" }, { "bot": "q3" } ],
+  "beats": [
+    { "say": "Savollar o‘rtasida chiqib ketdingizmi? Hech gap emas!",
+      "cap": "Yarmida chiqib ketdingizmi? 😅" },
+    { "say": "Bot keyinroq o‘zi eslatadi. «Davom ettirish»ni bossangiz, to‘xtagan joyingizdan davom etasiz.",
+      "cap": "«▶️ Davom ettirish» — to‘xtagan joydan",
+      "actions": [ { "at": 0.8, "bot": "resume" }, { "at": 4.4, "tap": "▶️ Davom ettirish" }, { "at": 5.0, "bot": "q3" } ] },
+    { "say": "To‘lanmagan taklifnoma o‘n kungacha saqlanadi — shoshilmasdan, bemalol to‘ldiravering.",
+      "cap": "Qoralama <b>10 kun</b> saqlanadi 🗓",
+      "actions": [ { "at": 1.2, "type": "Jasur" }, { "at": 2.6, "bot": "q4" } ] },
+    { "say": "Bir vaqtda uchtagacha taklifnoma ochsangiz ham bo‘ladi.",
+      "cap": "Bir vaqtda 3 tagacha taklifnoma 📂" }
+  ],
+  "end": { "big": "Shoshilmay,<br>bemalol to‘ldiring", "sub": "2–3 daqiqa · avval bepul ko‘rasiz,<br>yoqsa to‘laysiz", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot." }
+}

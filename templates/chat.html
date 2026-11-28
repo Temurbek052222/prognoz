@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Bot qo'llanma reeli</title>
+<style>
+  @font-face { font-family: 'Cormorant'; src: url('../../fonts/Cormorant-700.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Mont'; src: url('../../fonts/Montserrat-500.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Mont'; src: url('../../fonts/Montserrat-600.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Mont'; src: url('../../fonts/Montserrat-700.ttf'); font-weight: 700; }
+  :root { --gold: #B08D57; --gold-light: #D9C094; --ink: #2A211B; --muted: #7A6A5A; --blue: #3A8DDE; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-numeric: lining-nums; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    position: relative; font-family: 'Mont', 'Noto Color Emoji', sans-serif; color: var(--ink);
+    background:
+      radial-gradient(900px 700px at 0% 0%, #F2DCD3 0%, transparent 60%),
+      radial-gradient(900px 800px at 100% 100%, #EEDFC6 0%, transparent 60%),
+      #FBF6EE;
+  }
+
+  /* Tepa: qadam va subtitr */
+  #step { position: absolute; top: 104px; left: 0; right: 0; display: flex; justify-content: center; }
+  #step span { background: var(--ink); color: #FBF6EE; border-radius: 999px; padding: 12px 30px; font-weight: 600; font-size: 30px; }
+  #caps { position: absolute; top: 166px; left: 40px; right: 40px; height: 150px; }
+  .cap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+    font-weight: 700; font-size: 50px; line-height: 1.18; opacity: 0; }
+
+  /* Telefon */
+  #phone { position: absolute; left: 220px; top: 328px; width: 640px; height: 1292px; background: #1E1A17;
+    border-radius: 80px; padding: 16px; box-shadow: 0 50px 90px rgba(70,45,20,.28), inset 0 0 0 3px #3A342F; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 66px; overflow: hidden; background: #fff;
+    font-family: 'Inter', 'Noto Color Emoji', sans-serif; }
+  .island { position: absolute; top: 14px; left: 50%; margin-left: -62px; width: 124px; height: 36px; border-radius: 18px; background: #1E1A17; z-index: 20; }
+  .sbar { position: relative; z-index: 5; height: 54px; display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 48px 0; font-weight: 600; font-size: 22px; color: #000; background: #fff; }
+  .hdr { position: relative; z-index: 5; height: 90px; display: flex; align-items: center; gap: 14px; padding: 0 18px;
+    border-bottom: 1px solid #e4e4e4; background: #fff; }
+  .back { font-size: 44px; color: var(--blue); width: 26px; line-height: 1; margin-top: -6px; }
+  .ava { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    display: grid; place-items: center; color: #fff; font-family: 'Cormorant'; font-weight: 700; font-size: 36px; }
+  .nm b { display: block; font-size: 27px; color: #111; }
+  .nm i { font-style: normal; font-size: 20px; color: #8a8a8a; }
+  .nm i.typing { color: var(--blue); }
+
+  #chat { position: absolute; left: 0; right: 0; top: 144px; overflow: hidden;
+    background: linear-gradient(165deg, #DDE8D2 0%, #CADCBF 100%); }
+  #msgs { position: absolute; left: 0; right: 0; top: 0; padding: 0 14px; }
+  .m { display: flex; flex-direction: column; padding-bottom: 10px; }
+  .m.bot { align-items: flex-start; }
+  .m.user, .m.photo { align-items: flex-end; }
+  .b { max-width: 86%; padding: 11px 15px 9px; border-radius: 22px; font-size: 25px; line-height: 1.32; color: #111;
+    white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+  .bot .b { background: #fff; border-bottom-left-radius: 6px; }
+  .user .b { background: #E3F8CF; border-bottom-right-radius: 6px; }
+  .tm { font-size: 15px; color: #9aa4a8; float: right; margin: 12px 0 0 12px; }
+  .user .tm { color: #5DAA5A; }
+  .b a { color: #2A7BD5; text-decoration: underline; }
+  .kbd { width: 86%; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .kbd .row { display: flex; gap: 6px; }
+  .k { flex: 1; min-height: 60px; padding: 6px 8px; border-radius: 14px; background: rgba(58,88,58,.34); color: #fff;
+    display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; font-size: 22px; line-height: 1.2; }
+  .k.hit, .rk.hit { filter: brightness(.75); }
+  .pv { margin-top: 8px; border-left: 4px solid var(--blue); padding: 2px 0 2px 10px; font-size: 21px; line-height: 1.3; }
+  .pv b { color: var(--blue); display: block; }
+  .receipt { width: 330px; background: #fff; border-radius: 16px; padding: 18px 20px; font-size: 21px; line-height: 1.5;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15); border: 3px solid #E3F8CF; }
+  .receipt b { display: block; font-size: 22px; margin-bottom: 6px; }
+  .receipt .ok { color: #2E9B4E; font-weight: 700; }
+  .receipt .ln { height: 8px; border-radius: 4px; background: #eee; margin: 8px 0; }
+
+  .loc { width: 320px; background: #E3F8CF; border-radius: 20px; padding: 6px; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+  .loc .map { height: 170px; border-radius: 16px; position: relative; overflow: hidden;
+    background: linear-gradient(90deg, transparent 46%, #fff 46%, #fff 52%, transparent 52%),
+                linear-gradient(0deg, transparent 58%, #fff 58%, #fff 63%, transparent 63%),
+                linear-gradient(35deg, transparent 30%, #f4f0e6 30%, #f4f0e6 34%, transparent 34%), #E8E2D2; }
+  .loc .map::after { content: '📍'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -80%); font-size: 46px; }
+  .loc span { display: block; padding: 8px 10px 4px; font-size: 22px; color: #111; }
+  #toast { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); background: rgba(30,30,30,.88); color: #fff;
+    border-radius: 999px; padding: 14px 28px; font-size: 22px; z-index: 7; opacity: 0; white-space: nowrap; }
+  #bottom { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; z-index: 4; }
+  #startbar, #input { height: 88px; border-top: 1px solid #e4e4e4; display: flex; align-items: center; }
+  #startbar { justify-content: center; color: var(--blue); font-weight: 700; font-size: 27px; letter-spacing: 2px; }
+  #input { gap: 14px; padding: 0 16px 0 20px; }
+  #input .clip { font-size: 30px; color: #9a9a9a; transform: rotate(45deg); }
+  #input .f { flex: 1; font-size: 25px; color: #a0a0a0; white-space: nowrap; overflow: hidden; }
+  #input .f.on { color: #111; }
+  #send { width: 54px; height: 54px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; opacity: .25; }
+  #rkb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 10px 18px; background: #EFEFF2; overflow: hidden; }
+  .rk { background: #fff; border-radius: 12px; height: 64px; display: flex; align-items: center; justify-content: center;
+    font-size: 21px; font-weight: 500; color: #222; box-shadow: 0 1px 1px rgba(0,0,0,.15); text-align: center; padding: 0 6px; }
+
+  /* Brauzerda ochilgan sayt */
+  #site { position: absolute; left: 0; right: 0; top: 54px; bottom: 0; z-index: 8; background: #000; opacity: 0; }
+  #site .bar { position: absolute; left: 0; right: 0; top: 0; height: 66px; background: #fff; display: flex; align-items: center;
+    gap: 16px; padding: 0 22px; font-size: 21px; color: #333; border-bottom: 1px solid #ddd; }
+  #site .bar .x { font-size: 28px; color: #555; }
+  #site .bar .dom { font-weight: 600; }
+  #site img { position: absolute; top: 66px; left: 0; width: 100%; height: calc(100% - 66px); object-fit: cover; }
+  #stamp { position: absolute; top: 120px; right: -70px; transform: rotate(35deg); background: rgba(200,40,40,.85); color: #fff;
+    font-weight: 800; font-size: 30px; letter-spacing: 6px; padding: 10px 90px; font-family: 'Inter', sans-serif; }
+
+  .touch { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; z-index: 30;
+    background: rgba(255,255,255,.45); border: 4px solid rgba(42,33,27,.45); opacity: 0; pointer-events: none; }
+
+  /* Yakuniy karta */
+  #end { position: absolute; inset: 0; background: rgba(251,246,238,.97); opacity: 0; z-index: 40;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 50px 160px; }
+  .brand { font-family: 'Cormorant'; font-weight: 700; font-size: 68px; color: var(--gold); }
+  .brand-sub { font-weight: 600; font-size: 24px; letter-spacing: 8px; color: var(--muted); margin-top: 2px; }
+  .big { font-family: 'Cormorant'; font-weight: 700; font-size: 112px; line-height: 1.02; margin-top: 90px; }
+  .sub { font-weight: 500; font-size: 42px; line-height: 1.4; color: var(--muted); margin-top: 34px; }
+  .cta { margin-top: 64px; background: var(--ink); color: #FBF6EE; border-radius: 999px; padding: 38px 70px;
+    font-weight: 700; font-size: 54px; box-shadow: 0 20px 44px rgba(42,33,27,.25); }
+  .alt { margin-top: 34px; font-weight: 500; font-size: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div id="step"><span id="stepText"></span></div>
+  <div id="caps"></div>
+
+  <div id="phone"><div class="screen">
+    <div class="island"></div>
+    <div class="sbar"><span>18:04</span><span>▂▄▆ 🔋</span></div>
+    <div class="hdr">
+      <div class="back">‹</div>
+      <div class="ava">T</div>
+      <div class="nm"><b>Taklifim</b><i id="sub">bot</i></div>
+    </div>
+    <div id="chat"><div id="msgs"></div></div>
+    <div id="bottom">
+      <div id="startbar">START</div>
+      <div id="input"><span class="clip">📎</span><span class="f" id="field">Xabar</span>
+        <div id="send"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 11.5L21 3l-6.5 18-3.2-7.3L3 11.5z" fill="#fff"/></svg></div></div>
+      <div id="rkb"></div>
+    </div>
+    <div id="toast"></div>
+    <div id="site"><div class="bar"><span class="x">✕</span><span class="dom" id="siteDom"></span></div><img id="siteImg" alt=""><div id="stamp">NAMUNA</div></div>
+  </div></div>
+  <div class="touch" id="touch"></div>
+
+  <div id="end">
+    <div class="brand">Taklifim</div>
+    <div class="brand-sub">ONLAYN TAKLIFNOMA</div>
+    <div class="big" id="eBig"></div>
+    <div class="sub" id="eSub"></div>
+    <div class="cta" id="eCta"></div>
+    <div class="alt" id="eAlt"></div>
+  </div>
+
+<script>
+/*SPEC*/
+(async () => {
+  const S = window.SPEC;
+  const T = S.duration * 1000;
+  const $ = s => document.querySelector(s);
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, '<a>$1</a>');
+
+  // --- Animatsiya yordamchilari (subtitr va yakuniy karta uchun) ---
+  const EASE = 'cubic-bezier(.22,.9,.24,1)';
+  function tl(el, frames) {
+    if (typeof el === 'string') el = $(el);
+    const kf = frames.map(([s, p, e]) => ({ ...p, offset: clamp(s * 1000 / T), easing: e || EASE }));
+    if (kf[0].offset > 0) kf.unshift({ ...frames[0][1], offset: 0, easing: 'linear' });
+    if (kf[kf.length - 1].offset < 1) kf.push({ ...frames[frames.length - 1][1], offset: 1 });
+    el.animate(kf, { duration: T, fill: 'both' }).pause();
+  }
+  const hid = y => ({ opacity: 0, transform: `translateY(${y}px)` });
+  const vis = { opacity: 1, transform: 'translateY(0px)' };
+  function show(el, tIn, tOut, dy = 30) {
+    const f = [[tIn, hid(dy)], [tIn + 0.35, vis]];
+    if (tOut != null) f.push([tOut - 0.2, vis], [tOut, hid(-dy / 2)]);
+    tl(el, f);
+  }
+
+  $('#stepText').textContent = S.step;
+  for (const c of S.captions) {
+    const d = document.createElement('div');
+    d.className = 'cap'; d.innerHTML = `<div>${c.text}</div>`;
+    $('#caps').appendChild(d);
+    show(d, c.t0, c.t1);
+  }
+  const E = S.end, e0 = E.t;
+  $('#eBig').innerHTML = E.big; $('#eSub').innerHTML = E.sub; $('#eCta').textContent = E.cta; $('#eAlt').textContent = E.alt;
+  tl('#end', [[e0, { opacity: 0 }], [e0 + 0.4, { opacity: 1 }]]);
+  show('.brand', e0 + 0.1); show('.brand-sub', e0 + 0.15); show('.big', e0 + 0.3); show('.sub', e0 + 0.55);
+  tl('.cta', [[e0 + 0.8, { opacity: 0, transform: 'scale(.9)' }], [e0 + 1.2, { opacity: 1, transform: 'scale(1)' }],
+    [e0 + 1.8, { opacity: 1, transform: 'scale(1.05)' }], [e0 + 2.4, { opacity: 1, transform: 'scale(1)' }],
+    [e0 + 3.0, { opacity: 1, transform: 'scale(1.05)' }], [e0 + 3.6, { opacity: 1, transform: 'scale(1)' }]]);
+  show('.alt', e0 + 1.0);
+
+  // --- Suhbat xabarlarini yaratish ---
+  const msgsEl = $('#msgs');
+  const M = S.msgs.map(m => {
+    const el = document.createElement('div');
+    el.className = 'm ' + m.kind;
+    if (m.kind === 'loc') {
+      el.className = 'm user';
+      el.innerHTML = `<div class="loc"><div class="map"></div><span>📍 Joylashuv</span></div>`;
+    } else if (m.kind === 'photo') {
+      el.innerHTML = `<div class="receipt"><b>🧾 To‘lov cheki</b>Summa: <b style="display:inline">70 000 so‘m</b><div class="ln"></div><div class="ln" style="width:70%"></div><span class="ok">✓ O‘tkazildi</span></div>`;
+    } else {
+      let html = `<div class="b">${fmt(m.text)}`;
+      if (m.preview) html += `<div class="pv"><b>${esc(m.preview.title)}</b>${esc(m.preview.desc)}</div>`;
+      html += `<span class="tm">18:04${m.kind === 'user' ? ' ✓✓' : ''}</span></div>`;
+      if (m.buttons) html += `<div class="kbd">${m.buttons.map(r => `<div class="row">${r.map(k => `<div class="k" data-l="${esc(k)}">${esc(k)}</div>`).join('')}</div>`).join('')}</div>`;
+      el.innerHTML = html;
+    }
+    msgsEl.appendChild(el);
+    return { ...m, el };
+  });
+  if (S.keyboard) $('#rkb').innerHTML = S.keyboard.flat().map(k => `<div class="rk" data-l="${esc(k)}">${esc(k)}</div>`).join('');
+
+  await document.fonts.ready;
+  for (const m of M) m.h = m.el.offsetHeight;
+  const RKB_H = S.keyboard ? $('#rkb').scrollHeight : 0;
+  const SCREEN_H = $('.screen').clientHeight, CHAT_TOP = $('#chat').offsetTop, BAR_H = 88;
+
+  // Bosish nishonlari: tugma matni, START, SEND yoki "kb:..." (pastki menyu)
+  for (const tp of S.taps) {
+    if (tp.target === 'START') tp.el = $('#startbar');
+    else if (tp.target === 'SEND') tp.el = $('#send');
+    else if (tp.target === 'CLIP') tp.el = $('#input .clip');
+    else if (tp.target === 'LINK') { const m = M.filter(m => m.t <= tp.t && m.el.querySelector('a')).pop(); tp.el = m && m.el.querySelector('a'); }
+    else if (tp.target.startsWith('kb:')) tp.el = [...document.querySelectorAll('.rk')].find(e => e.dataset.l === tp.target.slice(3));
+    else {
+      const cand = M.filter(m => m.t <= tp.t).reverse();
+      for (const m of cand) { const k = [...m.el.querySelectorAll('.k')].find(e => e.dataset.l === tp.target); if (k) { tp.el = k; break; } }
+    }
+    if (!tp.el) throw new Error('Bosish nishoni topilmadi: ' + tp.target);
+  }
+
+  const img = $('#siteImg');
+  async function seek(ms) {
+    const t = ms / 1000;
+    for (const a of document.getAnimations()) a.currentTime = ms;
+
+    // Pastki panel: START yoki xabar maydoni, keyin menyu
+    const started = S.startTap == null || t >= S.startTap + 0.15;
+    $('#startbar').style.display = started ? 'none' : 'flex';
+    $('#input').style.display = started ? 'flex' : 'none';
+    const kp = S.keyboardFrom == null ? 0 : ease(clamp((t - S.keyboardFrom) / 0.3));
+    $('#rkb').style.height = (RKB_H * kp) + 'px';
+    $('#rkb').style.display = kp > 0 ? 'grid' : 'none';
+    const bottomH = BAR_H + RKB_H * kp;
+    const viewH = SCREEN_H - CHAT_TOP - bottomH;
+    $('#chat').style.height = viewH + 'px';
+
+    // Xabarlar: paydo bo'lish va pastga yopishgan aylantirish
+    let H = 0;
+    for (const m of M) {
+      const p = t >= m.t ? ease(clamp((t - m.t) / 0.28)) : 0;
+      m.el.style.opacity = p;
+      m.el.style.transform = `translateY(${(1 - p) * 16}px)`;
+      H += m.h * p;
+    }
+    msgsEl.style.transform = `translateY(${viewH - H - 6}px)`;
+
+    // "yozmoqda..." holati
+    const typingBot = M.some(m => m.kind === 'bot' && m.t > t && m.t - t < 0.7);
+    $('#sub').textContent = typingBot ? 'yozmoqda...' : 'bot';
+    $('#sub').className = typingBot ? 'typing' : '';
+
+    // Xabar yozish
+    const ty = S.typing.find(x => t >= x.t0 && t < x.t1 + 0.25);
+    const f = $('#field');
+    if (ty) {
+      const n = Math.min(ty.text.length, Math.ceil(ty.text.length * clamp((t - ty.t0) / (ty.t1 - ty.t0))));
+      f.textContent = ty.text.slice(0, n) + (Math.floor(t * 2.5) % 2 ? '|' : '');
+      f.className = 'f on'; $('#send').style.opacity = 1;
+    } else { f.textContent = 'Xabar'; f.className = 'f'; $('#send').style.opacity = .25; }
+
+    // Bosishlar
+    const touch = $('#touch');
+    touch.style.opacity = 0;
+    document.querySelectorAll('.hit').forEach(e => e.classList.remove('hit'));
+    for (const tp of S.taps) {
+      const d = t - tp.t;
+      if (d > -0.35 && d < 0.55) {
+        const r = tp.el.getBoundingClientRect();
+        touch.style.left = (r.left + r.width / 2) + 'px';
+        touch.style.top = (r.top + r.height / 2) + 'px';
+        const sc = d < 0 ? 1.5 - 0.5 * ease(clamp((d + 0.35) / 0.35)) : d < 0.12 ? 1 - 0.18 * (d / 0.12) : 0.82 + 0.7 * ((d - 0.12) / 0.43);
+        touch.style.opacity = d < 0 ? ease(clamp((d + 0.35) / 0.35)) : 1 - clamp((d - 0.12) / 0.43);
+        touch.style.transform = `scale(${sc})`;
+        if (d >= 0 && d < 0.35) tp.el.classList.add('hit');
+      }
+    }
+
+    // Bildirishnoma (masalan, "Havola nusxalandi")
+    const toast = $('#toast'), to = (S.toasts || []).find(x => t >= x.t && t < x.t + 1.8);
+    if (to) { toast.textContent = to.text; toast.style.opacity = Math.min(clamp((t - to.t) / 0.2), clamp((to.t + 1.8 - t) / 0.3)); }
+    else toast.style.opacity = 0;
+
+    // Sayt ko'rinishi
+    const st = S.sites.find(x => t >= x.t0 - 0.01 && t <= x.t1 + 0.3);
+    const site = $('#site');
+    if (st) {
+      site.style.opacity = t < st.t0 + 0.3 ? clamp((t - st.t0) / 0.3) : 1 - clamp((t - st.t1) / 0.3);
+      $('#siteDom').textContent = st.domain;
+      $('#stamp').style.display = st.stamp ? 'block' : 'none';
+      const i = Math.max(0, Math.min(st.frames.length - 1, Math.floor((t - st.t0) * 30)));
+      if (img.getAttribute('src') !== st.frames[i]) { img.src = st.frames[i]; await img.decode(); }
+    } else site.style.opacity = 0;
+  }
+
+  window.REEL_DURATION = T;
+  window.seek = seek;
+  await seek(0);
+  window.REEL_READY = true;
+})().catch(e => { document.title = 'XATO: ' + e.message; console.error(e); });
+</script>
+</body>
+</html>

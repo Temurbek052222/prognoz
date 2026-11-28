@@ -1,0 +1,19 @@
+{
+  "step": "3-qadam · Bepul ko‘rib chiqish",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "ready" } ],
+  "beats": [
+    { "say": "Savollarga javob berdingiz — endi nima qilasiz? Eng qiziq joyi shu yerda!",
+      "cap": "Taklifnoma tayyor… endi nima? 👀" },
+    { "say": "«Ko‘rib chiqish» tugmasini bosasiz — taklifnomangiz xuddi mehmon ko‘radigandek ochiladi.",
+      "cap": "«👀 Ko‘rib chiqish» ni bosing",
+      "actions": [ { "at": 2.4, "tap": "👀 Ko‘rib chiqish" },
+                   { "at": 2.8, "block": false, "site": { "raw": "out/raw/osmon.mp4", "from": 1.8, "dur": 13.5, "domain": "Taklifnoma · NAMUNA", "stamp": true } } ] },
+    { "say": "Musiqasi, sanasi, xaritasi — hammasini ko‘rasiz. Ustida «Namuna» degan yozuv turadi.",
+      "cap": "Musiqa, sana, xarita — hammasi 🎵📍" },
+    { "say": "Bu bosqich mutlaqo bepul! Yoqmasa, o‘zgartirasiz. Yoqsa — keyin to‘laysiz.",
+      "cap": "Ko‘rish — <b>bepul</b>. Yoqsa to‘laysiz ✅" }
+  ],
+  "end": { "big": "Taklifnomangizni<br>bepul ko‘ring", "sub": "to‘lovgacha hammasi bepul ·<br>yoqsa to‘laysiz", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot." }
+}
