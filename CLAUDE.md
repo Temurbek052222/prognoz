@@ -8,7 +8,7 @@ Barcha matn, narx va qoidalar uchun manba: **YORIQNOMA.md**. Undagi «Qoidalar �
 - Reellar **shablonlar haqida emas**, **Telegram botdan foydalanishni o'rgatadi**: odamni Start'dan **to'lovgacha** olib boradi.
 - Til **jaydari, oddiy**, lekin hurmatli («siz»). Ovoz: Azure **Madina** (`uz-UZ-MadinaNeural`). Musiqa: faqat `assets/music/wedding-nasheed.mp3`.
 - Bot suhbati **animatsiya** qilinadi (`templates/chat.html`), haqiqiy Telegram yozuvi emas.
-- Kuniga 3 ta reel: Toshkent vaqti bilan taxminan 10:00, 15:00 va 20:30.
+- Har **4 soatda** bitta yangi reel (rejalashtirilgan vazifa ishga tushiradi). Har ishga tushishda faqat bitta reel joylanadi.
 
 ## Avtomatik joylash (rejalashtirilgan ishga tushirishda)
 
