@@ -26,16 +26,22 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const caption = fs.readFileSync(captionFile, 'utf8').trim();
   const size = fs.statSync(video).size;
 
-  // 1. Konteyner (hali e'lon qilinmaydi)
-  const c = curl(['-X', 'POST', `${GRAPH}/${IG_USER_ID}/media`,
-    '--data-urlencode', 'media_type=REELS', '--data-urlencode', 'upload_type=resumable',
-    '--data-urlencode', 'share_to_feed=true', '--data-urlencode', `caption=${caption}`]);
-  console.log('Konteyner:', c.id);
-
-  // 2. Videoni yuklash
-  const up = curl(['-X', 'POST', c.uri, '-H', 'offset: 0', '-H', `file_size: ${size}`,
-    '-H', 'Content-Type: application/octet-stream', '--data-binary', '@' + video]);
-  if (!up.success) throw new Error('Yuklash muvaffaqiyatsiz: ' + JSON.stringify(up));
+  // 1–2. Konteyner (hali e'lon qilinmaydi) va videoni yuklash.
+  // Meta yuklash serveri ba'zan vaqtincha "ProcessingFailedError" qaytaradi: yangi konteyner bilan 3 martagacha qayta urinamiz.
+  let c;
+  for (let attempt = 1; ; attempt++) {
+    c = curl(['-X', 'POST', `${GRAPH}/${IG_USER_ID}/media`,
+      '--data-urlencode', 'media_type=REELS', '--data-urlencode', 'upload_type=resumable',
+      '--data-urlencode', 'share_to_feed=true', '--data-urlencode', `caption=${caption}`]);
+    console.log(`Konteyner (${attempt}-urinish):`, c.id);
+    const up = curl(['-X', 'POST', c.uri, '-H', 'offset: 0', '-H', `file_size: ${size}`,
+      '-H', 'Content-Type: application/octet-stream', '--data-binary', '@' + video]);
+    if (up.success) break;
+    console.log('Yuklash rad etildi:', JSON.stringify(up));
+    const auth = up.debug_info && up.debug_info.type === 'NotAuthorizedError';
+    if (auth || attempt >= 3) throw new Error('Yuklash muvaffaqiyatsiz: ' + JSON.stringify(up));
+    await sleep(30000);
+  }
   console.log('Yuklandi:', (size / 1e6).toFixed(1), 'MB');
 
   // 3. Instagram qayta ishlashini kutish (10 daqiqagacha)
