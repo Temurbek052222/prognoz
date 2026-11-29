@@ -21,7 +21,7 @@ const W = 360, H = 640, DPR = 3, FPS = 30;
   const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rec-'));
 
-  const browser = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY } });
+  const browser = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await page.goto('https://' + spec.host + '/', { waitUntil: 'load', timeout: 60000 });

@@ -31,6 +31,7 @@ function say(text, { voice = VOICE, rate = RATE } = {}) {
       '-H', 'Content-Type: application/ssml+xml',
       '-H', 'X-Microsoft-OutputFormat: riff-48khz-16bit-mono-pcm',
       '-H', 'User-Agent: taklifim-reels',
+      ...(process.env.AZURE_SPEECH_KEY ? ['-H', `Ocp-Apim-Subscription-Key: ${process.env.AZURE_SPEECH_KEY}`] : []),
       '--data-binary', '@' + ssmlFile, '-o', file, '-w', '%{http_code}']).toString();
     fs.rmSync(ssmlFile);
     if (code !== '200') { fs.rmSync(file, { force: true }); throw new Error(`TTS xatosi (HTTP ${code}): ${text}`); }

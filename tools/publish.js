@@ -15,7 +15,8 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i === -1 ? d :
 const name = arg('--name', path.basename(video, '.mp4'));
 
 function curl(args) {
-  const out = execFileSync('curl', ['-sS', '--max-time', '300', ...args]).toString();
+  const auth = process.env.META_TOKEN ? ['-H', `Authorization: Bearer ${process.env.META_TOKEN}`] : [];
+  const out = execFileSync('curl', ['-sS', '--max-time', '300', ...auth, ...args]).toString();
   const json = JSON.parse(out);
   if (json.error) throw new Error(`Meta API xatosi: ${JSON.stringify(json.error)}`);
   return json;

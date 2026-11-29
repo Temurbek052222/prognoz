@@ -1,7 +1,7 @@
 // Sayt yuklagan fayllar ichidan musiqa ro'yxatini (fayl -> nom) topadi.
 const { chromium } = require('playwright');
 (async () => {
-  const browser = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY } });
+  const browser = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const page = await browser.newPage();
   const pending = [];
   page.on('response', r => pending.push(r.text().then(t => ({ url: r.url(), t })).catch(() => ({ url: r.url(), t: '' }))));

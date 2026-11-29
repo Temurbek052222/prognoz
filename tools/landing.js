@@ -5,7 +5,7 @@ const path = require('path'); const fs = require('fs');
 (async () => {
   const [out, ...hosts] = process.argv.slice(2);
   fs.mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY } });
+  const browser = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   for (const host of hosts) {
     const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
     const page = await ctx.newPage();

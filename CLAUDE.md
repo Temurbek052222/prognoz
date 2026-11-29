@@ -8,7 +8,9 @@ Barcha matn, narx va qoidalar uchun manba: **YORIQNOMA.md**. Undagi «Qoidalar �
 - Reellar **shablonlar haqida emas**, **Telegram botdan foydalanishni o'rgatadi**: odamni Start'dan **to'lovgacha** olib boradi.
 - Til **jaydari, oddiy**, lekin hurmatli («siz»). Ovoz: Azure **Madina** (`uz-UZ-MadinaNeural`). Musiqa: faqat `assets/music/wedding-nasheed.mp3`.
 - Bot suhbati **animatsiya** qilinadi (`templates/chat.html`), haqiqiy Telegram yozuvi emas.
-- Har **4 soatda** bitta yangi reel (rejalashtirilgan vazifa ishga tushiradi). Har ishga tushishda faqat bitta reel joylanadi.
+- Har **4 soatda** bitta yangi reel. Joylashni **GitHub Actions** bajaradi (`.github/workflows/post.yml`, kalitlar repo Secrets'da: `META_TOKEN`, `AZURE_SPEECH_KEY`).
+- **Claude'ning kunlik vazifasi — kontent yozish:** `data/queue.json` da joylanmagan reellar 8 tadan kam qolsa, «Yangi reel qo'shish» bo'yicha yangilarini yozing (kadrlarni tekshirib), tartib raqami bilan navbat oxiriga qo'shing va push qiling. Claude o'zi joylamaydi.
+- Reellar navbatda **raqam tartibida** turishi kerak (4-qadamdan oldin 5-qadam chiqmasin).
 
 ## Avtomatik joylash (rejalashtirilgan ishga tushirishda)
 

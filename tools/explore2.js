@@ -4,7 +4,7 @@ const fs = require('fs'); const path = require('path');
 (async () => {
   const [host, clickText, out, total = '16', every = '2'] = process.argv.slice(2);
   fs.mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY } });
+  const browser = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await page.goto('https://' + host + '/', { waitUntil: 'load', timeout: 45000 });

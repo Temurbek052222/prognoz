@@ -1,0 +1,55 @@
+# Har 4 soatda navbatdagi reelni tayyorlab @taklifim.uz ga joylaydi.
+# Kalitlar: Settings → Secrets and variables → Actions → META_TOKEN, AZURE_SPEECH_KEY.
+name: Reel joylash
+
+on:
+  schedule:
+    - cron: '52 */4 * * *'   # UTC: Toshkent vaqti bilan 01:52, 05:52, 09:52, 13:52, 17:52, 21:52
+  workflow_dispatch: {}       # Actions sahifasidan qo'lda ishga tushirish
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ffmpeg va shriftlar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter
+      - name: Playwright (Chromium)
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Navbatdagi reelni tayyorlash va joylash
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+        run: |
+          set +e
+          node tools/run-next.js
+          code=$?
+          echo "run-next chiqish kodi: $code"
+          if [ $code -eq 3 ]; then echo "::warning::Navbat tugadi — Claude yangi reellar yozishi kerak"; exit 0; fi
+          if [ $code -eq 4 ]; then echo "Oxirgi post 2 soatdan kam vaqt oldin — o'tkazib yuborildi"; exit 0; fi
+          exit $code
+      - name: Jurnalni saqlash
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data/posted.jsonl)" ]; then
+            git config user.name "taklifim-reels-bot"
+            git config user.email "taklifim-reels-bot@users.noreply.github.com"
+            git add data/posted.jsonl
+            git commit -m "Joylandi: $(tail -1 data/posted.jsonl | python3 -c 'import sys,json;print(json.load(sys.stdin)["name"])')"
+            git pull --rebase origin main && git push origin main
+          fi
