@@ -1,0 +1,21 @@
+{
+  "step": "Savol-javob · Qancha turadi?",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "ready" } ],
+  "beats": [
+    { "say": "Onlayn taklifnoma qancha turadi? Hozir aniq aytaman.",
+      "cap": "Qancha turadi? 💰" },
+    { "say": "Bitta taklifnoma — yetmish ming so‘m. Qaysi dizaynni tanlasangiz ham, narxi bir xil.",
+      "cap": "<b>70 000 so‘m</b> — istalgan dizayn" },
+    { "say": "Eng muhimi: to‘lovgacha taklifnomangizni to‘liq, bepul ko‘rib chiqasiz.",
+      "cap": "To‘lovgacha — <b>bepul</b> ko‘rasiz 👀",
+      "actions": [ { "at": 2.6, "tap": "👀 Ko‘rib chiqish" } ] },
+    { "say": "Yoqsa, «To‘lov qilish»ni bosasiz — bot summa va karta raqamini yuboradi.",
+      "cap": "Yoqsa — «💳 To‘lov qilish»",
+      "actions": [ { "at": 1.0, "tap": "💳 To‘lov qilish" }, { "at": 1.6, "bot": "pay" } ] },
+    { "say": "Instagram uchun video kerak bo‘lsa — qo‘shimcha o‘n besh ming so‘m.",
+      "cap": "🎬 Instagram uchun video — +15 000 so‘m" }
+  ],
+  "end": { "big": "Bor-yo‘g‘i<br>70 000 so‘m", "sub": "avval bepul ko‘rasiz,<br>yoqsa to‘laysiz", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot." }
+}

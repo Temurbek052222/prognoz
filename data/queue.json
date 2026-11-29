@@ -46,5 +46,29 @@
     "kind": "bot",
     "spec": "specs/bot/08-resume.json",
     "caption": "captions/bot-08-resume.txt"
+  },
+  {
+    "name": "bot-09-price",
+    "kind": "bot",
+    "spec": "specs/bot/09-price.json",
+    "caption": "captions/bot-09-price.txt"
+  },
+  {
+    "name": "bot-10-edit-after-pay",
+    "kind": "bot",
+    "spec": "specs/bot/10-edit-after-pay.json",
+    "caption": "captions/bot-10-edit-after-pay.txt"
+  },
+  {
+    "name": "bot-11-no-telegram",
+    "kind": "bot",
+    "spec": "specs/bot/11-no-telegram.json",
+    "caption": "captions/bot-11-no-telegram.txt"
+  },
+  {
+    "name": "bot-12-fast",
+    "kind": "bot",
+    "spec": "specs/bot/12-fast.json",
+    "caption": "captions/bot-12-fast.txt"
   }
 ]

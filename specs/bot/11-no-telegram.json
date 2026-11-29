@@ -1,0 +1,21 @@
+{
+  "step": "Savol-javob · Telegram bo‘lmasa-chi?",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "link" } ],
+  "beats": [
+    { "say": "Mehmonlarimda Telegram yo‘q-ku, deysizmi? Xavotir olmang.",
+      "cap": "Mehmonda Telegram yo‘qmi? 🤔" },
+    { "say": "Taklifnoma — oddiy sayt. Havolani nusxalab, WhatsApp yoki SMS orqali ham yuborasiz.",
+      "cap": "Havolani WhatsApp yoki SMS’da yuboring 📲",
+      "actions": [ { "at": 2.6, "tap": "LINK" }, { "at": 3.0, "toast": "Havola nusxalandi" } ] },
+    { "say": "Mehmon havolani telefonida ochadi va saytning o‘zida «Kelaman» deb javob beradi.",
+      "cap": "Mehmon saytda «Kelaman» ni bosadi ✅" },
+    { "say": "Taklifnomani yaratish esa Telegram’dagi botda bo‘ladi — ikki-uch daqiqada.",
+      "cap": "Yaratish — Telegram botda, 2–3 daqiqa ⏱",
+      "actions": [ { "at": 2.4, "tap": "kb:✨ Taklifnoma yaratish" }, { "at": 2.7, "user": "✨ Taklifnoma yaratish" }, { "at": 3.3, "bot": "type" } ] },
+    { "say": "Savolingiz bo‘lsa, Direct’ga yozing.",
+      "cap": "Savol bo‘lsa — Direct’ga yozing 💬" }
+  ],
+  "end": { "big": "Bitta havola —<br>hamma mehmonga", "sub": "Telegram · WhatsApp ·<br>Instagram · SMS", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot." }
+}

@@ -1,0 +1,22 @@
+{
+  "step": "Savol-javob · To‘lovdan keyin o‘zgartirish",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "link" } ],
+  "beats": [
+    { "say": "To‘lovdan keyin sana yoki manzil o‘zgarib qolsa-chi? Tuzatsa bo‘ladimi?",
+      "cap": "To‘lovdan keyin o‘zgartirsa bo‘ladimi? 🤔" },
+    { "say": "Bo‘ladi! Pastdagi menyudan «Mening taklifnomalarim»ni bosasiz.",
+      "cap": "«📂 Mening taklifnomalarim» ni bosing",
+      "actions": [ { "at": 1.6, "tap": "kb:📂 Mening taklifnomalarim" }, { "at": 1.9, "user": "📂 Mening taklifnomalarim" }, { "at": 2.5, "bot": "my" } ] },
+    { "say": "Keyin «O‘zgartirish»ni bosib, kerakli bandni tanlaysiz.",
+      "cap": "«✏️ O‘zgartirish» → kerakli band",
+      "actions": [ { "at": 1.0, "tap": "✏️ O‘zgartirish" }, { "at": 1.6, "bot": "edit" } ] },
+    { "say": "Masalan, sanani bosib, yangisini yozasiz.",
+      "cap": "Masalan: 📅 Sana → yangisini yozing",
+      "actions": [ { "at": 0.8, "tap": "📅 Sana" }, { "at": 1.4, "bot": "edit_date" }, { "at": 2.0, "type": "23.05.2027" }, { "at": 3.5, "bot": "edit_ok" } ] },
+    { "say": "Taxminan bir daqiqada saytda yangilanadi. Havola o‘sha-o‘sha qoladi.",
+      "cap": "1 daqiqada saytda yangilanadi ⏱" }
+  ],
+  "end": { "big": "Qayta chop etish<br>shart emas", "sub": "to‘lovdan keyin ham —<br>botda 1 daqiqada tuzatasiz", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot." }
+}
