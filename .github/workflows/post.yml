@@ -5,7 +5,12 @@ name: Reel joylash
 on:
   schedule:
     - cron: '52 */4 * * *'   # UTC: Toshkent vaqti bilan 01:52, 05:52, 09:52, 13:52, 17:52, 21:52
-  workflow_dispatch: {}       # Actions sahifasidan qo'lda ishga tushirish
+  workflow_dispatch:          # Actions sahifasidan qo'lda ishga tushirish
+    inputs:
+      sinov:
+        description: "Sinov: videoni tayyorlash, lekin joylamaslik"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +42,11 @@ jobs:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
         run: |
           set +e
+          if [ "${{ inputs.sinov }}" = "true" ]; then
+            curl -sS -H "Authorization: Bearer $META_TOKEN" "https://graph.facebook.com/17841454099561319?fields=username" | grep -q '"username"' && echo "Meta tokeni ishlayapti" || { echo "::error::Meta tokeni ishlamayapti"; exit 1; }
+            node tools/run-next.js --dry
+            exit $?
+          fi
           node tools/run-next.js
           code=$?
           echo "run-next chiqish kodi: $code"
