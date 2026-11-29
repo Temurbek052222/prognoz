@@ -4,7 +4,9 @@ name: Reel joylash
 
 on:
   schedule:
-    - cron: '52 */4 * * *'   # UTC: Toshkent vaqti bilan 01:52, 05:52, 09:52, 13:52, 17:52, 21:52
+    # Har 2 soatda tekshiradi; oxirgi postdan 3.8 soat o'tgan bo'lsa joylaydi (~4 soatda bitta).
+    # GitHub jadvali ba'zan kechikadi yoki o'tkazib yuboradi — shunda keyingi tekshiruv o'rnini to'ldiradi.
+    - cron: '52 */2 * * *'
   workflow_dispatch:          # Actions sahifasidan qo'lda ishga tushirish
     inputs:
       sinov:
@@ -28,15 +30,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Joylash vaqti keldimi?
+        id: due
+        run: |
+          set +e
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "due=true" >> $GITHUB_OUTPUT; exit 0; fi
+          node tools/run-next.js --check --min-gap 3.8
+          if [ $? -eq 0 ]; then echo "due=true" >> $GITHUB_OUTPUT; else echo "due=false" >> $GITHUB_OUTPUT; fi
+          exit 0
       - name: ffmpeg va shriftlar
+        if: steps.due.outputs.due == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter
       - name: Playwright (Chromium)
+        if: steps.due.outputs.due == 'true'
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
       - name: Navbatdagi reelni tayyorlash va joylash
+        if: steps.due.outputs.due == 'true'
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}

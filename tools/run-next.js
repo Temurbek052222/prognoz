@@ -2,7 +2,9 @@
 //
 //   node tools/run-next.js            tayyorlaydi va joylaydi
 //   node tools/run-next.js --dry      faqat tayyorlaydi (joylamaydi)
-//   node tools/run-next.js --force    oxirgi joylashdan 2 soat o'tmagan bo'lsa ham joylaydi
+//   node tools/run-next.js --force    oxirgi joylashdan beri vaqt o'tmagan bo'lsa ham joylaydi
+//   node tools/run-next.js --min-gap 3.8   postlar orasidagi eng kam vaqt, soatda (standart: 2)
+//   node tools/run-next.js --check    faqat tekshiradi: joylash vaqti keldimi (0 — ha, 3/4 — yo'q)
 //
 // Chiqish kodlari: 0 — joylandi (yoki --dry tayyor), 3 — navbat tugadi (yangi ssenariy kerak),
 //                  4 — oxirgi post juda yaqinda joylangan (takror ishga tushish), 1 — xato.
@@ -13,6 +15,9 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const dry = process.argv.includes('--dry');
 const force = process.argv.includes('--force');
+const check = process.argv.includes('--check');
+const gapArg = process.argv.indexOf('--min-gap');
+const minGapH = gapArg === -1 ? 2 : Number(process.argv[gapArg + 1]);
 const run = (...args) => execFileSync('node', args, { cwd: ROOT, stdio: 'inherit' });
 
 const queue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'queue.json'), 'utf8'));
@@ -28,10 +33,11 @@ if (!next) {
 }
 
 const last = posted[posted.length - 1];
-if (!dry && !force && last && Date.now() - Date.parse(last.timestamp) < 2 * 3600 * 1000) {
-  console.log(`Oxirgi post ${last.timestamp} da joylangan (2 soatdan kam). Takror ishga tushish bo'lishi mumkin — to'xtadim.`);
+if (!dry && !force && last && Date.now() - Date.parse(last.timestamp) < minGapH * 3600 * 1000) {
+  console.log(`Oxirgi post ${last.timestamp} da joylangan (${minGapH} soatdan kam). Hali vaqti emas — to'xtadim.`);
   process.exit(4);
 }
+if (check) { console.log(`Joylash vaqti keldi: ${next.name}`); process.exit(0); }
 console.log(`Navbatdagi reel: ${next.name} (${next.kind})`);
 
 // Kerakli sayt yozuvlari bo'lmasa, yozib olinadi (out/ papkasi repozitoriyda saqlanmaydi)
