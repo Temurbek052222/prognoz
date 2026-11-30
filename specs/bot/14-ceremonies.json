@@ -1,0 +1,19 @@
+{
+  "step": "Marosimlar · Nahorgi osh, fotiha, qiz uzatish",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "type" } ],
+  "beats": [
+    { "say": "Faqat nikoh to‘yi uchunmi? Yo‘q! Nahorgi osh, fotiha, qiz uzatish uchun ham bo‘ladi.",
+      "cap": "Faqat to‘y uchunmi? 🤔" },
+    { "say": "«To‘y va marosimlar»ni bosib, dizaynni tanlaysiz.",
+      "cap": "💍 To‘y va marosimlar → dizayn",
+      "actions": [ { "at": 1.0, "tap": "💍 To‘y va marosimlar" }, { "at": 1.5, "bot": "q1" }, { "at": 2.7, "tap": "🪡 Suzani" }, { "at": 3.2, "bot": "q2" } ] },
+    { "say": "Keyin marosim turini tanlaysiz: qiz uzatish, nahorgi osh, fotiha to‘yi yoki kelin salom.",
+      "cap": "Qiz uzatish · Nahorgi osh · Fotiha · Kelin salom",
+      "actions": [ { "at": 4.4, "tap": "Nahorgi osh" }, { "at": 5.0, "bot": "q3" } ] },
+    { "say": "Har biriga mos taklif matni, to‘y dasturi va vaqt o‘zi qo‘yiladi.",
+      "cap": "Matn, dastur va vaqt — o‘zi qo‘yiladi ✨" }
+  ],
+  "end": { "big": "Har bir marosimga<br>o‘z taklifnomasi", "sub": "avval bepul ko‘rasiz,<br>yoqsa to‘laysiz", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot." }
+}

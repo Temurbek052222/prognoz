@@ -1,0 +1,19 @@
+{
+  "step": "Savol-javob · Xarita bo‘ladimi?",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "ready" } ],
+  "beats": [
+    { "say": "Mehmonlar to‘yxonani topa olmay adashib yurishsa-chi? Xarita bo‘ladimi?",
+      "cap": "Xarita bo‘ladimi? 📍" },
+    { "say": "Bo‘ladi! Manzilni yozsangiz, xarita tugmasi o‘zi qo‘yiladi. Aniq nuqta uchun «O‘zgartirish»ni bosing.",
+      "cap": "«✏️ O‘zgartirish» → 🗺 Xarita",
+      "actions": [ { "at": 4.4, "tap": "✏️ O‘zgartirish" }, { "at": 5.0, "bot": "edit" } ] },
+    { "say": "«Xarita»ni tanlab, qisqich belgisi orqali joylashuvni yuborasiz.",
+      "cap": "📎 → «Joylashuv» yuboring",
+      "actions": [ { "at": 0.8, "tap": "🗺 Xarita" }, { "at": 2.4, "tap": "CLIP" }, { "at": 3.2, "loc": true }, { "at": 4.0, "bot": "map_ok" } ] },
+    { "say": "Endi mehmon saytdagi tugmani bosadi-yu, to‘yxonani xaritada aniq ko‘radi.",
+      "cap": "Mehmon to‘yxonani aniq topadi 🗺" }
+  ],
+  "end": { "big": "Mehmon<br>adashmaydi", "sub": "Google · Yandex xarita<br>tugmalari saytda", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot." }
+}

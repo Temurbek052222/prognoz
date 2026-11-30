@@ -70,5 +70,23 @@
     "kind": "bot",
     "spec": "specs/bot/12-fast.json",
     "caption": "captions/bot-12-fast.txt"
+  },
+  {
+    "name": "bot-13-map",
+    "kind": "bot",
+    "spec": "specs/bot/13-map.json",
+    "caption": "captions/bot-13-map.txt"
+  },
+  {
+    "name": "bot-14-ceremonies",
+    "kind": "bot",
+    "spec": "specs/bot/14-ceremonies.json",
+    "caption": "captions/bot-14-ceremonies.txt"
+  },
+  {
+    "name": "bot-15-insta-video",
+    "kind": "bot",
+    "spec": "specs/bot/15-insta-video.json",
+    "caption": "captions/bot-15-insta-video.txt"
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "step": "Qo‘shimcha · Instagram uchun video",
+  "keyboard": [["✨ Taklifnoma yaratish", "📂 Mening taklifnomalarim"], ["👀 Namunalar", "💬 Yordam"]], "keyboardFromStart": true,
+  "pre": [ { "bot": "link" } ],
+  "beats": [
+    { "say": "Taklifnomangizni Instagram’ga, Reels yoki Stories’ga ham joylamoqchimisiz?",
+      "cap": "Taklifnomani Reels’ga joylaysizmi? 🎬" },
+    { "say": "«Mening taklifnomalarim»ni bosing — u yerda «Instagram uchun video» tugmasi bor.",
+      "cap": "📂 Mening taklifnomalarim → 🎬 Video",
+      "actions": [ { "at": 1.0, "tap": "kb:📂 Mening taklifnomalarim" }, { "at": 1.3, "user": "📂 Mening taklifnomalarim" }, { "at": 1.9, "bot": "my" } ] },
+    { "say": "Saytingiz musiqa bilan boshidan oxirigacha o‘zi aylanadigan video bo‘ladi — Reels va Stories uchun tayyor.",
+      "cap": "Musiqali video · 1080×1920 📱" },
+    { "say": "Narxi — o‘n besh ming so‘m. To‘lov tasdiqlangach, o‘n-yigirma daqiqada botga keladi.",
+      "cap": "<b>15 000 so‘m</b> · 10–20 daqiqada keladi" }
+  ],
+  "end": { "big": "Taklifnoma —<br>Reels’da ham", "sub": "🎬 Instagram uchun video ·<br>15 000 so‘m", "cta": "Telegram: @taklifimuz_bot", "alt": "yoki profilimizdagi havolani bosing 👆",
+    "say": "Hoziroq sinab ko‘ring — Telegram’da taklifimuz bot." }
+}
