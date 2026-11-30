@@ -4,9 +4,10 @@ name: Reel joylash
 
 on:
   schedule:
-    # Har 2 soatda tekshiradi; oxirgi postdan 3.8 soat o'tgan bo'lsa joylaydi (~4 soatda bitta).
-    # GitHub jadvali ba'zan kechikadi yoki o'tkazib yuboradi — shunda keyingi tekshiruv o'rnini to'ldiradi.
-    - cron: '52 */2 * * *'
+    # Har soatda tekshiradi; oxirgi postdan 3.8 soat o'tgan bo'lsa joylaydi (~4 soatda bitta).
+    # GitHub jadvali ko'p kechikadi yoki o'tkazib yuboradi — tez-tez tekshirish shuni yopadi.
+    # Vaqti kelmagan tekshiruv ~1 daqiqa davom etadi (og'ir qadamlar o'tkazib yuboriladi).
+    - cron: '23 * * * *'
   workflow_dispatch:          # Actions sahifasidan qo'lda ishga tushirish
     inputs:
       sinov:
