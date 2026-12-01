@@ -147,6 +147,35 @@ table.diag th,table.diag td{padding:7px 8px;border-bottom:1px solid var(--line);
 table.diag th:first-child,table.diag td:first-child{text-align:left}
 table.diag th{font-size:11px;color:var(--muted);font-weight:600}
 table.diag td:last-child{font-weight:700;color:var(--amber)}
+.stand{margin-top:14px}
+table.stab{border-collapse:collapse;width:100%;min-width:360px;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.stab th,table.stab td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:center}
+table.stab th{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase}
+table.stab td.tn{text-align:left;overflow-wrap:anywhere}
+table.stab td:first-child{border-left:3px solid transparent;font-weight:700}
+table.stab tr.zcl td:first-child{border-left-color:var(--good)}
+table.stab tr.zeu td:first-child{border-left-color:var(--home)}
+table.stab tr.zrel td:first-child{border-left-color:var(--away)}
+table.stab tr.me td{font-weight:700;background:var(--amber-soft)}
+table.stab tr.me.h td.tn{color:var(--home)}
+table.stab tr.me.a td.tn{color:var(--away)}
+table.stab td.tp{font-weight:700}
+table.stab tr.gap td{color:var(--muted);padding:2px;text-align:left}
+.zones{font-size:11.5px;color:var(--muted);margin-top:6px}
+.league{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:16px}
+.league label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.league select{width:100%;min-width:0;font:600 15px var(--f-body);padding:11px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:var(--on-pitch)}
+.league select option,.league select optgroup{color:#12261d;background:#fff}
+.btn-ghost{background:rgba(255,255,255,.14);color:var(--on-pitch);padding:12px 14px;font-size:15px}
+.fixtures{margin-top:10px;background:rgba(0,0,0,.22);border-radius:12px;padding:8px;max-height:360px;overflow-y:auto}
+.fday{font:700 12px var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:#f2b33d;padding:8px 6px 4px}
+.fx{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 6px;border-top:1px solid rgba(255,255,255,.08)}
+.fx .ft{font:600 12.5px var(--f-num);opacity:.85}
+.fx .fn{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.fx button{font:700 13px var(--f-body);border:0;border-radius:8px;padding:8px 12px;background:#f2b33d;color:#1b1404;cursor:pointer}
+.fx button[disabled]{background:rgba(255,255,255,.18);color:var(--on-pitch);cursor:default}
+.fnote{font-size:12.5px;opacity:.85;padding:8px 6px}
+@media (max-width:620px){.league{grid-template-columns:1fr}.league label{display:none}}
 .disc{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.55;max-width:75ch}
 @media (max-width:620px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.teams2{grid-template-columns:1fr}.fac{grid-template-columns:1fr}.fac .note{grid-column:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -160,7 +189,13 @@ table.diag td:last-child{font-weight:700;color:var(--amber)}
       <span class="live" id="liveBadge"><i></i><span id="liveTxt">Jamoalar ro'yxati yuklanmoqda…</span></span>
     </div>
     <form id="f" autocomplete="off">
-            <div class="slots" id="slots"></div>
+      <div class="league">
+        <label for="lg">Turnir</label>
+        <select id="lg" aria-label="Turnirni tanlang"><option value="">— Turnirni tanlang: o'yinlar ro'yxati chiqadi —</option></select>
+        <button type="button" class="btn btn-ghost" id="lgGo">O'yinlar</button>
+      </div>
+      <div class="fixtures" id="fixtures" hidden></div>
+      <div class="slots" id="slots"></div>
       <div class="actions"><button class="btn btn-go" id="go" type="submit">O'yinlarni tahlil qilish</button></div>
       <div class="status" id="status" aria-live="polite"></div>
     </form>
@@ -274,7 +309,7 @@ async function probe(){
 const cacheT=new Map();
 async function getJSON(url){
   /* jadval va koeffitsientlar o'zgaradi: 10 daqiqadan keyin qayta yuklanadi */
-  if(cache.has(url)&&!(/schedule|summary/.test(url)&&Date.now()-(cacheT.get(url)||0)>6e5))return cache.get(url);
+  if(cache.has(url)&&!(/schedule|summary|standings|scoreboard/.test(url)&&Date.now()-(cacheT.get(url)||0)>6e5))return cache.get(url);
   cacheT.set(url,Date.now());
   const p=(async()=>{
     const order=[route,...ROUTES.map((_,i)=>i).filter(i=>i!==route)].filter(i=>i>=0);
@@ -537,7 +572,37 @@ function parseOdds(ev){
   return Object.keys(od).length?{od,src:[...new Set(src)]}:null;
 }
 
-async function analyseMatch(hq,aq,onStep,preH,preA){
+/* ---------- turnir jadvali ---------- */
+const STAND="https://site.api.espn.com/apis/v2/sports/soccer/";
+async function standings(league){
+  try{const d=await getJSON(STAND+league+"/standings");const out=[];
+    const groups=d?.children?.length?d.children:(d?.standings?[d]:[]);
+    groups.forEach(g=>(g.standings?.entries||[]).forEach(e=>{const v=n=>{const x=e.stats?.find(y=>y.name===n);return x&&x.value!=null?Number(x.value):NaN};
+      out.push({id:String(e.team?.id),name:e.team?.displayName||"",short:e.team?.shortDisplayName||e.team?.displayName||"",rank:v("rank"),gp:v("gamesPlayed"),w:v("wins"),d:v("ties"),l:v("losses"),gf:v("pointsFor"),ga:v("pointsAgainst"),gd:v("pointDifferential"),pts:v("points"),note:e.note?.description||"",grp:groups.length>1?(g.name||g.abbreviation||""):""})}));
+    return out.filter(x=>isFinite(x.rank)).length?out:null}catch(e){return null}}
+const groupOf=(rows,id)=>{const t=rows?.find(x=>x.id===id);return t?rows.filter(x=>x.grp===t.grp).sort((a,b)=>a.rank-b.rank):null};
+function tableRates(rows,id){const g=groupOf(rows,id);const t=g?.find(x=>x.id===id);if(!t||!(t.gp>0))return null;
+  let G=0,P=0;g.forEach(x=>{if(x.gp>0){G+=x.gf;P+=x.gp}});const avg=P?G/P:1.35,k=4;
+  return {t,avg,att:((t.gf+k*avg)/(t.gp+k))/avg,def:((t.ga+k*avg)/(t.gp+k))/avg,ppg:t.pts/t.gp,n:g.length}}
+/* Motivatsiya: zona chegarasigacha (chempionlik, Yevropa, quyi liga) qancha ochko qolgan */
+function motivation(rows,id){const g=groupOf(rows,id);const t=g?.find(x=>x.id===id);if(!t)return {s:0,txt:""};
+  let best=null;for(let i=0;i<g.length-1;i++){const a=g[i],b=g[i+1];if((a.note||"")===(b.note||""))continue;
+    const above=t.rank<=a.rank,gap=above?t.pts-b.pts:a.pts-t.pts,zone=above?(a.note||"o'rta zona"):(a.note||"yuqori zona");
+    if(best==null||gap<best.gap)best={gap,zone,above}}
+  const lead=g[0],second=g[1];let title="";
+  if(t.rank===1&&second&&t.pts-second.pts<=3)title="chempionlik uchun kurash (farq "+(t.pts-second.pts)+" ochko)";
+  else if(t.rank>1&&lead.pts-t.pts<=3)title="liderdan "+(lead.pts-t.pts)+" ochko ortda — chempionlik uchun kurash";
+  const zoneTxt=t.note?`${t.note} zonasida`:"o'rta zonada";
+  const tight=best&&best.gap<=3;
+  const txt=`${t.rank}-o'rin, ${t.pts} ochko, ${zoneTxt}`+(best?(best.above?`; pastdagi zonadan ${best.gap} ochko oldinda`:`; «${best.zone}» zonasigacha ${best.gap} ochko`):"")+(title?`; ${title}`:"");
+  return {s:(tight||title)?1:0,txt};}
+function tableSlice(rows,hid,aid){const gh=groupOf(rows,hid)||groupOf(rows,aid);if(!gh)return null;
+  const rh=gh.find(x=>x.id===hid)?.rank,ra=gh.find(x=>x.id===aid)?.rank,want=new Set([1]);
+  [rh,ra].forEach(r=>{if(r){want.add(r-1);want.add(r);want.add(r+1)}});
+  const pick=gh.filter(x=>want.has(x.rank)).slice(0,10).map(x=>({id:x.id,n:x.short||x.name,r:x.rank,gp:x.gp,w:x.w,d:x.d,l:x.l,gf:x.gf,ga:x.ga,gd:x.gd,p:x.pts,z:x.note}));
+  return {rows:pick,size:gh.length,grp:gh[0].grp}}
+
+async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
   onStep("Jamoalar topilmoqda…");
   let H=preH||findTeam(hq),A=preA||findTeam(aq,H?.league);
   if(!H)throw {msg:`"${hq}" topilmadi`};if(!A)throw {msg:`"${aq}" topilmadi`};
@@ -546,7 +611,9 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
   const [schH,schA]=await Promise.all([getJSON(API+H.league+"/teams/"+H.id+"/schedule"),getJSON(API+A.league+"/teams/"+A.id+"/schedule")]);
   let mH=parseSchedule(schH),mA=parseSchedule(schA);
   const isPair=m=>!m.done&&((m.hid===H.id&&m.aid===A.id)||(m.hid===A.id&&m.aid===H.id));
-  const up=mH.find(isPair)||mA.find(isPair);
+  let up=null;
+  if(preEv)up={id:preEv.id,date:preEv.date,hid:preEv.hid,aid:preEv.aid,league:preEv.league};
+  else{const fH=mH.find(isPair),fA=mA.find(isPair);up=fH?Object.assign({league:H.league},fH):fA?Object.assign({league:A.league},fA):null}
   let swapped=false;
   if(up&&up.hid===A.id){[H,A]=[A,H];[mH,mA]=[mA,mH];swapped=true}
   const pool=new Map();[...mH,...mA].forEach(m=>{if(m.done&&isFinite(m.hs)&&isFinite(m.as))pool.set(m.id,m)});
@@ -556,7 +623,12 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
   onStep("O'yin statistikasi: burchak, zarba, kartochka…");
   const NS=8;
   const [pH,pA]=await Promise.all([profile(H,mH,NS),profile(A,mA,NS)]);
-  let ev=null;if(up){onStep("Koeffitsientlar, jadval, o'zaro o'yinlar…");try{ev=await getJSON(API+H.league+"/summary?event="+up.id)}catch(e){}}
+  let ev=null;if(up){onStep("Koeffitsientlar, o'zaro o'yinlar…");try{ev=await getJSON(API+up.league+"/summary?event="+up.id)}catch(e){}}
+  const compLeague=up?.league||H.league;
+  onStep("Turnir jadvali…");
+  const [tbH,tbA0,tbC0]=await Promise.all([standings(H.league),A.league!==H.league?standings(A.league):null,(compLeague!==H.league&&compLeague!==A.league)?standings(compLeague):null]);
+  const tbA=tbA0||tbH,tbComp=tbC0||(compLeague===A.league?tbA:tbH);
+  const trH=tableRates(tbH,H.id),trA=tableRates(tbA,A.id);
 
   /* liga bazasi va jamoa profillari */
   const rowsAll=[...pH.rows,...pA.rows],base={};
@@ -571,8 +643,9 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
 
   /* jadval, forma, charchoq, o'zaro o'yinlar */
   const entries=ev?.standings?.groups?.[0]?.standings?.entries||[];
-  const st=id=>{const e=entries.find(x=>String(x.id)===id||String(x.team?.id)===id);if(!e)return null;const g=n=>e.stats?.find(s=>s.name===n)?.value;return {rank:g("rank"),pts:g("points"),gp:g("gamesPlayed")}};
-  const stH=st(H.id),stA=st(A.id),nTeams=entries.length||20;
+  const stE=id=>{const e=entries.find(x=>String(x.id)===id||String(x.team?.id)===id);if(!e)return null;const g=n=>e.stats?.find(s=>s.name===n)?.value;return {rank:g("rank"),pts:g("points"),gp:g("gamesPlayed")}};
+  const stH=trH?{rank:trH.t.rank,pts:trH.t.pts,gp:trH.t.gp}:stE(H.id),stA=trA?{rank:trA.t.rank,pts:trA.t.pts,gp:trA.t.gp}:stE(A.id);
+  const mvH=motivation(tbH,H.id),mvA=motivation(tbA,A.id);
   const l5=t=>(ev?.lastFiveGames||[]).find(x=>String(x.team?.id)===t)?.events||[];
   const l5H=l5(H.id),l5A=l5(A.id);
   const formH=l5H.length?l5H.map(e=>e.gameResult).filter(x=>/[WDL]/.test(x)).reverse().join(""):formOf(tH.done,H.id,6);
@@ -589,8 +662,10 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
 
   /* 7 omil */
   const F={},Hs=H.short||H.name,As=A.short||A.name;
-  const dForm=ppg(formH)-ppg(formA);
-  F.form={score:clamp(Math.round(dForm/0.7),-2,2),note:`Oxirgi o'yinlar: ${Hs} ${formH||"—"} (${ppg(formH).toFixed(1)} ochko/o'yin), ${As} ${formA||"—"} (${ppg(formA).toFixed(1)}). Uyda ${Hs}: ${f1(tH.home.gf)} urib ${f1(tH.home.ga)} o'tkazadi; safarda ${As}: ${f1(tA.away.gf)} urib ${f1(tA.away.ga)} o'tkazadi.`};
+  const dForm=ppg(formH)-ppg(formA),dTab=trH&&trA?trH.ppg-trA.ppg:0;
+  F.form={score:clamp(Math.round((trH&&trA?0.5*dForm+0.5*dTab:dForm)/0.6),-2,2),note:`Oxirgi o'yinlar: ${Hs} ${formH||"—"} (${ppg(formH).toFixed(1)} ochko/o'yin), ${As} ${formA||"—"} (${ppg(formA).toFixed(1)}).`+
+    (trH&&trA?` Mavsum bo'yicha: ${Hs} ${trH.ppg.toFixed(2)} ochko/o'yin, gollar ${trH.t.gf}–${trH.t.ga}; ${As} ${trA.ppg.toFixed(2)}, gollar ${trA.t.gf}–${trA.t.ga}.`:"")+
+    ` Uyda ${Hs}: ${f1(tH.home.gf)} urib ${f1(tH.home.ga)} o'tkazadi; safarda ${As}: ${f1(tA.away.gf)} urib ${f1(tA.away.ga)} o'tkazadi.`};
   let sq=0;if(restH!=null&&restA!=null){if(restA<4&&restH>=5)sq=1;else if(restH<4&&restA>=5)sq=-1}
   F.squad={score:sq,note:`Dam olish: ${Hs} ${restH!=null?Math.round(restH):"?"} kun, ${As} ${restA!=null?Math.round(restA):"?"} kun. Oxirgi 5 o'yinda kubok/Yevropa o'yinlari: ${euroH} va ${euroA}${(restH!=null&&restH<4)||(restA!=null&&restA<4)?" — rotatsiya ehtimoli bor":""}. Jarohatlar ro'yxati manbada yo'q: o'yin oldidan tarkibni tekshiring.`};
   const xgH=prof.H.sot.f*convRate,xgA=prof.A.sot.f*convRate,finH=tH.all.gf!=null?tH.all.gf/Math.max(0.3,xgH):1,finA=tA.all.gf!=null?tA.all.gf/Math.max(0.3,xgA):1;
@@ -599,8 +674,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
     `Aniq zarbalar bo'yicha kutilgan gol (xG o'rnida): ${Hs} ${xgH.toFixed(2)}/o'yin (haqiqatda ${f1(tH.all.gf)}), ${As} ${xgA.toFixed(2)} (haqiqatda ${f1(tA.all.gf)}). Aniq zarba farqi: ${Hs} ${f1(prof.H.sot.f)}–${f1(prof.H.sot.a)}, ${As} ${f1(prof.A.sot.f)}–${f1(prof.A.sot.a)}.`+
     (finH>1.3?` ${Hs} imkoniyatdan ko'p gol urmoqda — bu omad, pasayishi mumkin.`:finH<0.75?` ${Hs} imkoniyatlarni boy bermoqda — gollar ko'payishi mumkin.`:"")+
     (finA>1.3?` ${As} ham imkoniyatdan ko'p urmoqda.`:finA<0.75?` ${As} imkoniyatlarni boy bermoqda.`:""):"Zarbalar statistikasi topilmadi."};
-  const mot=s=>s&&s.rank?(s.rank<=4||s.rank>nTeams-3?1:0):0;
-  F.motivation={score:mot(stH)-mot(stA),note:stH&&stA?`Jadval: ${Hs} ${stH.rank}-o'rin (${stH.pts} ochko), ${As} ${stA.rank}-o'rin (${stA.pts} ochko). Chempionlik, Yevropa yo'llanmasi yoki quyi ligaga tushmaslik uchun kurash motivatsiyani oshiradi.`:"Turnir jadvali topilmadi (o'yin rejada bo'lmasa jadval yuklanmaydi)."};
+  F.motivation={score:mvH.s-mvA.s,note:mvH.txt||mvA.txt?`${Hs}: ${mvH.txt||"jadvalda topilmadi"}. ${As}: ${mvA.txt||"jadvalda topilmadi"}.`+(mvH.s&&mvA.s?" Ikkala jamoa uchun ham o'yin muhim.":mvH.s?` ${Hs} uchun ochkolar muhimroq.`:mvA.s?` ${As} uchun ochkolar muhimroq.`:""):(stH&&stA?`Jadval: ${Hs} ${stH.rank}-o'rin (${stH.pts} ochko), ${As} ${stA.rank}-o'rin (${stA.pts} ochko).`:"Turnir jadvali topilmadi.")};
   F.h2h={score:clamp(h2hW-h2hL,-2,2),note:h2hTxt.length?`So'nggi o'zaro o'yinlar (${Hs} nuqtai nazaridan): ${h2hTxt.join(", ")} — ${h2hW} g'alaba, ${h2hD} durang, ${h2hL} mag'lubiyat.`:"So'nggi o'zaro o'yinlar topilmadi."};
   const posH=prof.H.pos.f,posA=prof.A.pos.f;
   F.tactics={score:0,note:pH.rows.length&&pA.rows.length?`To'pga egalik: ${Hs} ${Math.round(posH)}%, ${As} ${Math.round(posA)}%. Qanotdan oshirish: ${f1(prof.H.cr.f)} va ${f1(prof.A.cr.f)} — burchaklar shundan ko'payadi. `+
@@ -610,15 +684,18 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
 
   /* kutilgan gollar */
   let lh=avgH*tH.attH*tA.defA, la=avgA*tA.attA*tH.defH;
+  /* mavsum jadvali bo'yicha kuch (butun mavsum) — so'nggi o'yinlar bilan teng ulushda */
+  if(trH&&trA&&trH.t.gp>=3&&trA.t.gp>=3){const lgAvg=(trH.avg+trA.avg)/2;lh=0.5*lh+0.5*lgAvg*1.12*trH.att*trA.def;la=0.5*la+0.5*lgAvg*0.88*trA.att*trH.def}
   if(pH.rows.length>=3&&pA.rows.length>=3){lh=0.6*lh+0.4*mu.sot[0]*convRate;la=0.6*la+0.4*mu.sot[1]*convRate}
   const adj=F.squad.score+F.motivation.score+F.h2h.score*0.5;
   lh*=Math.exp(0.04*adj);la*=Math.exp(-0.04*adj);
   if(H.league!==A.league){const w=l=>TOP5.has(l)?1:0;const d=w(H.league)-w(A.league);lh*=Math.exp(0.15*d);la*=Math.exp(-0.15*d)}
   lh=clamp(lh,0.25,4.5);la=clamp(la,0.2,4);
 
-  const r={home:{name:H.name,short:Hs,position:stH?`${stH.rank}-o'rin, ${stH.pts} ochko`:H.leagueName,form:formH,homeAway:tH.home.gf!=null?`Uyda: o'yiniga ${f1(tH.home.gf)} gol urib, ${f1(tH.home.ga)} o'tkazadi`:""},
+  const r={homeId:H.id,awayId:A.id,home:{name:H.name,short:Hs,position:stH?`${stH.rank}-o'rin, ${stH.pts} ochko`:H.leagueName,form:formH,homeAway:tH.home.gf!=null?`Uyda: o'yiniga ${f1(tH.home.gf)} gol urib, ${f1(tH.home.ga)} o'tkazadi`:""},
     away:{name:A.name,short:As,position:stA?`${stA.rank}-o'rin, ${stA.pts} ochko`:A.leagueName,form:formA,homeAway:tA.away.gf!=null?`Safarda: o'yiniga ${f1(tA.away.gf)} gol urib, ${f1(tA.away.ga)} o'tkazadi`:""},
-    competition:ev?.header?.league?.name||H.leagueName,kickoff:up?fmtTime(up.date):"",
+    competition:ev?.header?.league?.name||leagueLabel(compLeague),kickoff:up?fmtTime(up.date):"",league:compLeague,
+    standings:tableSlice(tbComp,H.id,A.id),standingsTitle:leagueLabel(compLeague),
     lambdaHome:r2(lh),lambdaAway:r2(la),mu,odds:odds?.od||null,oddsSrc:odds?.src||[],swapped,
     nGoals:Math.min(tH.n,tA.n),nStats:Math.min(pH.rows.length,pA.rows.length),
     factors:FACTORS.map(([k])=>Object.assign({key:k},F[k])),
@@ -632,7 +709,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
       ["Qoidabuzarlik",[prof.H.f.f,prof.H.f.a],[prof.A.f.f,prof.A.f.a],mu.f],
       ["Offsayd",[prof.H.o.f,prof.H.o.a],[prof.A.o.f,prof.A.o.a],mu.o],
       ["To'pga egalik, %",[posH,null],[posA,null],null]].map(x=>[x[0],x[1].map(v=>v==null?null:r2(v)),x[2].map(v=>v==null?null:r2(v)),x[3]?x[3].map(r2):null]),
-    diag:{nH:tH.n,nA:tA.n,sH:pH.rows.length,sA:pA.rows.length,h2h:h2hTxt.length,conv:r2(convRate)}};
+    diag:{nH:tH.n,nA:tA.n,sH:pH.rows.length,sA:pA.rows.length,h2h:h2hTxt.length,conv:r2(convRate),table:!!(trH&&trA)}};
   const md=model(r);
   let conf=r.nStats>=5&&r.nGoals>=6?"o'rta":"past";
   if(r.odds&&r.odds["1x2:1"]&&r.odds["1x2:x"]&&r.odds["1x2:2"]){const o=r.odds,inv=1/o["1x2:1"]+1/o["1x2:x"]+1/o["1x2:2"];const mp1=(1/o["1x2:1"])/inv,mp2=(1/o["1x2:2"])/inv;
@@ -641,6 +718,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA){
   const fav=md.p1>md.p2?Hs:As,ct=mu.c[0]+mu.c[1],yt=mu.y[0]+mu.y[1];
   r.summary=`Model ${Hs} uchun ${lh.toFixed(2)}, ${As} uchun ${la.toFixed(2)} kutilgan gol hisobladi. G'alaba ehtimoli: ${Hs} ${pct(md.p1)}, durang ${pct(md.px)}, ${As} ${pct(md.p2)} — favorit ${fav}. Eng ehtimolli hisob ${md.list[0].i}:${md.list[0].j}. `+
     `Burchaklar ≈ ${ct.toFixed(1)} (${Hs} ${mu.c[0].toFixed(1)}, ${As} ${mu.c[1].toFixed(1)}), darvozaga aniq zarbalar ≈ ${(mu.sot[0]+mu.sot[1]).toFixed(1)}, jami zarbalar ≈ ${(mu.sh[0]+mu.sh[1]).toFixed(1)}, sariq kartochkalar ≈ ${yt.toFixed(1)}, qoidabuzarliklar ≈ ${foulT.toFixed(0)}.`+
+    (trH&&trA?` Jadvalda ${Hs} ${trH.t.rank}-o'rinda (${trH.t.pts} ochko), ${As} ${trA.t.rank}-o'rinda (${trA.t.pts} ochko).`:"")+
     (r.marketP?` Bukmeker ehtimollari: ${Hs} ${pct(r.marketP[0])}, durang ${pct(r.marketP[1])}, ${As} ${pct(r.marketP[2])} — model bilan ${conf==="yuqori"?"mos keladi":conf==="past"?"sezilarli farq qiladi":"qisman mos"}.`:"")+
     (swapped?" Jamoalar o'rni haqiqiy o'yin jadvaliga moslab almashtirildi (uy egasi birinchi).":"");
   return r;
@@ -676,7 +754,7 @@ function acInput(i,k,ph){
       li.addEventListener("pointerdown",ev=>{ev.preventDefault();pick(t)});ul.append(li)});
     ul.hidden=false;inp.setAttribute("aria-expanded","true")};
   const hl=()=>[...ul.children].forEach((li,n)=>li.setAttribute("aria-selected",String(n===act)));
-  inp.addEventListener("input",()=>{const sl=slots[i];if(k==="h"){sl.home=inp.value.trim();sl.H=null}else{sl.away=inp.value.trim();sl.A=null}sl.status="";show();renderSlots()});
+  inp.addEventListener("input",()=>{const sl=slots[i];if(k==="h"){sl.home=inp.value.trim();sl.H=null}else{sl.away=inp.value.trim();sl.A=null}sl.ev=null;sl.status="";show();renderSlots()});
   inp.addEventListener("focus",show);
   inp.addEventListener("blur",()=>setTimeout(close,120));
   inp.addEventListener("keydown",ev=>{if(ul.hidden||!items.length)return;
@@ -686,11 +764,47 @@ function acInput(i,k,ph){
     else if(ev.key==="Escape")close()});
   return wrap;
 }
-function setSlot(i,h,a){const sl=slots[i];sl.home=h;sl.away=a;sl.H=null;sl.A=null;$("h"+i).value=h;$("a"+i).value=a}
+function setSlot(i,h,a){const sl=slots[i];sl.home=h;sl.away=a;sl.H=null;sl.A=null;sl.ev=null;$("h"+i).value=h;$("a"+i).value=a}
 function renderSlots(){slots.forEach((s,i)=>{const m=$("m"+i);m.replaceChildren();
+  if(s.ev&&!s.status){m.append(el("span","ok","✓ "+s.home+" – "+s.away+" · "+leagueLabel(s.ev.league)+" · "+fmtTime(s.ev.date)));return}
   if(s.home&&s.away&&teams.length&&!s.status){const H=s.H||findTeam(s.home),A=s.A||findTeam(s.away,H?.league);
     if(H&&A)m.append(el("span","ok","✓ "+H.name+" – "+A.name));else m.append(el("span","er",(!H?s.home:s.away)+" topilmadi — ro'yxatdan tanlang"))}
   if(s.status)m.append(el("span",s.cls||"st",s.status))})}
+/* ---------- turnir tanlash va o'yinlar ro'yxati ---------- */
+const MAIN_LG=["eng.1","esp.1","ita.1","ger.1","fra.1","uefa.champions","uefa.europa","uefa.europa.conf","por.1","ned.1","tur.1","rus.1","ksa.1","eng.2","sco.1","bel.1","bra.1","arg.1","usa.1","mex.1"];
+(function fillLeagues(){const sel=$("lg");const g1=document.createElement("optgroup");g1.label="Asosiy turnirlar";
+  MAIN_LG.forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=leagueLabel(l);g1.append(o)});
+  const g2=document.createElement("optgroup");g2.label="Barcha turnirlar";
+  ALL_SLUGS.filter(l=>!MAIN_LG.includes(l)).map(l=>[l,leagueLabel(l)]).sort((a,b)=>a[1].localeCompare(b[1])).forEach(([l,n])=>{const o=document.createElement("option");o.value=l;o.textContent=n;g2.append(o)});
+  sel.append(g1,g2);try{const v=localStorage.getItem("fpLeague");if(v)sel.value=v}catch(e){}})();
+const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,"");
+const dayName=iso=>{try{return new Date(iso).toLocaleDateString("uz-UZ",{timeZone:"Asia/Samarkand",weekday:"long",day:"2-digit",month:"2-digit"})}catch(e){return iso.slice(0,10)}};
+async function loadFixtures(){
+  const lg=$("lg").value,box=$("fixtures");if(!lg){box.hidden=true;return}
+  try{localStorage.setItem("fpLeague",lg)}catch(e){}
+  box.hidden=false;box.replaceChildren(el("div","fnote pulse","O'yinlar yuklanmoqda…"));
+  const days=[...Array(8)].map((_,i)=>ymd(new Date(Date.now()+(i-1)*864e5)));
+  const res=await Promise.allSettled(days.map(d=>getJSON(API+lg+"/scoreboard?dates="+d)));
+  const seen=new Set(),evs=[];
+  res.forEach(r=>{if(r.status!=="fulfilled")return;(r.value?.events||[]).forEach(e=>{if(seen.has(e.id))return;seen.add(e.id);const c=e.competitions?.[0];
+    const h=c?.competitors?.find(x=>x.homeAway==="home"),a=c?.competitors?.find(x=>x.homeAway==="away");const state=c?.status?.type?.state||e.status?.type?.state;
+    if(!h||!a||state==="post")return;evs.push({id:String(e.id),date:e.date,state,league:lg,hid:String(h.team?.id),aid:String(a.team?.id),
+      hn:h.team?.displayName||"",an:a.team?.displayName||"",hs:h.team?.shortDisplayName||h.team?.displayName||"",as:a.team?.shortDisplayName||a.team?.displayName||""})})});
+  evs.sort((a,b)=>a.date.localeCompare(b.date));box.replaceChildren();
+  if(!evs.length){box.append(el("div","fnote",res.every(r=>r.status==="rejected")?"O'yinlarni yuklab bo'lmadi. Internetni tekshiring.":"Bu turnirda yaqin 7 kunda o'yin yo'q."));return}
+  let day="";evs.forEach(e=>{const dn=dayName(e.date);if(dn!==day){day=dn;box.append(el("div","fday",dn))}
+    const row=el("div","fx");const t=el("span","ft",e.state==="in"?"JONLI":fmtTime(e.date).split(/,\s*/).pop());
+    const b=el("button",null,"+ Qo'shish");b.type="button";const added=slots.some(s=>s.ev&&s.ev.id===e.id)||mine.some(m=>m.evId===e.id);if(added){b.disabled=true;b.textContent="✓"}
+    b.addEventListener("click",()=>{const i=slots.findIndex(s=>!s.home&&!s.away);const st=$("status");
+      if(i<0){st.className="status err";st.textContent="5 ta joy band. Avval tahlil qiling yoki bir joyni tozalang.";return}
+      const mkT=(id,name,short)=>teams.find(x=>x.id===id)||enrich({id,name,short,abbr:"",league:lg});
+      setSlot(i,e.hn,e.an);const sl=slots[i];sl.H=mkT(e.hid,e.hn,e.hs);sl.A=mkT(e.aid,e.an,e.as);sl.ev={id:e.id,date:e.date,league:lg,hid:e.hid,aid:e.aid};
+      b.disabled=true;b.textContent="✓";st.className="status";st.textContent="";renderSlots()});
+    row.append(t,el("span","fn",e.hn+" – "+e.an),b);box.append(row)});
+}
+$("lgGo").addEventListener("click",loadFixtures);
+$("lg").addEventListener("change",loadFixtures);
+
 function renderAll(){
   renderSlots();
   const box=$("results");box.replaceChildren();
@@ -726,6 +840,15 @@ function card(m,n){
   g.append(tile("Burchaklar",...pair(S.c),"c"),tile("Aniq zarbalar",...pair(S.sot)),tile("Jami zarbalar",...pair(S.sh)),
     tile("Sariq kartochka",...pair(S.y)),tile("2.5 dan ko'p gol",pct(ou(md.tot,2.5,true).pw)),tile("Ikkalasi uradi",pct(md.btts)));
   c.append(g);
+  if(r.standings&&r.standings.rows.length){const sb=el("div","stand");
+    sb.append(el("div","tlh",`Turnir jadvali · ${r.standingsTitle||""}${r.standings.grp?" · "+r.standings.grp:""} (${r.standings.size} jamoa)`));
+    const wrap=el("div","tblwrap");const t=el("table","stab");const hr=el("tr");["#","Jamoa","O'","G","D","M","To'p","Ochko"].forEach(x=>hr.append(el("th",null,x)));t.append(hr);
+    let prev=0;r.standings.rows.forEach(x=>{if(prev&&x.r>prev+1){const gap=el("tr","gap");const td=el("td",null,"…");td.colSpan=8;gap.append(td);t.append(gap)}prev=x.r;
+      const tr=el("tr",(x.id===(r.homeId||"")||x.n===Hs||x.n===r.home.name?"me h":x.id===(r.awayId||"")||x.n===As||x.n===r.away.name?"me a":"")+(x.z?/champions|chempion/i.test(x.z)?" zcl":/relegat|quyi/i.test(x.z)?" zrel":" zeu":""));
+      tr.append(el("td",null,String(x.r)),el("td","tn",x.n),el("td",null,String(x.gp)),el("td",null,String(x.w)),el("td",null,String(x.d)),el("td",null,String(x.l)),el("td",null,x.gf+"–"+x.ga),el("td","tp",String(x.p)));t.append(tr)});
+    wrap.append(t);sb.append(wrap);
+    const zs=[...new Set(r.standings.rows.map(x=>x.z).filter(Boolean))];if(zs.length)sb.append(el("div","zones","Zonalar: "+zs.join(" · ")));
+    c.append(sb)}
   const pk=pick(r,"best");
   if(pk){const tip=el("div","tip");tip.append(el("span","tl","Kupon uchun eng kerakli tanlov · "+CATNAME[pk.cat]),el("span","tv",pk.label),el("span","tp",pct(pk.eff)+" · k. "+fair(pk.eff)+(pk.odds?" · BK "+pk.odds.toFixed(2):"")));c.append(tip)}
   const tp=el("div","top5");tp.append(el("div","tlh","Har bozor turidan eng kuchli tanlov"));
@@ -751,7 +874,7 @@ function card(m,n){
   det.append(tw,el("p","summary",r.summary||""));
   const d=r.diag;
   det.append(el("p","tabdesc",(d?`Ma'lumot sifati: ${Hs} — ${d.nH} ta liga o'yini (${d.sH} tasida to'liq statistika), ${As} — ${d.nA} (${d.sA}). O'zaro o'yinlar: ${d.h2h} ta. Gol/aniq zarba nisbati: ${d.conv}. `:"")+
-    `Bukmeker koeffitsienti: ${r.odds?(r.oddsSrc||[]).join(", ")||"bor":"topilmadi"}. Tahlil qilingan bozorlar: ${buildMarkets(r).length} ta. Manba: ESPN ochiq ma'lumotlari.`));
+    `Turnir jadvali: ${d&&d.table?"hisobga olindi":"topilmadi"}. Bukmeker koeffitsienti: ${r.odds?(r.oddsSrc||[]).join(", ")||"bor":"topilmadi"}. Tahlil qilingan bozorlar: ${buildMarkets(r).length} ta. Manba: ESPN ochiq ma'lumotlari.`));
   c.append(det);return c;
 }
 
@@ -793,9 +916,9 @@ $("f").addEventListener("submit",async e=>{
   $("go").disabled=true;st.className="status pulse";st.textContent=`${idx.length} ta o'yin tahlil qilinmoqda… har biriga 20–60 soniya.`;
   let ok=0;const queue=[...idx];
   const worker=async()=>{while(queue.length){const i=queue.shift();const s=slots[i];const h=s.home,a=s.away;
-    try{const r=await analyseMatch(h,a,t=>{s.status=t;s.cls="st";renderSlots()},s.H,s.A);
+    try{const r=await analyseMatch(h,a,t=>{s.status=t;s.cls="st";renderSlots()},s.H,s.A,s.ev);
       mine=mine.filter(m=>!(m.r.home.name===r.home.name&&m.r.away.name===r.away.name));
-      mine.push({id:Date.now().toString(36)+i,r,at:new Date().toISOString()});setSlot(i,"","");s.status="";ok++;
+      mine.push({id:Date.now().toString(36)+i,r,at:new Date().toISOString(),evId:s.ev?.id||null});setSlot(i,"","");s.status="";ok++;
     }catch(err){s.status=err&&err.msg?err.msg:"Internetdan ma'lumot olinmadi — qayta urinib ko'ring";s.cls="er"}
     renderAll()}};
   await Promise.all([worker(),worker()]);
