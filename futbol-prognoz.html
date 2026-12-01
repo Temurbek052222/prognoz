@@ -147,6 +147,15 @@ table.diag th,table.diag td{padding:7px 8px;border-bottom:1px solid var(--line);
 table.diag th:first-child,table.diag td:first-child{text-align:left}
 table.diag th{font-size:11px;color:var(--muted);font-weight:600}
 table.diag td:last-child{font-weight:700;color:var(--amber)}
+.power{display:grid;grid-template-columns:minmax(0,1fr) 1fr minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:12px;padding:10px 12px;background:var(--surface-2);border-radius:10px}
+.power .plh{grid-column:1/-1;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.pw{display:grid;gap:1px;min-width:0}.pw.a{text-align:right}
+.pw .pn{font:700 13px var(--f-display);text-transform:uppercase;letter-spacing:.03em;overflow-wrap:anywhere}
+.pw.h .pn{color:var(--home)}.pw.a .pn{color:var(--away)}
+.pw b{font:700 24px var(--f-num)}
+.pw .pr{font-size:11px;color:var(--muted)}
+.pbar{height:10px;border-radius:99px;background:var(--away);overflow:hidden}.pbar .h{display:block;height:100%;background:var(--home)}
+@media (max-width:620px){.power{grid-template-columns:1fr 1fr}.pbar{grid-column:1/-1;order:3}}
 .stand{margin-top:14px}
 table.stab{border-collapse:collapse;width:100%;min-width:360px;font-size:12.5px;font-variant-numeric:tabular-nums}
 table.stab th,table.stab td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:center}
@@ -574,11 +583,12 @@ function parseOdds(ev){
 
 /* ---------- turnir jadvali ---------- */
 const STAND="https://site.api.espn.com/apis/v2/sports/soccer/";
-async function standings(league){
-  try{const d=await getJSON(STAND+league+"/standings");const out=[];
+async function standings(league,season){
+  try{const d=await getJSON(STAND+league+"/standings"+(season?"?season="+season:""));const out=[];
     const groups=d?.children?.length?d.children:(d?.standings?[d]:[]);
     groups.forEach(g=>(g.standings?.entries||[]).forEach(e=>{const v=n=>{const x=e.stats?.find(y=>y.name===n);return x&&x.value!=null?Number(x.value):NaN};
       out.push({id:String(e.team?.id),name:e.team?.displayName||"",short:e.team?.shortDisplayName||e.team?.displayName||"",rank:v("rank"),gp:v("gamesPlayed"),w:v("wins"),d:v("ties"),l:v("losses"),gf:v("pointsFor"),ga:v("pointsAgainst"),gd:v("pointDifferential"),pts:v("points"),note:e.note?.description||"",grp:groups.length>1?(g.name||g.abbreviation||""):""})}));
+    out.season=Number(d?.children?.[0]?.standings?.season||d?.season?.year)||null;
     return out.filter(x=>isFinite(x.rank)).length?out:null}catch(e){return null}}
 const groupOf=(rows,id)=>{const t=rows?.find(x=>x.id===id);return t?rows.filter(x=>x.grp===t.grp).sort((a,b)=>a.rank-b.rank):null};
 function tableRates(rows,id){const g=groupOf(rows,id);const t=g?.find(x=>x.id===id);if(!t||!(t.gp>0))return null;
@@ -601,6 +611,58 @@ function tableSlice(rows,hid,aid){const gh=groupOf(rows,hid)||groupOf(rows,aid);
   [rh,ra].forEach(r=>{if(r){want.add(r-1);want.add(r);want.add(r+1)}});
   const pick=gh.filter(x=>want.has(x.rank)).slice(0,10).map(x=>({id:x.id,n:x.short||x.name,r:x.rank,gp:x.gp,w:x.w,d:x.d,l:x.l,gf:x.gf,ga:x.ga,gd:x.gd,p:x.pts,z:x.note}));
   return {rows:pick,size:gh.length,grp:gh[0].grp}}
+
+/* ---------- jamoa kuchi reytingi ----------
+   Butun liga natijalaridan har bir jamoaning hujum (a) va himoya (d) kuchi baholanadi.
+   Raqib kuchi hisobga olinadi: kuchli jamoaga qarshi urilgan gol qimmatroq.
+   O'tgan mavsum jadvali boshlang'ich baho (prior) sifatida qo'shiladi, yangi o'yinlar ko'paygan sari uning ulushi kamayadi. */
+const LSTR={"eng.1":1,"esp.1":.95,"ita.1":.93,"ger.1":.93,"fra.1":.88,"por.1":.8,"ned.1":.8,"bel.1":.74,"tur.1":.74,"eng.2":.76,"bra.1":.78,"arg.1":.74,"usa.1":.72,"mex.1":.72,"rus.1":.72,"sco.1":.66,"ksa.1":.68,"aut.1":.7,"sui.1":.7,"gre.1":.68,"den.1":.68,"esp.2":.72,"ita.2":.7,"ger.2":.74,"fra.2":.68,"jpn.1":.7,"nor.1":.64,"swe.1":.64,"pol.1":.64,"cze.1":.66,"ukr.1":.64,"cro.1":.64,"srb.1":.62,"chn.1":.6,"kor.1":.64,"uzb.1":.55};
+const lstr=l=>LSTR[l]??(/^[a-z]{3}\.1$/.test(l)?0.6:/^[a-z]{3}\.\d$/.test(l)?0.52:0.6);
+const RT_KEY="fpR2:",RT_PEND=new Map();
+function fitRatings(matches,ids,prior){
+  const now=Date.now(),W=m=>Math.exp(-0.004*Math.max(0,(now-Date.parse(m.date))/864e5));
+  const byT={};ids.forEach(i=>byT[i]=[]);matches.forEach(m=>{m.w=W(m);byT[m.hid]?.push(m);if(m.aid!==m.hid)byT[m.aid]?.push(m)});
+  let sh=0,sa=0,sw=0;matches.forEach(m=>{sh+=m.w*m.hs;sa+=m.w*m.as;sw+=m.w});
+  const gam=sw>5?(sh+sa)/(2*sw):1.35,Hm=sw>5&&sa>0?clamp(sh/sa,1.05,1.6):1.25,hh=Math.sqrt(Hm),ha=1/hh,K=8;
+  const a={},d={};ids.forEach(i=>{a[i]=prior?.[i]?.[0]??1;d[i]=prior?.[i]?.[1]??1});
+  for(let it=0;it<40;it++){const na={},nd={};
+    ids.forEach(i=>{let of=0,oe=0,af=0,ae=0;
+      byT[i].forEach(m=>{const w=m.w;if(m.hid===i){of+=w*m.hs;oe+=w*gam*hh*d[m.aid];af+=w*m.as;ae+=w*gam*ha*a[m.aid]}else{of+=w*m.as;oe+=w*gam*ha*d[m.hid];af+=w*m.hs;ae+=w*gam*hh*a[m.hid]}});
+      const pa=prior?(prior[i]?.[0]??0.82):1,pd=prior?(prior[i]?.[1]??1.18):1;
+      na[i]=(of+K*gam*pa)/(oe+K*gam);nd[i]=(af+K*gam*pd)/(ae+K*gam)});
+    const ga=Math.exp(ids.reduce((x,i)=>x+Math.log(na[i]),0)/ids.length),gd=Math.exp(ids.reduce((x,i)=>x+Math.log(nd[i]),0)/ids.length);
+    ids.forEach(i=>{a[i]=na[i]/ga;d[i]=nd[i]/gd})}
+  const teams={};ids.forEach(i=>teams[i]=[r2(a[i]*1000)/1000,r2(d[i]*1000)/1000,byT[i].length]);
+  const pw=ids.map(i=>[i,a[i]/d[i]]).sort((x,y)=>y[1]-x[1]);pw.forEach(([i],k)=>teams[i].push(k+1));
+  return {gam:r2(gam*100)/100,H:r2(Hm*100)/100,teams,n:matches.length,size:ids.length};
+}
+async function leagueRatings(league,onStep){
+  try{const c=JSON.parse(localStorage.getItem(RT_KEY+league)||"null");if(c&&Date.now()-c.t<6*36e5)return c}catch(e){}
+  if(RT_PEND.has(league))return RT_PEND.get(league);
+  const job=(async()=>{
+    const cur=await standings(league);if(!cur||cur.length<6)return null;
+    const ids=[...new Set(cur.map(x=>x.id))],idset=new Set(ids);
+    let prior=null;
+    if(cur.season){const prev=await standings(league,cur.season-1);
+      if(prev&&prev.length>=6){let G=0,P=0;prev.forEach(x=>{if(x.gp>0){G+=x.gf;P+=x.gp}});const avg=P?G/P:1.35;prior={};
+        prev.forEach(x=>{if(x.gp>=10&&idset.has(x.id))prior[x.id]=[clamp((x.gf/x.gp)/avg,0.4,2.5),clamp((x.ga/x.gp)/avg,0.4,2.5)]})}}
+    const seen=new Map();
+    for(let i=0;i<ids.length;i+=5){onStep&&onStep(`Liga kuchi reytingi: ${Math.min(i+5,ids.length)}/${ids.length} jamoa natijalari…`);
+      const res=await Promise.allSettled(ids.slice(i,i+5).map(id=>getJSON(API+league+"/teams/"+id+"/schedule")));
+      res.forEach(r=>{if(r.status!=="fulfilled")return;parseSchedule(r.value).forEach(m=>{if(m.done&&isFinite(m.hs)&&isFinite(m.as)&&idset.has(m.hid)&&idset.has(m.aid))seen.set(m.id,m)})});
+      ids.slice(i,i+5).forEach(id=>cache.delete(API+league+"/teams/"+id+"/schedule"))}
+    if(seen.size<ids.length)return null;
+    const out=Object.assign({t:Date.now(),league,prior:!!prior},fitRatings([...seen.values()],ids,prior));
+    try{localStorage.setItem(RT_KEY+league,JSON.stringify(out))}catch(e){}
+    return out})();
+  RT_PEND.set(league,job);try{return await job}finally{RT_PEND.delete(league)}
+}
+/* Bukmeker ehtimollaridan kelib chiqadigan kutilgan gollar */
+function impliedLambdas(p1,px,p2,o25){let best=null,be=1e9;
+  for(let lh=0.2;lh<=4.01;lh+=0.05)for(let la=0.2;la<=4.01;la+=0.05){const ph=poisPMF(lh,9),pa=poisPMF(la,9);let a=0,b=0,c=0,o=0;
+    for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=ph[i]*pa[j];if(i>j)a+=p;else if(i===j)b+=p;else c+=p;if(i+j>2)o+=p}
+    const e=(a-p1)**2+(b-px)**2+(c-p2)**2+(o25!=null?(o-o25)**2:0);if(e<be){be=e;best=[lh,la]}}
+  return best}
 
 async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
   onStep("Jamoalar topilmoqda…");
@@ -629,6 +691,8 @@ async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
   const [tbH,tbA0,tbC0]=await Promise.all([standings(H.league),A.league!==H.league?standings(A.league):null,(compLeague!==H.league&&compLeague!==A.league)?standings(compLeague):null]);
   const tbA=tbA0||tbH,tbComp=tbC0||(compLeague===A.league?tbA:tbH);
   const trH=tableRates(tbH,H.id),trA=tableRates(tbA,A.id);
+  onStep("Jamoalar kuchi hisoblanmoqda…");
+  const rtH=await leagueRatings(H.league,onStep),rtA=A.league===H.league?rtH:await leagueRatings(A.league,onStep);
 
   /* liga bazasi va jamoa profillari */
   const rowsAll=[...pH.rows,...pA.rows],base={};
@@ -683,24 +747,38 @@ async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
   F.external={score:1,note:`Uy maydoni ustunligi (${ev?.gameInfo?.venue?.fullName||"uy stadioni"}). ${hard?"Qattiq o'yin kutiladi: qoidabuzarliklar ko'p, kartochkalar ehtimoli yuqori. ":""}Ob-havo va hakam ma'lumoti manbada yo'q.`};
 
   /* kutilgan gollar */
-  let lh=avgH*tH.attH*tA.defA, la=avgA*tA.attA*tH.defH;
-  /* mavsum jadvali bo'yicha kuch (butun mavsum) — so'nggi o'yinlar bilan teng ulushda */
-  if(trH&&trA&&trH.t.gp>=3&&trA.t.gp>=3){const lgAvg=(trH.avg+trA.avg)/2;lh=0.5*lh+0.5*lgAvg*1.12*trH.att*trA.def;la=0.5*la+0.5*lgAvg*0.88*trA.att*trH.def}
-  if(pH.rows.length>=3&&pA.rows.length>=3){lh=0.6*lh+0.4*mu.sot[0]*convRate;la=0.6*la+0.4*mu.sot[1]*convRate}
-  const adj=F.squad.score+F.motivation.score+F.h2h.score*0.5;
-  lh*=Math.exp(0.04*adj);la*=Math.exp(-0.04*adj);
-  if(H.league!==A.league){const w=l=>TOP5.has(l)?1:0;const d=w(H.league)-w(A.league);lh*=Math.exp(0.15*d);la*=Math.exp(-0.15*d)}
-  lh=clamp(lh,0.25,4.5);la=clamp(la,0.2,4);
+  /* 1) Jamoa kuchi reytingi (raqib kuchi hisobga olingan, butun liga bo'yicha) */
+  const RH=rtH?.teams?.[H.id],RA=rtA?.teams?.[A.id],same=H.league===A.league,SH=lstr(H.league),SA=lstr(A.league);
+  let lh,la,method=[];
+  if(RH&&RA){const gam=same?rtH.gam:Math.sqrt(rtH.gam*rtA.gam),hh=Math.sqrt(same?rtH.H:Math.sqrt(rtH.H*rtA.H)),sc=same?1:SH/SA;
+    lh=gam*hh*RH[0]*RA[1]*sc;la=gam/hh*RA[0]*RH[1]/sc;method.push(`jamoa kuchi reytingi (${rtH.n}${same?"":"+"+rtA.n} ta liga o'yini${rtH.prior?", o'tgan mavsum bilan":""})`);
+    if(!same)method.push(`liga saviyasi: ${leagueLabel(H.league)} ${Math.round(SH*100)}, ${leagueLabel(A.league)} ${Math.round(SA*100)}`)}
+  else if(trH&&trA&&trH.t.gp>=3&&trA.t.gp>=3){const lgAvg=(trH.avg+trA.avg)/2;lh=lgAvg*1.12*trH.att*trA.def*(same?1:SH/SA);la=lgAvg*0.88*trA.att*trH.def*(same?1:SA/SH);method.push("turnir jadvali bo'yicha kuch")}
+  else{lh=avgH*tH.attH*tA.defA;la=avgA*tA.attA*tH.defH;method.push("oxirgi o'yinlar (reyting topilmadi)")}
+  /* 2) Imkoniyat sifati: darvozaga aniq zarbalar */
+  if(pH.rows.length>=3&&pA.rows.length>=3){lh=0.75*lh+0.25*mu.sot[0]*convRate;la=0.75*la+0.25*mu.sot[1]*convRate;method.push("aniq zarbalar sifati 25%")}
+  /* 3) Hozirgi holat: charchoq, motivatsiya, o'zaro o'yinlar, forma */
+  const adj=F.squad.score+F.motivation.score+F.h2h.score*0.5+F.form.score*0.5;
+  lh*=Math.exp(0.035*adj);la*=Math.exp(-0.035*adj);
+  /* 4) Bukmeker bahosi bilan moslashtirish (bozor — eng kuchli kuch ko'rsatkichi) */
+  const o0=odds?.od;
+  if(o0&&o0["1x2:1"]&&o0["1x2:x"]&&o0["1x2:2"]){const inv=1/o0["1x2:1"]+1/o0["1x2:x"]+1/o0["1x2:2"];
+    const o25=o0["g:o:2.5"]&&o0["g:u:2.5"]?(1/o0["g:o:2.5"])/((1/o0["g:o:2.5"])+(1/o0["g:u:2.5"])):null;
+    const im=impliedLambdas((1/o0["1x2:1"])/inv,(1/o0["1x2:x"])/inv,(1/o0["1x2:2"])/inv,o25);
+    if(im){lh=Math.exp(0.6*Math.log(lh)+0.4*Math.log(im[0]));la=Math.exp(0.6*Math.log(la)+0.4*Math.log(im[1]));method.push("bukmeker bahosi 40%")}}
+  lh=clamp(lh,0.2,4.5);la=clamp(la,0.15,4);
 
   const r={homeId:H.id,awayId:A.id,home:{name:H.name,short:Hs,position:stH?`${stH.rank}-o'rin, ${stH.pts} ochko`:H.leagueName,form:formH,homeAway:tH.home.gf!=null?`Uyda: o'yiniga ${f1(tH.home.gf)} gol urib, ${f1(tH.home.ga)} o'tkazadi`:""},
     away:{name:A.name,short:As,position:stA?`${stA.rank}-o'rin, ${stA.pts} ochko`:A.leagueName,form:formA,homeAway:tA.away.gf!=null?`Safarda: o'yiniga ${f1(tA.away.gf)} gol urib, ${f1(tA.away.ga)} o'tkazadi`:""},
     competition:ev?.header?.league?.name||leagueLabel(compLeague),kickoff:up?fmtTime(up.date):"",league:compLeague,
-    standings:tableSlice(tbComp,H.id,A.id),standingsTitle:leagueLabel(compLeague),
+    standings:tableSlice(tbComp,H.id,A.id),standingsTitle:leagueLabel(compLeague),method:method.join(" + "),
+    power:RH&&RA?{h:[Math.round(100*RH[0]),Math.round(100/RH[1]),Math.round(100*Math.sqrt(RH[0]/RH[1])*(same?1:SH)),RH[3],rtH.size],a:[Math.round(100*RA[0]),Math.round(100/RA[1]),Math.round(100*Math.sqrt(RA[0]/RA[1])*(same?1:SA)),RA[3],rtA.size]}:null,
     lambdaHome:r2(lh),lambdaAway:r2(la),mu,odds:odds?.od||null,oddsSrc:odds?.src||[],swapped,
     nGoals:Math.min(tH.n,tA.n),nStats:Math.min(pH.rows.length,pA.rows.length),
     factors:FACTORS.map(([k])=>Object.assign({key:k},F[k])),
     table:[
       ["Gollar",[tH.all.gf,tH.all.ga],[tA.all.gf,tA.all.ga],[lh,la]],
+      ...(RH&&RA?[["Hujum kuchi (100 = liga o'rtachasi)",[100*RH[0],null],[100*RA[0],null],null],["Himoya kuchi (100 dan yuqori — mustahkam)",[100/RH[1],null],[100/RA[1],null],null]]:[]),
       ["Kutilgan gol (aniq zarbadan)",[xgH,prof.H.sot.a*convRate],[xgA,prof.A.sot.a*convRate],null],
       ["Darvozaga aniq zarba",[prof.H.sot.f,prof.H.sot.a],[prof.A.sot.f,prof.A.sot.a],mu.sot],
       ["Jami zarba",[prof.H.sh.f,prof.H.sh.a],[prof.A.sh.f,prof.A.sh.a],mu.sh],
@@ -716,7 +794,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
     const dif=Math.max(Math.abs(mp1-md.p1),Math.abs(mp2-md.p2));r.marketP=[r2(mp1),r2(1-mp1-mp2),r2(mp2)];conf=dif<0.07&&r.nStats>=4?"yuqori":dif>0.15?"past":"o'rta"}
   r.confidence=conf;
   const fav=md.p1>md.p2?Hs:As,ct=mu.c[0]+mu.c[1],yt=mu.y[0]+mu.y[1];
-  r.summary=`Model ${Hs} uchun ${lh.toFixed(2)}, ${As} uchun ${la.toFixed(2)} kutilgan gol hisobladi. G'alaba ehtimoli: ${Hs} ${pct(md.p1)}, durang ${pct(md.px)}, ${As} ${pct(md.p2)} — favorit ${fav}. Eng ehtimolli hisob ${md.list[0].i}:${md.list[0].j}. `+
+  r.summary=`Taxminiy hisob jamoalar kuchi va saviyasiga qarab hisoblandi: ${method.join(", ")}. `+(r.power?`Kuch indeksi: ${Hs} ${r.power.h[2]} (ligada ${r.power.h[3]}-kuchli), ${As} ${r.power.a[2]} (ligada ${r.power.a[3]}-kuchli). `:"")+`Natijada ${Hs} uchun ${lh.toFixed(2)}, ${As} uchun ${la.toFixed(2)} kutilgan gol. G'alaba ehtimoli: ${Hs} ${pct(md.p1)}, durang ${pct(md.px)}, ${As} ${pct(md.p2)} — favorit ${fav}. Eng ehtimolli hisob ${md.list[0].i}:${md.list[0].j}. `+
     `Burchaklar ≈ ${ct.toFixed(1)} (${Hs} ${mu.c[0].toFixed(1)}, ${As} ${mu.c[1].toFixed(1)}), darvozaga aniq zarbalar ≈ ${(mu.sot[0]+mu.sot[1]).toFixed(1)}, jami zarbalar ≈ ${(mu.sh[0]+mu.sh[1]).toFixed(1)}, sariq kartochkalar ≈ ${yt.toFixed(1)}, qoidabuzarliklar ≈ ${foulT.toFixed(0)}.`+
     (trH&&trA?` Jadvalda ${Hs} ${trH.t.rank}-o'rinda (${trH.t.pts} ochko), ${As} ${trA.t.rank}-o'rinda (${trA.t.pts} ochko).`:"")+
     (r.marketP?` Bukmeker ehtimollari: ${Hs} ${pct(r.marketP[0])}, durang ${pct(r.marketP[1])}, ${As} ${pct(r.marketP[2])} — model bilan ${conf==="yuqori"?"mos keladi":conf==="past"?"sezilarli farq qiladi":"qisman mos"}.`:"")+
@@ -826,6 +904,9 @@ function card(m,n){
   const dg=el("div","digits");dg.append(el("div","digit",md.list[0].i),el("span","sep",":"),el("div","digit",md.list[0].j));
   sc.append(nh,dg,na);c.append(sc);
   const sub=el("div","sub");sub.append("Eng ehtimolli hisob ",el("b",null,pct(md.list[0].p))," · kutilgan gol ",el("b",null,md.lh.toFixed(2)+" – "+md.la.toFixed(2))," · ishonch: "+(r.confidence||"o'rta"));c.append(sub);
+  if(r.power){const pw=el("div","power");const side=(cls,nm,p)=>{const d=el("div","pw "+cls);d.append(el("span","pn",nm),el("b",null,String(p[2])),el("span","pr",`ligada ${p[3]}/${p[4]} · hujum ${p[0]} · himoya ${p[1]}`));return d};
+    const tot=r.power.h[2]+r.power.a[2],bar=el("div","pbar");const bh=el("span","h");bh.style.width=(100*r.power.h[2]/tot)+"%";bar.append(bh);
+    pw.append(el("div","plh","Jamoa kuchi indeksi"),side("h",Hs,r.power.h),bar,side("a",As,r.power.a));c.append(pw)}
   const bar=el("div","bar1x2");
   [[md.p1,"var(--home)"],[md.px,"var(--draw)"],[md.p2,"var(--away)"]].forEach(([p,col])=>{const d=el("div",null,pct(p));d.style.flexBasis=(p*100)+"%";d.style.background=col;bar.append(d)});
   c.append(bar);
@@ -874,7 +955,7 @@ function card(m,n){
   det.append(tw,el("p","summary",r.summary||""));
   const d=r.diag;
   det.append(el("p","tabdesc",(d?`Ma'lumot sifati: ${Hs} — ${d.nH} ta liga o'yini (${d.sH} tasida to'liq statistika), ${As} — ${d.nA} (${d.sA}). O'zaro o'yinlar: ${d.h2h} ta. Gol/aniq zarba nisbati: ${d.conv}. `:"")+
-    `Turnir jadvali: ${d&&d.table?"hisobga olindi":"topilmadi"}. Bukmeker koeffitsienti: ${r.odds?(r.oddsSrc||[]).join(", ")||"bor":"topilmadi"}. Tahlil qilingan bozorlar: ${buildMarkets(r).length} ta. Manba: ESPN ochiq ma'lumotlari.`));
+    `Hisob usuli: ${r.method||"—"}. Turnir jadvali: ${d&&d.table?"hisobga olindi":"topilmadi"}. Bukmeker koeffitsienti: ${r.odds?(r.oddsSrc||[]).join(", ")||"bor":"topilmadi"}. Tahlil qilingan bozorlar: ${buildMarkets(r).length} ta. Manba: ESPN ochiq ma'lumotlari.`));
   c.append(det);return c;
 }
 
