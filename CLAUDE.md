@@ -10,7 +10,7 @@ Barcha matn, narx va qoidalar uchun manba: **YORIQNOMA.md**. Undagi «Qoidalar �
 - Bot suhbati **animatsiya** qilinadi (`templates/chat.html`), haqiqiy Telegram yozuvi emas.
 - Har **4 soatda** bitta yangi reel. Joylashni **GitHub Actions** bajaradi (`.github/workflows/post.yml`, kalitlar repo Secrets'da: `META_TOKEN`, `AZURE_SPEECH_KEY`).
 - **Claude'ning kunlik vazifasi — kontent yozish:** `data/queue.json` da joylanmagan reellar 8 tadan kam qolsa, «Yangi reel qo'shish» bo'yicha yangilarini yozing (kadrlarni tekshirib), tartib raqami bilan navbat oxiriga qo'shing va push qiling. Claude o'zi joylamaydi.
-- **Joylash nazorati (egasi ruxsat bergan, 2026-11-30):** har uyg'onishda `data/posted.jsonl` dagi oxirgi postga qarang. U **6 soatdan** eski bo'lsa va navbatda reel bo'lsa, GitHub jadvali o'tkazib yuborgan bo'ladi: workflow'ni ishga tushiring — `gh api -X POST repos/alyorbek-tukhtasinov/taklifim-reels/actions/workflows/post.yml/dispatches -f ref=main` — va hisobotda qisqa ayting. Bir uyg'onishda bir martadan ortiq ishga tushirmang. Joylashni baribir Actions bajaradi.
+- **Joylash nazorati (egasi ruxsat bergan, 2026-11-30):** har uyg'onishda `data/posted.jsonl` dagi oxirgi postga qarang. U **6 soatdan** eski bo'lsa va navbatda reel bo'lsa, GitHub jadvali o'tkazib yuborgan bo'ladi: workflow'ni ishga tushiring — `gh api -X POST repos/Temurbek052222/prognoz/actions/workflows/post.yml/dispatches -f ref=main` — va hisobotda qisqa ayting. Bir uyg'onishda bir martadan ortiq ishga tushirmang. Joylashni baribir Actions bajaradi.
 - Reellar navbatda **raqam tartibida** turishi kerak (4-qadamdan oldin 5-qadam chiqmasin).
 
 ## Avtomatik joylash (rejalashtirilgan ishga tushirishda)
