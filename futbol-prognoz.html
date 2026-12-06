@@ -185,6 +185,19 @@ table.stab tr.gap td{color:var(--muted);padding:2px;text-align:left}
 .fx button[disabled]{background:rgba(255,255,255,.18);color:var(--on-pitch);cursor:default}
 .fnote{font-size:12.5px;opacity:.85;padding:8px 6px}
 @media (max-width:620px){.league{grid-template-columns:1fr}.league label{display:none}}
+.sizes{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.sizeb{font:700 13px var(--f-num);min-width:40px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.sizeb[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1b1404}
+.leg .lk{font-weight:400;color:var(--muted)}
+.lgo{display:inline-block;margin-left:6px;font:600 10.5px var(--f-body);background:var(--away);color:#fff;border-radius:5px;padding:1px 6px}
+.lmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.stars{color:var(--amber);letter-spacing:1px}
+.altb{font:600 11.5px var(--f-body);border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:7px;padding:4px 8px;cursor:pointer}
+.sumbox{margin-top:10px;display:grid;gap:6px}
+.sumbox .snote{font-size:12.5px;color:var(--muted)}
+.sumbox .warn{color:var(--away)}
+.risk{display:inline-block;font:700 12px var(--f-body);border-radius:99px;padding:4px 10px;color:#fff;justify-self:start}
+.risk.lo{background:var(--good)}.risk.md{background:var(--amber);color:#1b1404}.risk.hi{background:var(--away)}.risk.vhi{background:#8b1e10}
 .disc{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.55;max-width:75ch}
 @media (max-width:620px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.teams2{grid-template-columns:1fr}.fac{grid-template-columns:1fr}.fac .note{grid-column:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -221,7 +234,7 @@ table.stab tr.gap td{color:var(--muted);padding:2px;text-align:left}
       <button class="tab" role="tab" data-k="best" aria-selected="true">Eng qulay ★</button>
       <button class="tab" role="tab" data-k="safe" aria-selected="false">Ishonchli</button>
       <button class="tab" role="tab" data-k="mid" aria-selected="false">Muvozanatli</button>
-      <button class="tab" role="tab" data-k="value" aria-selected="false">Qiymatli</button>
+      <button class="tab" role="tab" data-k="risk" aria-selected="false">Riskli</button>
     </div>
     <div class="cats" id="cats" role="group" aria-label="Bozor turi">
       <button type="button" class="chipb" data-c="all" aria-pressed="true">Hammasi</button>
@@ -233,12 +246,20 @@ table.stab tr.gap td{color:var(--muted);padding:2px;text-align:left}
       <button type="button" class="chipb" data-c="y" aria-pressed="false">Kartochkalar</button>
       <button type="button" class="chipb" data-c="other" aria-pressed="false">Qoidabuzarlik, offsayd</button>
     </div>
+    <div class="sizes" id="sizes" role="group" aria-label="Kupon hajmi"><span>Kupon hajmi:</span>
+      <button type="button" class="sizeb" data-s="auto" aria-pressed="true">Avto</button>
+      <button type="button" class="sizeb" data-s="2" aria-pressed="false">2</button>
+      <button type="button" class="sizeb" data-s="3" aria-pressed="false">3</button>
+      <button type="button" class="sizeb" data-s="4" aria-pressed="false">4</button>
+      <button type="button" class="sizeb" data-s="5" aria-pressed="false">5</button>
+    </div>
     <p class="tabdesc" id="tabdesc"></p>
     <div id="legs"></div>
     <div class="total">
       <div><div class="lb">Kupon o'tish ehtimoli</div><div class="big" id="totP">—</div></div>
       <div style="text-align:right"><div class="lb">Adolatli koeffitsient</div><div class="big" id="totO">—</div></div>
     </div>
+    <div class="sumbox" id="sumbox"></div>
     <button class="btn copy" id="copy" type="button">Kuponni nusxalash</button>
     <p class="tabdesc">Adolatli koeffitsient = 1 ÷ ehtimol. Bukmeker bundan yuqori koeffitsient bersagina tikish matematik jihatdan foydali.</p>
   </section>
@@ -273,9 +294,10 @@ const excluded=new Set();
 const LS="futbolPrognozWeb.v2";
 
 /* ---------- saqlash ---------- */
-function save(){try{localStorage.setItem(LS,JSON.stringify({tab,cats,excluded:[...excluded],mine}))}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify({tab,cats,size,manual,alt,mine}))}catch(e){}}
 function restore(){try{const d=JSON.parse(localStorage.getItem(LS)||"null");if(!d)return;
-  if(["best","safe","mid","value"].includes(d.tab))tab=d.tab;if(d.cats&&d.cats in CATSETS)cats=d.cats;(d.excluded||[]).forEach(k=>excluded.add(String(k)));
+  if(["best","safe","mid","risk"].includes(d.tab))tab=d.tab;else if(d.tab==="value")tab="risk";if(d.cats&&d.cats in CATSETS)cats=d.cats;
+  if(d.size==="auto"||[2,3,4,5].includes(d.size))size=d.size;if(d.manual&&typeof d.manual==="object")manual=d.manual;if(d.alt&&typeof d.alt==="object")alt=d.alt;
   if(Array.isArray(d.mine))mine=d.mine.filter(m=>m&&m.r&&m.id);}catch(e){}}
 
 /* ---------- internet ---------- */
@@ -501,14 +523,26 @@ function buildMarkets(r){
 }
 /* "Eng kerakli" tanlov: ehtimol + ma'lumot ishonchliligi + bukmekerga nisbatan qiymat */
 function relOf(r,cat){const n=(cat==="res"||cat==="ah"||cat==="goals"||cat==="half")?(r.nGoals??6):(r.nStats??4);return REL[cat]*(n/(n+3))}
-function scoreM(m,r,mode){const adj=0.5+(m.eff-0.5)*relOf(r,m.cat);const v=m.ev!=null?clamp(m.ev,-0.3,0.3):0;return adj+(mode==="value"?v*3:v*0.6)}
-const MODES={best:[0.6,0.82],safe:[0.65,0.88],mid:[0.5,0.68],value:[0.4,0.92]};
-function pick(r,mode,cats){
+/* Riskli rejim: koeffitsienti ~1.8–2.5 bo'lgan oraliqdan eng ishonchlisi; bukmekerga nisbatan qiymat kuchliroq hisobga olinadi */
+/* Bukmekerlarda eng ko'p tikiladigan, tushunarli bozorlar (chorak chiziqlardan ko'ra) biroz ustun */
+const POP=/^(1x2:|dc:|cb:|btts:|ht:[12x]$)|^ah:[ha]:-?(0\.5|1|1\.5|2)$|^g:[ou]:(1\.5|2\.5|3\.5)$|^it[12]:[ou]:(0\.5|1\.5)$|^(c|sot|y):[ou]:/;
+function scoreM(m,r,mode){const rel=relOf(r,m.cat),adj=0.5+(m.eff-0.5)*rel,v=m.ev!=null?clamp(m.ev,-0.3,0.3):0,pop=POP.test(m.id)?1:0;
+  if(mode==="risk")return adj-0.5*Math.abs(m.eff-0.48)+0.03*pop+v*1.2;
+  return adj+0.015*pop+v*0.6}
+const MODES={best:[0.6,0.82],safe:[0.65,0.88],mid:[0.5,0.68],risk:[0.4,0.56]};
+const MODE_FALLBACK={best:[0.5,0.9],safe:[0.55,0.92],mid:[0.45,0.75],risk:[0.34,0.62]};
+/* Har o'yin uchun nomzodlar ro'yxati (eng yaxshisidan boshlab), bir xil ma'nodagi tanlovlar tashlanadi */
+function pickList(r,mode,cats,n){
   let ms=buildMarkets(r);if(cats)ms=ms.filter(m=>cats.includes(m.cat));
-  const [lo,hi]=MODES[mode]||MODES.best;let pool=ms.filter(m=>m.eff>=lo&&m.eff<=hi&&(mode!=="value"||(m.ev!=null&&m.ev>0.02)));
-  if(!pool.length&&mode!=="value")pool=ms.filter(m=>m.eff<=0.9&&m.eff>=0.5);
-  let best=null,bs=-9;for(const m of pool){const s=scoreM(m,r,mode);if(s>bs){bs=s;best=m}}return best;
+  const [lo,hi]=MODES[mode]||MODES.best;let pool=ms.filter(m=>m.eff>=lo&&m.eff<=hi);
+  if(!pool.length){const [a,b]=MODE_FALLBACK[mode]||MODE_FALLBACK.best;pool=ms.filter(m=>m.eff>=a&&m.eff<=b)}
+  const out=[];pool.map(m=>({m,s:scoreM(m,r,mode)})).sort((a,b)=>b.s-a.s).forEach(({m,s})=>{
+    if(out.length>=(n||4))return;if(out.some(o=>Math.abs(o.eff-m.eff)<0.006&&o.cat===m.cat))return;m.score=s;out.push(m)});
+  return out;
 }
+function pick(r,mode,cats){return pickList(r,mode,cats,1)[0]||null}
+/* Tanlov ishonchliligi: bozor turi, ma'lumot hajmi va modelning bukmeker bilan mosligi */
+function legStars(r,m){const f=r.confidence==="yuqori"?1.06:r.confidence==="past"?0.86:1;const q=relOf(r,m.cat)*f;return q>=0.72?3:q>=0.6?2:1}
 function topPicks(r,n){const used={},out=[];
   buildMarkets(r).filter(m=>m.eff>=0.58&&m.eff<=0.86).map(m=>({m,s:scoreM(m,r,"best")})).sort((a,b)=>b.s-a.s)
     .forEach(x=>{if(out.length<n&&!used[x.m.cat]){used[x.m.cat]=1;out.push(x.m)}});return out}
@@ -770,7 +804,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
 
   const r={homeId:H.id,awayId:A.id,home:{name:H.name,short:Hs,position:stH?`${stH.rank}-o'rin, ${stH.pts} ochko`:H.leagueName,form:formH,homeAway:tH.home.gf!=null?`Uyda: o'yiniga ${f1(tH.home.gf)} gol urib, ${f1(tH.home.ga)} o'tkazadi`:""},
     away:{name:A.name,short:As,position:stA?`${stA.rank}-o'rin, ${stA.pts} ochko`:A.leagueName,form:formA,homeAway:tA.away.gf!=null?`Safarda: o'yiniga ${f1(tA.away.gf)} gol urib, ${f1(tA.away.ga)} o'tkazadi`:""},
-    competition:ev?.header?.league?.name||leagueLabel(compLeague),kickoff:up?fmtTime(up.date):"",league:compLeague,
+    competition:ev?.header?.league?.name||leagueLabel(compLeague),kickoff:up?fmtTime(up.date):"",kickoffISO:up?up.date:null,league:compLeague,
     standings:tableSlice(tbComp,H.id,A.id),standingsTitle:leagueLabel(compLeague),method:method.join(" + "),
     power:RH&&RA?{h:[Math.round(100*RH[0]),Math.round(100/RH[1]),Math.round(100*Math.sqrt(RH[0]/RH[1])*(same?1:SH)),RH[3],rtH.size],a:[Math.round(100*RA[0]),Math.round(100/RA[1]),Math.round(100*Math.sqrt(RA[0]/RA[1])*(same?1:SA)),RA[3],rtA.size]}:null,
     lambdaHome:r2(lh),lambdaAway:r2(la),mu,odds:odds?.od||null,oddsSrc:odds?.src||[],swapped,
@@ -896,7 +930,7 @@ function card(m,n){
   const top=el("div","mtop");top.append(el("span","comp",`${n+1} · ${r.competition||""}`));
   const right=el("span");if(r.kickoff)right.append(el("span","pill",r.kickoff));
   right.append(el("span","pill","Yangilangan "+fmtTime(m.at)));
-  const del=el("button","pill","✕ O'chirish");del.type="button";del.addEventListener("click",()=>{mine=mine.filter(x=>x.id!==m.id);excluded.delete(m.id);renderAll()});right.append(del);
+  const del=el("button","pill","✕ O'chirish");del.type="button";del.addEventListener("click",()=>{mine=mine.filter(x=>x.id!==m.id);delete manual[m.id];renderAll()});right.append(del);
   top.append(right);c.append(top);
   const sc=el("div","score");
   const nh=el("div","nm h",H);if(r.home.position)nh.append(el("span","pos",r.home.position));
@@ -959,31 +993,59 @@ function card(m,n){
   c.append(det);return c;
 }
 
-const TABS={best:"Har o'yin uchun 300 dan ortiq bozor tahlil qilinadi: natija, fora, gollar, taymlar, burchaklar, aniq zarbalar, zarbalar, kartochkalar, qoidabuzarlik, offsayd. Ehtimoli 60–82% bo'lgan, ma'lumoti eng ishonchli tanlov olinadi.",
-  safe:"Har o'yindan ehtimoli eng yuqori tanlov (90% dan oshganlari koeffitsienti juda past bo'lgani uchun olinmaydi).",
-  mid:"Har o'yindan 50–68% ehtimolli eng kuchli tanlov: koeffitsient yuqoriroq, xavf ham.",
-  value:"Faqat bukmeker modeldan past baholagan tanlovlar (qiymatli tikish). Koeffitsienti topilmagan o'yinlar kuponga kirmaydi."};
+const TABS={best:"Eng qulay: har o'yindan 60–82% ehtimolli, ma'lumoti eng ishonchli tanlov. «Avto» hajmda faqat ishonchli (★★ va yuqori) o'yinlar kuponga kiradi, eng ko'pi 5 ta.",
+  safe:"Ishonchli: 65–88% ehtimolli tanlovlar. Koeffitsient past, lekin kupon ko'proq o'tadi. «Avto» hajmda eng ko'pi 6 ta o'yin.",
+  mid:"Muvozanatli: 50–68% ehtimolli tanlovlar, koeffitsient 1.5–2.0 atrofida. «Avto» hajmda eng ko'pi 4 ta o'yin.",
+  risk:"Riskli: 40–56% ehtimolli, koeffitsienti taxminan 1.8–2.5 bo'lgan tanlovlar (P1/P2, foralar, TB 2.5/3.5, natija va gol kombinatsiyalari). Bukmeker past baholagan tanlovlarga ustunlik beriladi. «Avto» hajmda 3 tagacha o'yin: umumiy koeffitsient taxminan 6–15."};
+const AUTO_MAX={best:5,safe:6,mid:4,risk:3};
 const CATSETS={all:null,res:["res","ah"],goals:["goals"],half:["half"],c:["c"],shots:["sot","sh"],y:["y"],other:["f","o"]};
-let cats="all",couponText="";
+let cats="all",couponText="",size="auto",manual={},alt={};
+const altKey=m=>m.id+"|"+tab+"|"+cats;
+const started=r=>r.kickoffISO&&Date.parse(r.kickoffISO)<Date.now()-5*60e3;
+function riskLevel(p){return p>=0.35?["Past xavf","lo"]:p>=0.15?["O'rta xavf","md"]:p>=0.06?["Yuqori xavf","hi"]:["Juda yuqori xavf","vhi"]}
 function renderExpress(){
   $("tabdesc").textContent=TABS[tab];
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.k===tab)));
   document.querySelectorAll(".chipb").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cats)));
-  const L=$("legs");L.replaceChildren();let tot=1,n=0;const lines=[];
-  mine.forEach(m=>{const pk=pick(m.r,tab,CATSETS[cats]);const H=m.r.home.name,A=m.r.away.name;
-    if(!pk){const row=el("div","leg off");const d=el("div");d.append(el("div","t",H+" – "+A),el("div","m",tab==="value"?"Qiymatli tanlov topilmadi":"Bu turda mos tanlov topilmadi"));row.append(el("span"),d,el("span"));L.append(row);return}
-    const on=!excluded.has(m.id);
-    const row=el("label","leg"+(on?"":" off"));const cb=document.createElement("input");cb.type="checkbox";cb.checked=on;
-    cb.addEventListener("change",()=>{cb.checked?excluded.delete(m.id):excluded.add(m.id);renderAll()});
-    const mid=el("div");const mm=el("div","m");mm.append(el("span","lcat",CATNAME[pk.cat]),pk.label);mid.append(el("div","t",H+" – "+A),mm);
+  document.querySelectorAll(".sizeb").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===String(size))));
+  const L=$("legs");L.replaceChildren();
+  /* 1) har o'yin uchun tanlov va uning sifati */
+  const legs=mine.map(m=>{const list=pickList(m.r,tab,CATSETS[cats],4);const k=Math.min(alt[altKey(m)]||0,Math.max(0,list.length-1));const pk=list[k]||null;
+    return {m,list,k,pk,st:pk?legStars(m.r,pk):0,go:started(m.r)}});
+  /* 2) kuponga qaysi o'yinlar kiradi: avto — ishonchlilar, yoki tanlangan hajm bo'yicha eng kuchlilari */
+  const ok=legs.filter(x=>x.pk&&!x.go).sort((a,b)=>legStars(b.m.r,b.list[0])-legStars(a.m.r,a.list[0])||b.list[0].score-a.list[0].score);
+  const auto=new Set((size==="auto"?ok.filter(x=>x.st>=2||tab==="risk").slice(0,AUTO_MAX[tab]):ok.slice(0,+size)).map(x=>x.m.id));
+  let tot=1,n=0,bk=1,allBk=true;const lines=[];
+  legs.forEach(x=>{const {m,pk,list,k}=x,H=m.r.home.name,A=m.r.away.name;
+    if(!pk){const row=el("div","leg off");const d=el("div");d.append(el("div","t",H+" – "+A),el("div","m","Bu turda mos tanlov topilmadi"));row.append(el("span"),d,el("span"));L.append(row);return}
+    const on=m.id in manual?manual[m.id]:auto.has(m.id);
+    const row=el("div","leg"+(on?"":" off"));const cb=document.createElement("input");cb.type="checkbox";cb.checked=on;cb.setAttribute("aria-label",H+" – "+A+" kuponga");
+    cb.addEventListener("change",()=>{manual[m.id]=cb.checked;renderAll()});
+    const mid=el("div");const t=el("div","t",H+" – "+A);if(m.r.kickoff)t.append(el("span","lk"," · "+m.r.kickoff));if(x.go)t.append(el("span","lgo","boshlangan"));
+    const mm=el("div","m");mm.append(el("span","lcat",CATNAME[pk.cat]),pk.label);
+    const meta=el("div","lmeta");meta.append(el("span","stars","★".repeat(x.st)+"☆".repeat(3-x.st)),el("span",null,x.st===3?"ishonchli":x.st===2?"o'rtacha":"kuchsiz ma'lumot"));
+    if(list.length>1){const b=el("button","altb",`↻ boshqa tanlov ${k+1}/${list.length}`);b.type="button";b.addEventListener("click",()=>{alt[altKey(m)]=(k+1)%list.length;renderAll()});meta.append(b)}
+    mid.append(t,mm,meta);
     const p=el("div","p",pct(pk.eff));p.append(el("small",null,(pk.odds?"BK "+pk.odds.toFixed(2):"k. "+fair(pk.eff))));row.append(cb,mid,p);L.append(row);
-    if(on){tot*=pk.eff;n++;lines.push(`${n}. ${H} – ${A}${m.r.kickoff?" ("+m.r.kickoff+")":""}\n   ${CATNAME[pk.cat]}: ${pk.label} — ${pct(pk.eff)}, k. ${fair(pk.eff)}${pk.odds?" (BK "+pk.odds.toFixed(2)+")":""}`)}});
-  if(!n){$("totP").textContent="—";$("totO").textContent="—";couponText="";if(!mine.length)L.append(el("div","empty","Kupon tahlil qilingan o'yinlardan avtomatik tuziladi."));return}
+    if(on){tot*=pk.eff;n++;if(pk.odds)bk*=pk.odds;else allBk=false;
+      lines.push(`${n}. ${H} – ${A}${m.r.kickoff?" ("+m.r.kickoff+")":""}\n   ${CATNAME[pk.cat]}: ${pk.label} — ${pct(pk.eff)}, k. ${pk.odds?pk.odds.toFixed(2)+" (BK)":fair(pk.eff)}`)}});
+  const sum=$("sumbox");sum.replaceChildren();
+  if(!n){$("totP").textContent="—";$("totO").textContent="—";couponText="";
+    if(!mine.length)L.append(el("div","empty","Kupon tahlil qilingan o'yinlardan avtomatik tuziladi."));
+    else sum.append(el("div","snote","Kuponga o'yin tanlanmadi. Hajmni o'zgartiring yoki o'yinlarni belgilang."));return}
   $("totP").textContent=pct(tot);$("totO").textContent=(1/tot).toFixed(2);
-  couponText=`⚽ Futbol Prognoz — ekspress kupon\n\n${lines.join("\n")}\n\nO'tish ehtimoli: ${pct(tot)} · adolatli koeffitsient: ${(1/tot).toFixed(2)}`;
+  const [rl,rc]=riskLevel(tot),chip=el("span","risk "+rc,rl);
+  sum.append(chip,el("span","snote",` ${n} ta o'yin · har 100 ta shunday kupondan taxminan ${Math.max(1,Math.round(tot*100))} tasi o'tadi.`));
+  if(allBk&&n>1){const evc=bk*tot-1;sum.append(el("div","snote",`Bukmeker umumiy koeffitsienti: ${bk.toFixed(2)} (adolatli ${(1/tot).toFixed(2)}) — `+(evc>0.03?`model bo'yicha foydali (+${Math.round(evc*100)}%).`:evc<-0.03?`bukmeker foydasiga (${Math.round(evc*100)}%).`:"taxminan adolatli.")))}
+  const weak=legs.filter(x=>x.pk&&(x.m.id in manual?manual[x.m.id]:auto.has(x.m.id))&&x.st===1).length;
+  if(weak)sum.append(el("div","snote warn",`${weak} ta o'yinda ma'lumot kam — natijasi kamroq ishonchli.`));
+  if(tab==="risk"&&n>3)sum.append(el("div","snote warn","Riskli kuponda 3 tadan ko'p o'yin o'tish ehtimolini keskin pasaytiradi."));
+  couponText=`⚽ Futbol Prognoz — ${({best:"eng qulay",safe:"ishonchli",mid:"muvozanatli",risk:"riskli"})[tab]} ekspress\n\n${lines.join("\n")}\n\nO'tish ehtimoli: ${pct(tot)} (${rl.toLowerCase()}) · adolatli koeffitsient: ${(1/tot).toFixed(2)}`+(allBk&&n>1?` · BK: ${bk.toFixed(2)}`:"");
 }
-$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.k;renderAll()});
-$("cats").addEventListener("click",e=>{const b=e.target.closest(".chipb");if(!b)return;cats=b.dataset.c;renderAll()});
+const resetSel=()=>{manual={}};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.k;resetSel();renderAll()});
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".chipb");if(!b)return;cats=b.dataset.c;resetSel();renderAll()});
+$("sizes").addEventListener("click",e=>{const b=e.target.closest(".sizeb");if(!b)return;size=b.dataset.s==="auto"?"auto":+b.dataset.s;resetSel();renderAll()});
 $("copy").addEventListener("click",async()=>{if(!couponText)return;const b=$("copy");
   try{await navigator.clipboard.writeText(couponText);b.textContent="Nusxalandi ✓"}catch(e){
     const ta=document.createElement("textarea");ta.value=couponText;document.body.append(ta);ta.select();try{document.execCommand("copy");b.textContent="Nusxalandi ✓"}catch(_){b.textContent="Nusxalab bo'lmadi"}ta.remove()}
