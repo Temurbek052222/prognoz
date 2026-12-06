@@ -1,0 +1,76 @@
+{
+ "step": "Savol-javob · Sana o‘zgardi",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [
+  {
+   "bot": "ready"
+  }
+ ],
+ "beats": [
+  {
+   "say": "To‘y sanasi o‘zgardimi? Qayta chop etish shart emas!",
+   "cap": "Sana o‘zgardimi? 📅"
+  },
+  {
+   "say": "«O‘zgartirish»ni, keyin «Sana»ni bosasiz.",
+   "cap": "✏️ O‘zgartirish → 📅 Sana",
+   "actions": [
+    {
+     "at": 0.8,
+     "tap": "✏️ O‘zgartirish"
+    },
+    {
+     "at": 1.4,
+     "bot": "edit"
+    },
+    {
+     "at": 2.4,
+     "tap": "📅 Sana"
+    },
+    {
+     "at": 3,
+     "bot": "edit_date"
+    }
+   ]
+  },
+  {
+   "say": "Yangi sanani yozasiz — bo‘ldi.",
+   "cap": "Yangi sanani yozing ✅",
+   "actions": [
+    {
+     "at": 0.4,
+     "type": "23.05.2027"
+    },
+    {
+     "at": 1.9,
+     "bot": "edit_ok"
+    }
+   ]
+  },
+  {
+   "say": "Vaqt, to‘yxona yoki manzil o‘zgarsa ham xuddi shunday tuzatasiz.",
+   "cap": "🕰 Vaqt · 🏛 To‘yxona · 📍 Manzil ham"
+  },
+  {
+   "say": "Saytda taxminan bir daqiqada yangilanadi, mehmonlardagi havola o‘sha-o‘sha.",
+   "cap": "1 daqiqada yangilanadi ⏱"
+  }
+ ],
+ "end": {
+  "big": "Sana o‘zgarsa —<br>1 daqiqada",
+  "sub": "havola o‘zgarmaydi",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}

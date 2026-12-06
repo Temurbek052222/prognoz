@@ -88,5 +88,53 @@
     "kind": "bot",
     "spec": "specs/bot/15-insta-video.json",
     "caption": "captions/bot-15-insta-video.txt"
+  },
+  {
+    "name": "bot-16-guest-reply",
+    "kind": "bot",
+    "spec": "specs/bot/16-guest-reply.json",
+    "caption": "captions/bot-16-guest-reply.txt"
+  },
+  {
+    "name": "bot-17-free-preview",
+    "kind": "bot",
+    "spec": "specs/bot/17-free-preview.json",
+    "caption": "captions/bot-17-free-preview.txt"
+  },
+  {
+    "name": "bot-18-draft",
+    "kind": "bot",
+    "spec": "specs/bot/18-draft.json",
+    "caption": "captions/bot-18-draft.txt"
+  },
+  {
+    "name": "bot-19-paper",
+    "kind": "bot",
+    "spec": "specs/bot/19-paper.json",
+    "caption": "captions/bot-19-paper.txt"
+  },
+  {
+    "name": "bot-20-date-changed",
+    "kind": "bot",
+    "spec": "specs/bot/20-date-changed.json",
+    "caption": "captions/bot-20-date-changed.txt"
+  },
+  {
+    "name": "bot-21-daytime",
+    "kind": "bot",
+    "spec": "specs/bot/21-daytime.json",
+    "caption": "captions/bot-21-daytime.txt"
+  },
+  {
+    "name": "bot-22-receipt",
+    "kind": "bot",
+    "spec": "specs/bot/22-receipt.json",
+    "caption": "captions/bot-22-receipt.txt"
+  },
+  {
+    "name": "bot-23-what-guests-see",
+    "kind": "bot",
+    "spec": "specs/bot/23-what-guests-see.json",
+    "caption": "captions/bot-23-what-guests-see.txt"
   }
 ]

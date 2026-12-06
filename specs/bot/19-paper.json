@@ -1,0 +1,54 @@
+{
+ "step": "Qog‘oz yoki onlayn?",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [],
+ "beats": [
+  {
+   "say": "To‘yga taklifnoma hali ham qog‘ozdami?",
+   "cap": "Taklifnoma hali ham qog‘ozdami? 📜"
+  },
+  {
+   "say": "Chop etish, tarqatish, kutish shart emas. Botni ochib, Start bosasiz.",
+   "cap": "Botni oching → Start",
+   "actions": [
+    {
+     "at": 3,
+     "tap": "START"
+    },
+    {
+     "at": 3.3,
+     "user": "/start"
+    },
+    {
+     "at": 3.9,
+     "bot": "welcome"
+    }
+   ]
+  },
+  {
+   "say": "Ikki-uch daqiqada musiqali, xaritali sayt tayyor. Havolasi bir soniyada uzoqdagi qarindoshlarga ham boradi.",
+   "cap": "Musiqa · xarita · bitta havola 💌"
+  },
+  {
+   "say": "Sana yoki manzil o‘zgarsa, qayta chop etish yo‘q — botda tuzatasiz.",
+   "cap": "O‘zgarsa — qayta chop etish yo‘q ✏️"
+  }
+ ],
+ "end": {
+  "big": "Zamonaviy, qulay<br>muqobil",
+  "sub": "2–3 daqiqada ·<br>avval bepul",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}

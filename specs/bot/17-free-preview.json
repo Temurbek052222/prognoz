@@ -1,0 +1,56 @@
+{
+ "step": "Savol-javob · To‘lamasdan ko‘rsa bo‘ladimi?",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [
+  {
+   "bot": "ready"
+  }
+ ],
+ "beats": [
+  {
+   "say": "To‘lamasdan oldin taklifnomani ko‘rsa bo‘ladimi?",
+   "cap": "To‘lamasdan ko‘rsa bo‘ladimi? 👀"
+  },
+  {
+   "say": "Bo‘ladi! «Ko‘rib chiqish»ni bosing — saytingizni xuddi mehmon ko‘radigandek ochasiz.",
+   "cap": "«👀 Ko‘rib chiqish» ni bosing",
+   "actions": [
+    {
+     "at": 1.6,
+     "tap": "👀 Ko‘rib chiqish"
+    }
+   ]
+  },
+  {
+   "say": "To‘lovgacha saytda «Namuna» belgisi turadi. Bu bosqich mutlaqo bepul.",
+   "cap": "To‘lovgacha «NAMUNA» belgisi · bepul"
+  },
+  {
+   "say": "Yoqmasa — o‘zgartirasiz. Yoqsa — to‘laysiz, belgi olib tashlanadi.",
+   "cap": "Yoqsa — to‘laysiz 💳",
+   "actions": [
+    {
+     "at": 0.8,
+     "tap": "✏️ O‘zgartirish"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "big": "Avval ko‘ring,<br>keyin to‘lang",
+  "sub": "«Ko‘rib chiqish» —<br>bepul",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "step": "Mehmon saytda nimani ko‘radi?",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [
+  {
+   "bot": "link"
+  }
+ ],
+ "beats": [
+  {
+   "say": "Mehmonlaringiz havolani ochganda nimani ko‘radi?",
+   "cap": "Mehmon nimani ko‘radi? 👀"
+  },
+  {
+   "say": "Ochiladigan konvert, ismlaringiz, taklif matni va to‘ygacha qolgan vaqt.",
+   "cap": "Konvert · ismlar · ⏳ sanoq"
+  },
+  {
+   "say": "To‘yxona manzili, xarita tugmalari, to‘y dasturi va fon musiqasi.",
+   "cap": "📍 Xarita · 🗓 dastur · 🎵 musiqa"
+  },
+  {
+   "say": "Mehmon shu yerning o‘zida «Kelaman» deb javob beradi va tilak qoldiradi.",
+   "cap": "«Kelaman» va tilaklar ✅",
+   "actions": [
+    {
+     "at": 2,
+     "tap": "LINK"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "big": "Hammasi —<br>bitta saytda",
+  "sub": "telefonda tez ochiladi",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}

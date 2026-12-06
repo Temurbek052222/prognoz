@@ -1,0 +1,74 @@
+{
+ "step": "Savol-javob · Chekni qanday yuboraman?",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [
+  {
+   "bot": "pay"
+  }
+ ],
+ "beats": [
+  {
+   "say": "Pulni o‘tkazdim — endi chekni qanday yuboraman?",
+   "cap": "Chekni qanday yuboraman? 🧾"
+  },
+  {
+   "say": "Bot summani va karta raqamini ko‘rsatadi. Yetmish ming so‘mni shu kartaga o‘tkazasiz.",
+   "cap": "70 000 so‘mni kartaga o‘tkazing 💳"
+  },
+  {
+   "say": "O‘tkazma skrinshotini olasiz-da, qisqich belgisi orqali shu botga yuborasiz.",
+   "cap": "📎 → chek skrinshoti",
+   "actions": [
+    {
+     "at": 3.2,
+     "tap": "CLIP"
+    },
+    {
+     "at": 4,
+     "photo": "receipt"
+    },
+    {
+     "at": 4.8,
+     "bot": "receipt_ok"
+    }
+   ]
+  },
+  {
+   "say": "Admin tekshiradi — odatda bir necha daqiqada tasdiqlaydi.",
+   "cap": "Odatda bir necha daqiqada ⏳",
+   "actions": [
+    {
+     "at": 2.2,
+     "bot": "paid"
+    }
+   ]
+  },
+  {
+   "say": "Bir-ikki daqiqadan keyin saytingiz havolasi keladi.",
+   "cap": "Havola 1–2 daqiqada keladi 🎉",
+   "actions": [
+    {
+     "at": 1.4,
+     "bot": "link"
+    }
+   ]
+  }
+ ],
+ "end": {
+  "big": "Chek — botga,<br>havola — sizga",
+  "sub": "70 000 so‘m ·<br>avval bepul ko‘rasiz",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}

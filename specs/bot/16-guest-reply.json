@@ -1,0 +1,66 @@
+{
+ "step": "Savol-javob · Mehmon qanday javob beradi?",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [
+  {
+   "bot": "link"
+  }
+ ],
+ "beats": [
+  {
+   "say": "Mehmonlar «kelaman» yoki «kelolmayman» deb qanday javob beradi?",
+   "cap": "Mehmon qanday javob beradi? 🤔"
+  },
+  {
+   "say": "Juda oddiy: saytning o‘zida «Kelaman» yoki «Kela olmayman»ni bosadi, necha kishi kelishini yozadi.",
+   "cap": "Saytda «Kelaman» bosadi ✅"
+  },
+  {
+   "say": "Siz esa botda «Mening taklifnomalarim», keyin «Javoblar»ni bosasiz.",
+   "cap": "📂 → 📊 Javoblar",
+   "actions": [
+    {
+     "at": 1.4,
+     "tap": "kb:📂 Mening taklifnomalarim"
+    },
+    {
+     "at": 1.7,
+     "user": "📂 Mening taklifnomalarim"
+    },
+    {
+     "at": 2.3,
+     "bot": "my"
+    },
+    {
+     "at": 3.6,
+     "tap": "📊 Javoblar"
+    },
+    {
+     "at": 4.2,
+     "bot": "answers"
+    }
+   ]
+  },
+  {
+   "say": "Necha kishi keladi, kim kela olmaydi, tilaklar — hammasi telefoningizda.",
+   "cap": "Hammasi telefoningizda 📱"
+  }
+ ],
+ "end": {
+  "big": "Kim keladi —<br>oldindan bilasiz",
+  "sub": "javoblar va tilaklar ·<br>botda",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "step": "Marosimlar · Kechki yoki kunduzgi",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [
+  {
+   "bot": "q2"
+  }
+ ],
+ "beats": [
+  {
+   "say": "To‘yingiz kechqurunmi yoki kunduzimi? Ikkalasi ham bor.",
+   "cap": "Kechki yoki kunduzgi? 🌙☀️"
+  },
+  {
+   "say": "Marosim turida «Nikoh to‘yi, kunduzgi»ni tanlaysiz.",
+   "cap": "«Nikoh to‘yi (kunduzgi)»",
+   "actions": [
+    {
+     "at": 2.2,
+     "tap": "Nikoh to‘yi (kunduzgi)"
+    },
+    {
+     "at": 2.8,
+     "bot": "q3"
+    }
+   ]
+  },
+  {
+   "say": "Kechki to‘y odatda soat oltida, kunduzgisi o‘n ikki atrofida. Vaqtni o‘zingiz ham yozasiz.",
+   "cap": "Kechki ~18:00 · kunduzgi ~12:00 🕰"
+  },
+  {
+   "say": "Taklif matni va to‘y dasturi marosimga mos ravishda o‘zi qo‘yiladi.",
+   "cap": "Matn va dastur — o‘zi qo‘yiladi ✨"
+  }
+ ],
+ "end": {
+  "big": "Har marosimga<br>mos taklifnoma",
+  "sub": "avval bepul ko‘rasiz,<br>yoqsa to‘laysiz",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}

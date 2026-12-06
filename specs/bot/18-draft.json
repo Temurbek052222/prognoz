@@ -1,0 +1,60 @@
+{
+ "step": "Savol-javob · Keyin davom etsam bo‘ladimi?",
+ "keyboard": [
+  [
+   "✨ Taklifnoma yaratish",
+   "📂 Mening taklifnomalarim"
+  ],
+  [
+   "👀 Namunalar",
+   "💬 Yordam"
+  ]
+ ],
+ "keyboardFromStart": true,
+ "pre": [
+  {
+   "bot": "q5"
+  }
+ ],
+ "beats": [
+  {
+   "say": "Bugun vaqtim yo‘q, keyinroq davom etsam bo‘ladimi?",
+   "cap": "Keyin davom etsam bo‘ladimi? ⏳"
+  },
+  {
+   "say": "Bo‘ladi! Savollar o‘rtasida chiqib ketsangiz, bot keyinroq bir marta eslatadi.",
+   "cap": "Bot o‘zi eslatadi 🔔",
+   "actions": [
+    {
+     "at": 3.2,
+     "bot": "resume"
+    }
+   ]
+  },
+  {
+   "say": "«Davom ettirish»ni bossangiz, to‘xtagan joyingizdan boshlaysiz.",
+   "cap": "«▶️ Davom ettirish» — to‘xtagan joydan",
+   "actions": [
+    {
+     "at": 1,
+     "tap": "▶️ Davom ettirish"
+    },
+    {
+     "at": 1.6,
+     "bot": "q5"
+    }
+   ]
+  },
+  {
+   "say": "To‘lanmagan qoralama o‘n kun saqlanadi.",
+   "cap": "Qoralama <b>10 kun</b> saqlanadi 📝"
+  }
+ ],
+ "end": {
+  "big": "Shoshilmang —<br>qoralama saqlanadi",
+  "sub": "to‘xtagan joydan<br>davom etasiz",
+  "cta": "Telegram: @taklifimuz_bot",
+  "alt": "yoki profilimizdagi havolani bosing 👆",
+  "say": "Avval bepul ko‘rasiz, yoqsa to‘laysiz. Telegram’da taklifimuz bot."
+ }
+}
