@@ -19,6 +19,7 @@ jobs:
           node-version: "20"
 
       - name: Jamoalar bazasi va oflayn shriftlar
+        timeout-minutes: 15
         run: node scripts/build-data.mjs
 
       - uses: actions/setup-java@v4

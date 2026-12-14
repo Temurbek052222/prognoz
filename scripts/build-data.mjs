@@ -3,7 +3,8 @@
 import fs from "node:fs";
 const OUT="build-assets";fs.mkdirSync(OUT+"/data",{recursive:true});fs.mkdirSync(OUT+"/fonts",{recursive:true});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function j(u,tries=4){for(let i=0;i<tries;i++){try{const r=await fetch(u);if(r.status===429){await sleep(15000*(i+1));continue}if(!r.ok)return null;return await r.json()}catch(e){await sleep(3000)}}return null}
+async function j(u,tries=2){for(let i=0;i<tries;i++){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),15000);const r=await fetch(u,{signal:c.signal});clearTimeout(t);
+  if(r.status===429){await sleep(20000);continue}if(!r.ok)return null;return await r.json()}catch(e){await sleep(2000)}}return null}
 
 /* 1) ESPN: ilovadagi barcha turnirlar jamoalari (logotip bilan) */
 const html=fs.readFileSync("futbol-prognoz.html","utf8");
@@ -44,11 +45,12 @@ const EXTRA=[
  [4974,"Ghanaian Premier League","2026-2027","Gana · Premer-liga"],[4815,"Costa-Rica Liga FPD","2026-2027","Kosta-Rika · Primera"],
  [4818,"Honduras Liga Nacional de Futbol","2026-2027","Gonduras · Milliy liga"],[4513,"Venezuela Primera Division","2026","Venesuela · Primera"],
  [4685,"Bolivian Primera División","2026","Boliviya · Primera"],[4820,"Canadian Premier League","2026","Kanada · Premer-liga"]];
-const extraNames={};let tsdbN=0;
+const extraNames={};let tsdbN=0;const T0=Date.now(),BUDGET=9*60e3;
 for(const [id,name,season,uz] of EXTRA){
+  if(Date.now()-T0>BUDGET){console.log("TSDB vaqt tugadi, qolgani o'tkazildi:",uz);continue}
   const slug="x."+id;extraNames[slug]=uz;const found=new Map();
-  const a=await j(T+"search_all_teams.php?l="+encodeURIComponent(name));(a?.teams||[]).forEach(t=>found.set(t.idTeam,[t.strTeam,t.strTeamShort||t.strTeam,t.strBadge||""]));await sleep(2500);
-  const b=await j(T+"eventsseason.php?id="+id+"&s="+encodeURIComponent(season));(b?.events||[]).forEach(e=>{if(!found.has(e.idHomeTeam))found.set(e.idHomeTeam,[e.strHomeTeam,e.strHomeTeam,""]);if(!found.has(e.idAwayTeam))found.set(e.idAwayTeam,[e.strAwayTeam,e.strAwayTeam,""])});await sleep(2500);
+  const a=await j(T+"search_all_teams.php?l="+encodeURIComponent(name));(a?.teams||[]).forEach(t=>found.set(t.idTeam,[t.strTeam,t.strTeamShort||t.strTeam,t.strBadge||""]));await sleep(3000);
+  const b=found.size<12&&Date.now()-T0<BUDGET?await j(T+"eventsseason.php?id="+id+"&s="+encodeURIComponent(season)):null;(b?.events||[]).forEach(e=>{if(!found.has(e.idHomeTeam))found.set(e.idHomeTeam,[e.strHomeTeam,e.strHomeTeam,""]);if(!found.has(e.idAwayTeam))found.set(e.idAwayTeam,[e.strAwayTeam,e.strAwayTeam,""])});await sleep(2500);
   for(const [tid,[n,s,badge]] of found){if(!tid||!n)continue;teams.push(["x"+tid,n,s,"",slug,badge?("tsdb:"+badge.replace("https://r2.thesportsdb.com/images/media/team/badge/","")):""]);tsdbN++}
   console.log("TSDB",uz,found.size);
 }
