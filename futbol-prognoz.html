@@ -296,9 +296,166 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .form5 .W{background:#2f9e5f}.form5 .D{background:#7d8a82}.form5 .L{background:#c4432b}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font:600 13px var(--f-body);z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
 .savebtn{margin-top:8px;width:100%;background:var(--amber);color:#1b1404}
+
+/* =====================================================================
+   PREMIUM QATLAM: "tungi stadion" — prozhektor nuri, shisha kartalar,
+   LED tablo, oltin urg'ular. Ranglar tokenlar orqali, ikkala mavzuda.
+   ===================================================================== */
+:root{
+  --bg:#eef3ee; --bg-glow:rgba(31,191,117,.16); --bg-glow2:rgba(245,196,81,.14);
+  --surface:rgba(255,255,255,.86); --surface-2:rgba(16,58,40,.06); --line:rgba(16,58,40,.12);
+  --fg:#0c1f17; --muted:#5a6f64; --pitch:#0f7a4c; --pitch-2:#0b3d28;
+  --gold:#e3a91c; --gold-2:#f6cf5d; --amber:#c58a07; --amber-soft:rgba(227,169,28,.16);
+  --home:#1f7ae0; --away:#e2513b; --draw:#8b9a92; --good:#12a35f; --neon:#18c77a;
+  --shadow:0 1px 2px rgba(8,30,20,.06),0 8px 28px rgba(8,30,20,.08);
+  --glass-blur:saturate(160%) blur(14px);
+  --board:#050807; --board-fg:#ffd56a;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#060b09; --bg-glow:rgba(24,199,122,.20); --bg-glow2:rgba(246,207,93,.12);
+  --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.06); --line:rgba(255,255,255,.09);
+  --fg:#ecf3ee; --muted:#8fa69a; --pitch:#18c77a; --pitch-2:#06150f;
+  --gold:#f5c451; --gold-2:#ffe08a; --amber:#f5c451; --amber-soft:rgba(245,196,81,.13);
+  --home:#5bb2ff; --away:#ff7360; --draw:#93a39b; --good:#2ee08f; --neon:#2ee08f;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 34px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#060b09; --bg-glow:rgba(24,199,122,.20); --bg-glow2:rgba(246,207,93,.12);
+  --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.06); --line:rgba(255,255,255,.09);
+  --fg:#ecf3ee; --muted:#8fa69a; --pitch:#18c77a; --pitch-2:#06150f;
+  --gold:#f5c451; --gold-2:#ffe08a; --amber:#f5c451; --amber-soft:rgba(245,196,81,.13);
+  --home:#5bb2ff; --away:#ff7360; --draw:#93a39b; --good:#2ee08f; --neon:#2ee08f;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 34px rgba(0,0,0,.45);color-scheme:dark}
+body{background:
+  radial-gradient(120% 60% at 15% -10%,var(--bg-glow),transparent 60%),
+  radial-gradient(90% 50% at 100% 0%,var(--bg-glow2),transparent 55%),
+  repeating-linear-gradient(180deg,transparent 0 90px,rgba(127,127,127,.025) 90px 180px),
+  var(--bg);background-attachment:fixed;letter-spacing:-.005em}
+/* yuqori panel */
+.appbar{background:linear-gradient(180deg,rgba(6,21,15,.96),rgba(6,21,15,.82));-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom:1px solid rgba(255,255,255,.07);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.appbar .brand{flex-wrap:nowrap;align-items:center;min-width:0}
+.appbar .brand h1{letter-spacing:.04em;font-size:clamp(19px,5.2vw,28px)}
+.live i{flex:none;display:block;width:8px;height:8px;border-radius:50%}
+.appbar .brand h1 span{background:linear-gradient(180deg,#ffe08a,#e3a91c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.appbar .brand svg{filter:drop-shadow(0 0 10px rgba(245,196,81,.45));animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.live{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.live.on i{background:#2ee08f;box-shadow:0 0 0 0 rgba(46,224,143,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(46,224,143,0)}100%{box-shadow:0 0 0 0 rgba(46,224,143,0)}}
+.iconb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);transition:transform .15s}
+/* sarlavhalar */
+.vh h2{font-size:30px;letter-spacing:.05em;background:linear-gradient(180deg,var(--fg),color-mix(in srgb,var(--fg) 70%,var(--gold)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vh small{font-weight:500}
+/* umumiy kartalar: shisha */
+.mcard,.lgblock,.express,.hcard,.stat,.calib,.empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.mcard{padding:18px;position:relative;overflow:hidden}
+.mcard::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--home),var(--gold),var(--away));opacity:.85}
+.tile{background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
+.tile .val{font-size:22px}
+.pill{background:var(--surface-2);border:1px solid var(--line)}
+/* LED tablo */
+.digit{position:relative;background:radial-gradient(120% 90% at 50% 0%,#1a221e,#050807 70%);color:var(--board-fg);border-radius:12px;border:1px solid rgba(255,214,106,.18);
+  text-shadow:0 0 12px rgba(255,200,70,.65),0 0 2px rgba(255,220,120,.9);box-shadow:inset 0 -18px 24px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.35);animation:flip .6s cubic-bezier(.2,.9,.3,1.2) both}
+.digit::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:1px;background:rgba(0,0,0,.6)}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.digits .sep{color:var(--gold);text-shadow:0 0 10px rgba(245,196,81,.5)}
+.score .nm{font-size:clamp(16px,4.4vw,26px)}
+.score .crest{display:block;margin:0 auto 6px;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+/* 1X2 halqa diagramma */
+.x12{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding:12px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.donut{width:104px;height:104px}
+.donut circle{fill:none;stroke-width:12;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .8s ease}
+.donut text{font:700 15px var(--f-num);fill:var(--fg)}
+.donut .dl{font:600 8.5px var(--f-body);fill:var(--muted);letter-spacing:.06em}
+.x12 ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.x12 li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.x12 li i{width:12px;height:12px;border-radius:4px}
+.x12 li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x12 li b{font:700 15px var(--f-num)}
+.x12 li em{font:500 11px var(--f-num);color:var(--muted);font-style:normal;margin-left:4px}
+/* tavsiya */
+.tip{background:linear-gradient(135deg,rgba(245,196,81,.22),rgba(245,196,81,.06));border:1px solid rgba(245,196,81,.35);border-radius:14px}
+.tip .tv{font-size:15px}
+.trow{border-bottom:1px solid var(--line)}
+/* kuch indeksi */
+.power{background:var(--surface-2);border:1px solid var(--line);border-radius:16px}
+.pbar{height:12px;box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}.pbar .h{background:linear-gradient(90deg,var(--home),color-mix(in srgb,var(--home) 70%,#fff))}
+/* o'yinlar lentasi */
+.dchip{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:64px;box-shadow:var(--shadow);transition:transform .15s,background .2s}
+.dchip[aria-pressed="true"]{background:linear-gradient(180deg,var(--neon),color-mix(in srgb,var(--neon) 70%,#000));border-color:transparent;color:#03140c;box-shadow:0 8px 22px color-mix(in srgb,var(--neon) 40%,transparent)}
+.lghead{background:linear-gradient(90deg,color-mix(in srgb,var(--pitch) 16%,transparent),transparent);border-bottom:1px solid var(--line)}
+.gm{transition:background .2s}
+.gm:hover{background:var(--surface-2)}
+.gt img{width:24px;height:24px}
+.gtime.live{color:var(--away);position:relative}
+.gtime.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--away);margin-right:5px;vertical-align:1px;animation:livep 1.2s infinite}
+@keyframes livep{50%{opacity:.25;transform:scale(.7)}}
+.gbtn{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#231703;box-shadow:0 6px 16px rgba(245,196,81,.28)}
+.gbtn[disabled]{box-shadow:none}
+.feedtools input,.feedtools select,.inp{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.btn-s{border-radius:12px}.btn-s:not(.alt){background:linear-gradient(180deg,var(--neon),color-mix(in srgb,var(--neon) 70%,#000));color:#03140c}
+/* skelet yuklanish */
+.skel{display:grid;gap:10px}
+.sk{height:64px;border-radius:16px;background:linear-gradient(90deg,var(--surface-2) 25%,color-mix(in srgb,var(--surface-2) 40%,var(--line)) 50%,var(--surface-2) 75%);background-size:300% 100%;animation:shim 1.3s infinite linear;border:1px solid var(--line)}
+.sk.h{height:34px;width:55%}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+/* tahlil paneli */
+.hero.panel{background:radial-gradient(120% 80% at 0% 0%,rgba(46,224,143,.22),transparent 55%),linear-gradient(160deg,#0b3d28,#06150f);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35);border-radius:22px}
+.slot input,.league select{border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:border-color .2s,box-shadow .2s}
+.slot input:focus{box-shadow:0 0 0 4px rgba(245,196,81,.18)}
+.btn-go{background:linear-gradient(180deg,#ffe08a,#e3a91c);color:#231703;box-shadow:0 10px 26px rgba(245,196,81,.32);border-radius:14px}
+/* kupon: chipta ko'rinishi */
+.express{position:relative;border:1px solid rgba(245,196,81,.35);background:linear-gradient(180deg,rgba(245,196,81,.07),transparent 140px),var(--surface);padding:18px}
+.express::before{content:"EKSPRESS KUPON";display:block;font:800 13px var(--f-display);letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.tab{border-radius:12px;background:var(--surface-2)}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:transparent;color:#231703;box-shadow:0 6px 16px rgba(245,196,81,.3)}
+.leg{border-bottom:1px dashed color-mix(in srgb,var(--gold) 35%,var(--line))}
+.total{padding-top:14px;border-top:2px dashed color-mix(in srgb,var(--gold) 45%,transparent)}
+.total .big{font-size:40px;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(245,196,81,.25))}
+.copy{background:linear-gradient(180deg,var(--neon),color-mix(in srgb,var(--neon) 70%,#000));color:#03140c;border-radius:14px}
+.savebtn{border-radius:14px;background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.risk{box-shadow:0 4px 12px rgba(0,0,0,.15)}
+/* tarix */
+.stat b{font-size:26px;background:linear-gradient(180deg,var(--fg),var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hcard.won{border-left:4px solid var(--good)}.hcard.lost{border-left:4px solid var(--away)}.hcard.pend{border-left:4px solid var(--gold)}
+/* jadval */
+table.stab tr.me td{background:var(--amber-soft)}
+table.stab tr:not(.gap):hover td{background:var(--surface-2)}
+/* pastki menyu: suzuvchi shisha */
+.tabbar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding-bottom:0;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:0 14px 34px rgba(0,0,0,.28);overflow:hidden}
+.tabbar button{transition:color .2s,transform .15s}
+.tabbar button[aria-current="page"]{color:var(--neon)}
+.tabbar button[aria-current="page"]::before{left:30%;right:30%;height:3px;background:var(--neon);box-shadow:0 0 14px var(--neon)}
+.tabbar button[aria-current="page"] svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--neon) 60%,transparent))}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--fg) 92%,transparent);border-radius:16px}
+/* bosish effekti va o'tishlar */
+button{-webkit-tap-highlight-color:transparent}
+button:active:not([disabled]){transform:scale(.96)}
+.view{animation:viewin .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mcard,.lgblock,.hcard{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+/* ochilish ekrani */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 35%,#0f5a3a,#03100a 70%);transition:opacity .5s ease,visibility .5s}
+.splash.out{opacity:0;visibility:hidden}
+.splash .in{display:grid;justify-items:center;gap:14px;color:#ecf3ee}
+.splash svg{width:96px;height:96px;filter:drop-shadow(0 0 24px rgba(245,196,81,.6));animation:bounce 1s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bounce{0%{transform:translateY(-60px) scale(.6);opacity:0}60%{transform:translateY(6px) scale(1.04);opacity:1}100%{transform:none}}
+.splash h1{margin:0;font:800 38px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;animation:fadeup .7s .25s both}
+.splash h1 span{color:#f5c451}
+.splash p{margin:0;font-size:13px;opacity:.75;letter-spacing:.2em;text-transform:uppercase;animation:fadeup .7s .45s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.splash .bar{width:140px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#2ee08f,#f5c451);animation:load 1.1s ease-in-out infinite}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.splash{display:none}}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><div class="in">
+  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f5c451"/><path d="M16 9l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="#0b3d28"/><path d="M16 2v7M21.7 13.1l6.6-2.1M19.5 19.8l4.1 5.6M12.5 19.8l-4.1 5.6M10.3 13.1 3.7 11" stroke="#0b3d28" stroke-width="1.6"/></svg>
+  <h1>Futbol <span>Prognoz</span></h1><p>Tahlil · Kupon · Natija</p><div class="bar"><i></i></div></div></div>
 <header class="appbar">
   <div class="wrap bar">
     <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f2b33d"/><path d="M16 9l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="#0f4430"/><path d="M16 2v7M21.7 13.1l6.6-2.1M19.5 19.8l4.1 5.6M12.5 19.8l-4.1 5.6M10.3 13.1 3.7 11" stroke="#0f4430" stroke-width="1.6"/></svg><h1>Futbol <span>Prognoz</span></h1></div>
@@ -1070,18 +1227,16 @@ function card(m,n){
   const del=el("button","pill","✕ O'chirish");del.type="button";del.addEventListener("click",()=>{mine=mine.filter(x=>x.id!==m.id);delete manual[m.id];renderAll()});right.append(del);
   top.append(right);c.append(top);
   const sc=el("div","score");
-  const nh=el("div","nm h",H);if(r.home.position)nh.append(el("span","pos",r.home.position));
-  const na=el("div","nm a",A);if(r.away.position)na.append(el("span","pos",r.away.position));
+  const crest=id=>{const t=id&&teams.find(x=>x.id===id);const u=t?logoURL(t):"";if(!u)return null;const i=logoImg(u);i.className="crest";return i};
+  const nh=el("div","nm h");const ch=crest(r.homeId);if(ch)nh.append(ch);nh.append(H);if(r.home.position)nh.append(el("span","pos",r.home.position));
+  const na=el("div","nm a");const ca=crest(r.awayId);if(ca)na.append(ca);na.append(A);if(r.away.position)na.append(el("span","pos",r.away.position));
   const dg=el("div","digits");dg.append(el("div","digit",md.list[0].i),el("span","sep",":"),el("div","digit",md.list[0].j));
   sc.append(nh,dg,na);c.append(sc);
   const sub=el("div","sub");sub.append("Eng ehtimolli hisob ",el("b",null,pct(md.list[0].p))," · kutilgan gol ",el("b",null,md.lh.toFixed(2)+" – "+md.la.toFixed(2))," · ishonch: "+(r.confidence||"o'rta"));c.append(sub);
   if(r.power){const pw=el("div","power");const side=(cls,nm,p)=>{const d=el("div","pw "+cls);d.append(el("span","pn",nm),el("b",null,String(p[2])),el("span","pr",`ligada ${p[3]}/${p[4]} · hujum ${p[0]} · himoya ${p[1]}`));return d};
     const tot=r.power.h[2]+r.power.a[2],bar=el("div","pbar");const bh=el("span","h");bh.style.width=(100*r.power.h[2]/tot)+"%";bar.append(bh);
     pw.append(el("div","plh","Jamoa kuchi indeksi"),side("h",Hs,r.power.h),bar,side("a",As,r.power.a));c.append(pw)}
-  const bar=el("div","bar1x2");
-  [[md.p1,"var(--home)"],[md.px,"var(--draw)"],[md.p2,"var(--away)"]].forEach(([p,col])=>{const d=el("div",null,pct(p));d.style.flexBasis=(p*100)+"%";d.style.background=col;bar.append(d)});
-  c.append(bar);
-  const lg=el("div","legend");lg.append(el("span",null,"P1 · "+Hs),el("span",null,"X · durang"),el("span",null,"P2 · "+As));c.append(lg);
+  c.append(x12Block(md,Hs,As,r.odds));
   const o=r.odds||{};
   if(o["1x2:1"]){const od=el("div","odds");od.append(`Bukmeker (${(r.oddsSrc||[]).join(", ")||"BK"}): P1 `,el("b",null,o["1x2:1"].toFixed(2))," · X ",el("b",null,o["1x2:x"]?o["1x2:x"].toFixed(2):"—")," · P2 ",el("b",null,o["1x2:2"]?o["1x2:2"].toFixed(2):"—"));
     const vals=buildMarkets(r).filter(x=>x.odds&&x.ev>0.03).sort((a,b)=>b.ev-a.ev).slice(0,2);
@@ -1213,6 +1368,23 @@ $("f").addEventListener("submit",async e=>{
 });
 
 /* ================= ILOVA QOBIG'I: bo'limlar, mavzu, xabarlar ================= */
+function skeleton(n){const w=el("div","skel");w.append(el("div","sk h"));for(let i=0;i<n;i++)w.append(el("div","sk"));return w}
+/* 1X2 halqa diagramma (SVG) */
+function x12Block(md,Hs,As,odds){const box=el("div","x12");const NS="http://www.w3.org/2000/svg",R=40,C=2*Math.PI*R;
+  const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 104 104");svg.setAttribute("class","donut");svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",`P1 ${pct(md.p1)}, durang ${pct(md.px)}, P2 ${pct(md.p2)}`);
+  const bg=document.createElementNS(NS,"circle");["cx","cy"].forEach(a=>bg.setAttribute(a,"52"));bg.setAttribute("r",R);bg.setAttribute("stroke","var(--surface-2)");svg.append(bg);
+  let off=0;[[md.p1,"var(--home)"],[md.px,"var(--draw)"],[md.p2,"var(--away)"]].forEach(([p,col])=>{const ci=document.createElementNS(NS,"circle");
+    ["cx","cy"].forEach(a=>ci.setAttribute(a,"52"));ci.setAttribute("r",R);ci.setAttribute("stroke",col);const len=Math.max(0,p*C-2);
+    ci.setAttribute("stroke-dasharray",`${len} ${C-len}`);ci.setAttribute("stroke-dashoffset",String(-off));off+=p*C;svg.append(ci)});
+  const fav=md.p1>=md.p2?["P1",md.p1]:["P2",md.p2];
+  const t1=document.createElementNS(NS,"text");t1.setAttribute("x","52");t1.setAttribute("y","54");t1.setAttribute("text-anchor","middle");t1.textContent=pct(fav[1]);
+  const t2=document.createElementNS(NS,"text");t2.setAttribute("x","52");t2.setAttribute("y","68");t2.setAttribute("text-anchor","middle");t2.setAttribute("class","dl");t2.textContent="FAVORIT "+fav[0];
+  svg.append(t1,t2);const ul=el("ul");
+  [[Hs,md.p1,"var(--home)"],["Durang",md.px,"var(--draw)"],[As,md.p2,"var(--away)"]].forEach(([n,p,col])=>{
+    const li=el("li");const dot=el("i");dot.style.background=col;li.append(dot,el("span",null,n),el("b",null,pct(p)));ul.append(li)});
+  box.append(svg,ul);return box}
+window.addEventListener("load",()=>setTimeout(()=>{const sp=$("splash");if(sp){sp.classList.add("out");setTimeout(()=>sp.remove(),600)}},900));
 let view="games";
 function toast(msg){const t=el("div","toast",msg);document.body.append(t);setTimeout(()=>t.remove(),2600)}
 function showView(v){view=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
@@ -1221,7 +1393,7 @@ function showView(v){view=v;document.querySelectorAll(".view").forEach(s=>s.hidd
   if(v==="games")loadFeed(false);if(v==="history"){renderHistory();checkResults()}if(v==="tables"&&!$("tbl").children.length)loadTable()}
 $("tabbar").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)showView(b.dataset.v)});
 (function theme(){let th=null;try{th=localStorage.getItem("fpTheme")}catch(e){}
-  if(th)document.documentElement.setAttribute("data-theme",th);
+  document.documentElement.setAttribute("data-theme",th||"dark");
   $("themeBtn").addEventListener("click",()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
     const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);try{localStorage.setItem("fpTheme",nx)}catch(e){}})})();
 function logoURL(t){const l=t&&t.logo;if(!l)return "";if(/^https?:/.test(l))return l;if(l.startsWith("tsdb:"))return "https://r2.thesportsdb.com/images/media/team/badge/"+l.slice(5)+"/tiny";
@@ -1243,7 +1415,7 @@ function tkDay(iso){return new Date(Date.parse(iso)+5*36e5).toISOString().slice(
 async function loadFeed(force){
   const box=$("feed");const key=feedDate+"|"+$("gscope").value;
   if(!force&&feedData&&feedData.key===key&&Date.now()-feedData.t<6e4){renderFeed();return}
-  box.replaceChildren(el("div","loading pulse","O'yinlar yuklanmoqda…"));
+  box.replaceChildren(skeleton(5));
   const want=new Date(Date.now()+feedDate*864e5+5*36e5).toISOString().slice(0,10);
   const ds=[-1,0].map(k=>new Date(Date.parse(want)+k*864e5).toISOString().slice(0,10).replace(/-/g,""));
   const lgs=$("gscope").value==="all"?ALL_SLUGS:MAIN_LG;const evs=[],seen=new Set();
@@ -1290,7 +1462,7 @@ async function quickAnalyse(e,btn){
   try{sel.value=localStorage.getItem("fpTable")||"eng.1"}catch(e){sel.value="eng.1"}})();
 $("tlg").addEventListener("change",()=>loadTable());$("tgo").addEventListener("click",()=>{cache.forEach((_,k)=>{if(/standings/.test(k))cache.delete(k)});loadTable()});
 async function loadTable(){const l=$("tlg").value,box=$("tbl");try{localStorage.setItem("fpTable",l)}catch(e){}
-  box.replaceChildren(el("div","loading pulse","Jadval yuklanmoqda…"));const rows=await standings(l);box.replaceChildren();
+  box.replaceChildren(skeleton(8));const rows=await standings(l);box.replaceChildren();
   if(!rows){box.append(el("div","empty","Bu turnir uchun jadval yo'q (kubok yoki pley-off bosqichi)."));return}
   const groups=[...new Set(rows.map(r=>r.grp))];
   groups.forEach(g=>{const list=rows.filter(r=>r.grp===g).sort((a,b)=>a.rank-b.rank);const blk=el("div","lgblock");if(g)blk.append(el("div","lghead",g));

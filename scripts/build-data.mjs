@@ -2,6 +2,11 @@
 // Natija: build-assets/data/teams.js, build-assets/fonts/*
 import fs from "node:fs";
 const OUT="build-assets";fs.mkdirSync(OUT+"/data",{recursive:true});fs.mkdirSync(OUT+"/fonts",{recursive:true});
+/* Tayyor nusxa bo'lsa (assets-cache), qayta yuklanmaydi: yig'ish 2–3 daqiqada tugaydi.
+   Bazani yangilash uchun assets-cache papkasini o'chirib, qayta yig'ing. */
+if(fs.existsSync("assets-cache/data/teams.js")&&fs.existsSync("assets-cache/fonts/fonts.css")){
+  fs.cpSync("assets-cache/data",OUT+"/data",{recursive:true});fs.cpSync("assets-cache/fonts",OUT+"/fonts",{recursive:true});
+  console.log("CACHE: assets-cache ishlatildi");process.exit(0)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function j(u,tries=2){for(let i=0;i<tries;i++){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),15000);const r=await fetch(u,{signal:c.signal});clearTimeout(t);
   if(r.status===429){await sleep(20000);continue}if(!r.ok)return null;return await r.json()}catch(e){await sleep(2000)}}return null}
