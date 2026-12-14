@@ -1,17 +1,14 @@
-const T="https://www.thesportsdb.com/api/v1/json/123/";
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function j(u){for(let i=0;i<3;i++){try{const r=await fetch(u);if(r.status===429){console.log("429 wait");await sleep(20000);continue}if(!r.ok)return {err:r.status};return await r.json()}catch(e){return {err:e.message}}}return {err:"429x3"}}
+const E="https://site.api.espn.com/apis/site/v2/sports/soccer/";
+async function j(u){try{const r=await fetch(u);if(!r.ok)return {err:r.status};return await r.json()}catch(e){return {err:e.message}}}
 (async()=>{
- const show=(lbl,d)=>{const k=Object.keys(d||{});const a=d[k[0]];console.log("EP",lbl,"key",k[0],"n",Array.isArray(a)?a.length:String(a).slice(0,60),Array.isArray(a)?JSON.stringify(a[0]).slice(0,420):"",d.err||"")};
- let d=await j(T+"search_all_teams.php?l="+encodeURIComponent("Uzbekistan Super League"));show("search_all_teams(l=UZ)",d);const tid=(d.teams||[])[0]?.idTeam;await sleep(3000);
- d=await j(T+"lookup_all_teams.php?id=4794");show("lookup_all_teams(4794)",d);await sleep(3000);
- if(tid){d=await j(T+"eventslast.php?id="+tid);show("eventslast",d);await sleep(3000);d=await j(T+"eventsnext.php?id="+tid);show("eventsnext",d);await sleep(3000)}
- d=await j(T+"lookuptable.php?l=4794&s=2026");show("lookuptable",d);await sleep(3000);
- d=await j(T+"eventsseason.php?id=4794&s=2026");show("eventsseason",d);console.log("  dates:",(d.events||[]).map(e=>e.dateEvent).join(","));await sleep(3000);
- d=await j(T+"eventspastleague.php?id=4794");show("eventspastleague",d);await sleep(3000);
- d=await j(T+"eventsnextleague.php?id=4794");show("eventsnextleague",d);await sleep(3000);
- d=await j(T+"searchteams.php?t=Pakhtakor");show("searchteams",d);await sleep(3000);
- const more=["Czech","Switzerland","Romania","Israel","Cyprus","Bulgaria","Slovakia","Slovenia","Azerbaijan","Georgia","Belarus","Finland","Ireland","Iceland","Bosnia and Herzegovina","Albania","South Korea","United Arab Emirates","Qatar","Iran","Morocco","Algeria","Tunisia","Thailand","Indonesia","Malaysia","Vietnam","Kyrgyzstan","Tajikistan","Moldova","Latvia","Lithuania","Estonia","North Macedonia","Montenegro","Wales","Northern Ireland","Iraq","Jordan","Nigeria","Ghana","Costa Rica","Honduras","Venezuela","Bolivia","Canada","Scotland"];
- for(const c of more){const x=await j(T+"search_all_leagues.php?c="+encodeURIComponent(c)+"&s=Soccer");const ls=(x.countries||[]).filter(l=>!/women|cup|u\d\d|youth|reserve|super cup|play-?off|amateur/i.test(l.strLeague));
-   console.log("L",c,"|",ls.slice(0,3).map(l=>l.idLeague+":"+l.strLeague+":"+l.strCurrentSeason).join(" ; ")||("none "+(x.err||"")));await sleep(3000)}
+ const t=await j(E+"eng.1/teams");const tm=t.sports[0].leagues[0].teams[0].team;console.log("TEAMKEYS",Object.keys(tm).join(","),"| logo",JSON.stringify(tm.logos?.[0]).slice(0,200),"| color",tm.color,tm.alternateColor);
+ const sc=await j(E+"eng.1/teams/"+tm.id+"/schedule");const done=(sc.events||[]).filter(e=>e.competitions?.[0]?.status?.type?.completed);const ev=done.at(-1);
+ console.log("SCHED comp keys",Object.keys(ev.competitions[0]).join(","),"| competitor keys",Object.keys(ev.competitions[0].competitors[0]).join(","));
+ const sm=await j(E+"eng.1/summary?event="+ev.id);console.log("SUMMARY keys",Object.keys(sm).join(","));
+ const hc=sm.header?.competitions?.[0];console.log("HEADER comp keys",Object.keys(hc||{}).join(","),"| competitor keys",Object.keys(hc?.competitors?.[0]||{}).join(","),"| linescores",JSON.stringify(hc?.competitors?.map(c=>[c.homeAway,c.score,c.linescores]))?.slice(0,300),"| status",JSON.stringify(hc?.status?.type).slice(0,200));
+ const ke=sm.keyEvents||[];console.log("KEYEVENTS n",ke.length,"types",[...new Set(ke.map(k=>k.type?.text))].join("|"));const g=ke.find(k=>/goal/i.test(k.type?.text||""));console.log("GOAL sample",JSON.stringify(g&&{type:g.type,clock:g.clock,period:g.period,team:g.team?.id,scoringPlay:g.scoringPlay}).slice(0,300));
+ const all=await j(E+"all/scoreboard");console.log("ALL scoreboard",all.err||("events "+(all.events||[]).length+" leagues "+(all.leagues||[]).length));
+ const all2=await j("https://site.web.api.espn.com/apis/site/v2/sports/soccer/scoreboard?dates=20261215");console.log("WEB scoreboard",all2.err||("events "+(all2.events||[]).length));
+ const sb=await j(E+"eng.1/scoreboard");const e1=sb.events?.[0];console.log("SB event competitor logo",JSON.stringify(e1?.competitions?.[0]?.competitors?.[0]?.team?.logo),"| status",JSON.stringify(e1?.status?.type)?.slice(0,150),"| odds?",JSON.stringify(e1?.competitions?.[0]?.odds?.[0]||null).slice(0,250));
+ const fonts=await fetch("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap",{headers:{"User-Agent":"Mozilla/5.0 Chrome/124"}});console.log("FONTS css",fonts.status,(await fonts.text()).slice(0,200));
 })();
