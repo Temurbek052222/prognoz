@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f4430">
 <title>Futbol Prognoz</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -19,11 +20,16 @@
   --f-num:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --r:14px; color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root{
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0b1511; --surface:#12201a; --surface-2:#182a22; --line:#24392f;
   --fg:#e6efe8; --muted:#93a89b; --pitch:#1a6b49; --pitch-2:#114a33;
   --amber:#f2b33d; --amber-soft:#3a2f17; --home:#5aa7ea; --away:#f07a62; --draw:#8c9a92;
   --good:#5fd39c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1511; --surface:#12201a; --surface-2:#182a22; --line:#24392f;
+  --fg:#e6efe8; --muted:#93a89b; --pitch:#1a6b49; --pitch-2:#114a33;
+  --amber:#f2b33d; --amber-soft:#3a2f17; --home:#5aa7ea; --away:#f07a62; --draw:#8c9a92;
+  --good:#5fd39c; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
@@ -72,7 +78,7 @@ h2.sec small{font:500 12px var(--f-body);letter-spacing:0;text-transform:none;co
 .pill{display:inline-block;font:600 11px/1 var(--f-body);padding:5px 8px;border-radius:99px;background:var(--surface-2);color:var(--fg);border:0;margin-left:6px}
 button.pill{cursor:pointer}
 .score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-top:12px;text-align:center}
-.score .nm{font:700 clamp(17px,4.4vw,24px)/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;overflow-wrap:anywhere}
+.score .nm{font:700 clamp(15px,4.2vw,24px)/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:break-word;hyphens:auto;min-width:0}
 .score .nm.h{color:var(--home)}.score .nm.a{color:var(--away)}
 .score .pos{display:block;font:500 11px var(--f-body);color:var(--muted);text-transform:none;letter-spacing:0;margin-top:3px}
 .digits{display:flex;gap:6px;align-items:center}
@@ -198,18 +204,123 @@ table.stab tr.gap td{color:var(--muted);padding:2px;text-align:left}
 .sumbox .warn{color:var(--away)}
 .risk{display:inline-block;font:700 12px var(--f-body);border-radius:99px;padding:4px 10px;color:#fff;justify-self:start}
 .risk.lo{background:var(--good)}.risk.md{background:var(--amber);color:#1b1404}.risk.hi{background:var(--away)}.risk.vhi{background:#8b1e10}
+.disc summary{cursor:pointer;font-weight:600}
 .disc{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.55;max-width:75ch}
 @media (max-width:620px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.teams2{grid-template-columns:1fr}.fac{grid-template-columns:1fr}.fac .note{grid-column:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ---------- ilova qobig'i: yuqori panel, bo'limlar, pastki menyu ---------- */
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.appbar{position:sticky;top:0;z-index:20;background:var(--pitch-2);color:var(--on-pitch);padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.appbar .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.appbar .brand{display:flex;align-items:center;gap:10px}
+.appbar .brand h1{font-size:clamp(20px,5.4vw,28px);white-space:nowrap}
+.appbar .brand svg{width:28px;height:28px;flex:none}
+.barr{display:flex;align-items:center;gap:8px;min-width:0}
+.iconb{width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:var(--on-pitch);font-size:18px;cursor:pointer;flex:none}
+.appbar .live{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconb{display:grid;place-items:center}
+.view[hidden]{display:none!important}
+.view{padding-top:14px;animation:fadein .18s ease-out}
+@keyframes fadein{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.vh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.vh h2{font:800 26px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.vh small{color:var(--muted);font-size:12.5px}
+.hero.panel{border-radius:16px;padding:16px 0 18px;margin-bottom:8px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+.tabbar button{display:grid;justify-items:center;gap:2px;padding:8px 2px 9px;border:0;background:none;color:var(--muted);font:600 11px var(--f-body);cursor:pointer;position:relative}
+.tabbar svg{width:24px;height:24px}
+.tabbar button[aria-current="page"]{color:var(--pitch)}
+:root[data-theme="dark"] .tabbar button[aria-current="page"]{color:var(--amber)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabbar button[aria-current="page"]{color:var(--amber)}}
+.tabbar button[aria-current="page"]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:currentColor}
+.badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--away);color:#fff;font:700 10.5px/17px var(--f-num)}
+/* o'yinlar lentasi */
+.datebar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.datebar::-webkit-scrollbar{display:none}
+.dchip{flex:none;display:grid;justify-items:center;min-width:62px;padding:7px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:600 12px var(--f-body)}
+.dchip b{font:700 16px var(--f-num)}
+.dchip[aria-pressed="true"]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.feedtools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin:10px 0}
+.feedtools input,.feedtools select,.inp{width:100%;min-width:0;font:500 14px var(--f-body);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn-s{font:700 13px var(--f-body);padding:10px 14px;border-radius:10px;border:0;background:var(--pitch);color:#fff;cursor:pointer;white-space:nowrap}
+.btn-s.alt{background:var(--surface-2);color:var(--fg)}
+.lgblock{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.lghead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:var(--surface-2);font:700 13px var(--f-body)}
+.lghead small{color:var(--muted);font-weight:500}
+.gm{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.gm:first-of-type{border-top:0}
+.gtime{font:700 12.5px var(--f-num);color:var(--muted);text-align:center}
+.gtime.live{color:var(--away)}.gtime.live::before{content:"● "}
+.gteams{display:grid;gap:5px;min-width:0}
+.gt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.gt img,.gt .nologo{width:22px;height:22px;object-fit:contain}
+.gt .nologo{border-radius:50%;background:var(--surface-2)}
+.gt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gt b{font:700 15px var(--f-num)}
+.gt.win span{font-weight:700}
+.gbtn{font:700 12.5px var(--f-body);padding:8px 11px;border-radius:9px;border:0;background:var(--amber);color:#1b1404;cursor:pointer;white-space:nowrap}
+.gbtn[disabled]{background:var(--surface-2);color:var(--muted);cursor:default}
+.loading{padding:22px;text-align:center;color:var(--muted)}
+/* qo'lda koeffitsient */
+.oddsbox{margin-top:14px;background:rgba(0,0,0,.2);border-radius:12px;padding:12px}
+.oddsbox summary{cursor:pointer;font:700 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#f2b33d}
+.oddsgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.oddsgrid label{display:grid;gap:3px;font-size:11px;opacity:.85}
+.oddsgrid input,.oddsnames input{width:100%;min-width:0;font:600 15px var(--f-num);padding:10px 8px;border-radius:9px;border:2px solid rgba(255,255,255,.16);background:rgba(0,0,0,.22);color:var(--on-pitch)}
+.oddsnames{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.oddsnames input{font:600 14px var(--f-body)}
+.oddsbox p{font-size:12.5px;opacity:.85;margin:8px 0 0}
+@media (max-width:520px){.oddsgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* tarix */
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font:700 22px var(--f-num)}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.hcard.won{border-left:5px solid var(--good)}.hcard.lost{border-left:5px solid var(--away)}.hcard.pend{border-left:5px solid var(--amber)}
+.hhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.hhead b{color:var(--fg)}
+.hleg{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px dashed var(--line);font-size:13px}
+.hleg .ic{font:700 15px var(--f-body);text-align:center}
+.ic.won,.ic.half-won{color:var(--good)}.ic.lost,.ic.half-lost{color:var(--away)}.ic.push{color:var(--muted)}.ic.pend{color:var(--amber)}
+.hleg small{display:block;color:var(--muted)}
+.mbtn{font:700 12px var(--f-body);border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:7px;padding:4px 8px;cursor:pointer}
+.calib{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;font-size:13px}
+.calib .row2{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:8px;align-items:center;padding:4px 0}
+.calib .barw{height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden}.calib .barw i{display:block;height:100%;background:var(--pitch)}
+@media (max-width:520px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* jadval bo'limi */
+.tblhost table.stab{min-width:520px}
+.tblhost td.tn img{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:6px}
+.form5{display:inline-flex;gap:2px}.form5 i{width:15px;height:15px;border-radius:3px;font:700 9px/15px var(--f-num);color:#fff;font-style:normal;text-align:center}
+.form5 .W{background:#2f9e5f}.form5 .D{background:#7d8a82}.form5 .L{background:#c4432b}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font:600 13px var(--f-body);z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.savebtn{margin-top:8px;width:100%;background:var(--amber);color:#1b1404}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div class="brand">
-      <h1>Futbol <span>Prognoz</span></h1>
-      <span class="live" id="liveBadge"><i></i><span id="liveTxt">Jamoalar ro'yxati yuklanmoqda…</span></span>
+<header class="appbar">
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f2b33d"/><path d="M16 9l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="#0f4430"/><path d="M16 2v7M21.7 13.1l6.6-2.1M19.5 19.8l4.1 5.6M12.5 19.8l-4.1 5.6M10.3 13.1 3.7 11" stroke="#0f4430" stroke-width="1.6"/></svg><h1>Futbol <span>Prognoz</span></h1></div>
+    <div class="barr"><span class="live" id="liveBadge"><i></i><span id="liveTxt">Yuklanmoqda…</span></span><button class="iconb" id="themeBtn" type="button" aria-label="Yorug' yoki qorong'i mavzu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-games">
+    <div class="vh"><h2>O'yinlar</h2><small id="gamesNote">Toshkent vaqti bilan</small></div>
+    <div class="datebar" id="datebar" role="group" aria-label="Sana"></div>
+    <div class="feedtools">
+      <input id="gq" type="search" placeholder="Jamoa yoki liga bo'yicha qidirish" aria-label="Qidirish">
+      <select id="gscope" aria-label="Ligalar"><option value="top">Top ligalar</option><option value="all">Barcha ligalar</option></select>
+      <button class="btn-s alt" id="grefresh" type="button" aria-label="Yangilash">↻</button>
     </div>
+    <div id="feed"></div>
+  </section>
+
+  <section class="view" id="v-analyse" hidden>
+    <div class="vh"><h2>Tahlil</h2><small>5 tagacha o'yin bir vaqtda</small></div>
+    <div class="hero panel"><div class="wrap">
     <form id="f" autocomplete="off">
       <div class="league">
         <label for="lg">Turnir</label>
@@ -220,15 +331,28 @@ table.stab tr.gap td{color:var(--muted);padding:2px;text-align:left}
       <div class="slots" id="slots"></div>
       <div class="actions"><button class="btn btn-go" id="go" type="submit">O'yinlarni tahlil qilish</button></div>
       <div class="status" id="status" aria-live="polite"></div>
+      <details class="oddsbox" id="oddsbox">
+        <summary>Koeffitsient bo'yicha tahlil — istalgan liga</summary>
+        <p>O'zbekiston, Armaniston, Misr kabi statistikasi yo'q ligalar uchun: bukmekerdagi koeffitsientlarni kiriting, ilova barcha bozorlarni shu asosda hisoblaydi.</p>
+        <div class="oddsnames"><input id="oh" placeholder="Uy jamoasi" aria-label="Uy jamoasi"><input id="oa" placeholder="Mehmon jamoa" aria-label="Mehmon jamoa"></div>
+        <div class="oddsgrid">
+          <label for="o1">P1<input id="o1" inputmode="decimal" placeholder="2.10"></label>
+          <label for="ox">X<input id="ox" inputmode="decimal" placeholder="3.30"></label>
+          <label for="o2">P2<input id="o2" inputmode="decimal" placeholder="3.40"></label>
+          <label for="otb">TB 2.5<input id="otb" inputmode="decimal" placeholder="ixtiyoriy"></label>
+          <label for="otm">TM 2.5<input id="otm" inputmode="decimal" placeholder="ixtiyoriy"></label>
+        </div>
+        <div class="actions"><button class="btn btn-go" id="oddsGo" type="button">Koeffitsient bo'yicha hisoblash</button></div>
+      </details>
     </form>
-  </div>
-</header>
+    </div></div>
+    <div class="vh"><h2>Prognozlar</h2><small>Toshkent vaqti bilan</small></div>
+    <div id="results"></div>
+  <details class="disc"><summary>Ma'lumotlar va usul haqida</summary><p>Ma'lumotlar internetdan jonli olinadi (ESPN ochiq sport ma'lumotlari): ligadagi natijalar, uy/safar ko'rsatkichlari, oxirgi 8 o'yinning to'liq statistikasi (burchaklar, darvozaga aniq zarbalar, zarbalar, sariq va qizil kartochkalar, qoidabuzarliklar, offsaydlar, to'pga egalik), turnir jadvali, o'zaro o'yinlar va bukmeker koeffitsientlari. Gollar Puasson (Dixon–Coles) modeli bilan, burchak, kartochka va boshqa ko'rsatkichlar manfiy binomial taqsimot bilan hisoblanadi. Har o'yin uchun 300 dan ortiq bozor (P1/X/P2, 1X/X2/12, aziat va burchak foralari, TB/TM, individual totallar, taymlar, taym/o'yin, ikkalasi uradi, aniq hisob, kartochkalar, qoidabuzarlik, offsayd) baholanadi va eng keraklisi kuponga olinadi. Jarohatlar, ob-havo va hakam ma'lumoti manbada yo'q. Futbolda kafolat yo'q — faqat yo'qotishga tayyor pulni xavf ostiga qo'ying.</p></details>
+  </section>
 
-<main class="wrap">
-  <h2 class="sec">Prognozlar <small>Toshkent vaqti bilan</small></h2>
-  <div id="results"></div>
-
-  <h2 class="sec">Ekspress kupon <small>model ehtimollari asosida</small></h2>
+  <section class="view" id="v-coupon" hidden>
+    <div class="vh"><h2>Ekspress kupon</h2><small>model ehtimollari asosida</small></div>
   <section class="express">
     <div class="tabs" role="tablist" id="tabs">
       <button class="tab" role="tab" data-k="best" aria-selected="true">Eng qulay ★</button>
@@ -261,12 +385,27 @@ table.stab tr.gap td{color:var(--muted);padding:2px;text-align:left}
     </div>
     <div class="sumbox" id="sumbox"></div>
     <button class="btn copy" id="copy" type="button">Kuponni nusxalash</button>
+    <button class="btn savebtn" id="saveCoupon" type="button">Kuponni tarixga saqlash</button>
     <p class="tabdesc">Adolatli koeffitsient = 1 ÷ ehtimol. Bukmeker bundan yuqori koeffitsient bersagina tikish matematik jihatdan foydali.</p>
   </section>
+  </section>
 
-  <p class="disc">Ma'lumotlar internetdan jonli olinadi (ESPN ochiq sport ma'lumotlari): ligadagi natijalar, uy/safar ko'rsatkichlari, oxirgi 8 o'yinning to'liq statistikasi (burchaklar, darvozaga aniq zarbalar, zarbalar, sariq va qizil kartochkalar, qoidabuzarliklar, offsaydlar, to'pga egalik), turnir jadvali, o'zaro o'yinlar va bukmeker koeffitsientlari. Gollar Puasson (Dixon–Coles) modeli bilan, burchak, kartochka va boshqa ko'rsatkichlar manfiy binomial taqsimot bilan hisoblanadi. Har o'yin uchun 300 dan ortiq bozor (P1/X/P2, 1X/X2/12, aziat va burchak foralari, TB/TM, individual totallar, taymlar, taym/o'yin, ikkalasi uradi, aniq hisob, kartochkalar, qoidabuzarlik, offsayd) baholanadi va eng keraklisi kuponga olinadi. Jarohatlar, ob-havo va hakam ma'lumoti manbada yo'q. Futbolda kafolat yo'q — faqat yo'qotishga tayyor pulni xavf ostiga qo'ying.</p>
+  <section class="view" id="v-history" hidden>
+    <div class="vh"><h2>Tarix</h2><small id="histNote">Natijalar avtomatik tekshiriladi</small></div>
+    <div id="hstats"></div>
+    <div id="hlist"></div>
+  </section>
+
+  <section class="view" id="v-tables" hidden>
+    <div class="vh"><h2>Jadvallar</h2><small>Turnir jadvali va forma</small></div>
+    <div class="feedtools"><select id="tlg" aria-label="Turnir"></select><span></span><button class="btn-s alt" id="tgo" type="button" aria-label="Yangilash">↻</button></div>
+    <div id="tbl"></div>
+  </section>
+
 </main>
+<nav class="tabbar" id="tabbar" aria-label="Bo'limlar"><button type="button" data-v="games" aria-label="O'yinlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5v14M3 12h18" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>O'yinlar</span></button><button type="button" data-v="analyse" aria-label="Tahlil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tahlil</span></button><button type="button" data-v="coupon" aria-label="Kupon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 8h4M10 12h4M10 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Kupon</span></button><button type="button" data-v="history" aria-label="Tarix"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tarix</span><i class="badge" id="histBadge" hidden></i></button><button type="button" data-v="tables" aria-label="Jadval"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14h18M9 4v16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Jadval</span></button></nav>
 
+<script src="data/teams.js"></script>
 <script>
 (function(){
 "use strict";
@@ -279,7 +418,7 @@ const LEAGUE_NAMES={"eng.1": "Angliya · Premer-liga", "eng.2": "Angliya · Chem
 const ALL_SLUGS=Object.keys(LEAGUE_NAMES);
 /* Ustuvorlik: avval oliy ligalar, keyin quyi ligalar, ayollar, kuboklar, xalqaro turnirlar */
 function prio(slug){const p=slug.split(".");
-  if(TOP5.has(slug))return 0;
+  if(TOP5.has(slug))return 0;if(p[0]==="x")return 6;
   if(p.length===2&&/^\d$/.test(p[1])&&COUNTRY[p[0]]&&p[0].length===3)return p[1]==="1"?1:2+(+p[1]);
   if(slug.includes(".w.")||/\.w$|nwsl|wchampions|wwc|wworld|femenina|womens|weuro/.test(slug))return 8;
   if(/^(fifa|uefa|conmebol|concacaf|afc|caf|aff|global|club|friendly|nonfifa|campeones)/.test(slug))return 9;
@@ -376,7 +515,12 @@ function addTeams(list){const seen=new Set(teams.map(t=>t.id));
 function enrich(t){const nd=norm(t.name),ns=norm(t.short);
   return Object.assign(t,{nd,ns,na:norm(t.abbr),top:TOP5.has(t.league),prio:prio(t.league),leagueName:leagueLabel(t.league),
     words:[...new Set(String(t.name+" "+t.short).split(/[\s\-.]+/).map(norm).filter(w=>w.length>1))]});}
+/* Ilova ichidagi tayyor baza (APK yig'ilganda yaratiladi): ESPN ligalari + statistikasi yo'q qo'shimcha ligalar */
+function loadTeamsDB(){const D=window.TEAMS_DB;if(!D||!Array.isArray(D.teams))return 0;
+  Object.assign(LEAGUE_NAMES,D.extra||{});
+  addTeams(D.teams.map(x=>({id:x[0],name:x[1],short:x[2],abbr:x[3],league:x[4],logo:x[5]})));return teams.length}
 async function loadTeams(onProgress){
+  if(loadTeamsDB()>500){onProgress(1,1);return teams.length}
   try{const c=JSON.parse(localStorage.getItem(TEAMS_LS)||"null");
     if(c&&Date.now()-c.t<3*864e5&&Array.isArray(c.list)&&c.list.length>100){
       addTeams(c.list.map(x=>({id:x[0],name:x[1],short:x[2],abbr:x[3],league:x[4]})));onProgress(LEAGUES.length,LEAGUES.length);return teams.length}}catch(e){}
@@ -576,7 +720,9 @@ function fracToDec(s){if(s==null)return null;s=String(s).trim();if(/^(evs|evens|
   const m=s.match(/^(\d+)\/(\d+)$/);if(m)return 1+(+m[1])/(+m[2]);const v=parseFloat(s);return isFinite(v)&&v>1?v:null}
 const amToDec=v=>{v=Number(v);if(!isFinite(v)||v===0)return null;return v>0?1+v/100:1+100/Math.abs(v)};
 const daysSince=iso=>iso?(Date.now()-Date.parse(iso))/864e5:null;
-const fmtTime=iso=>{try{return new Date(iso).toLocaleString("uz-UZ",{timeZone:"Asia/Samarkand",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+/* Toshkent vaqti (UTC+5), qurilma tilidan qat'i nazar: "14.12, 22:22" */
+const fmtTime=iso=>{const t=Date.parse(iso);if(!isFinite(t))return "";const d=new Date(t+5*36e5).toISOString();return d.slice(8,10)+"."+d.slice(5,7)+", "+d.slice(11,16)};
+const WD=["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"],WDS=["Yak","Dush","Sesh","Chor","Pay","Jum","Shan"];
 
 /* Tugagan o'yin statistikasi o'zgarmaydi — telefonda saqlab qo'yiladi, internet tejaladi */
 const SC_KEY="fpS:",SC_IDX="fpSidx";
@@ -623,7 +769,7 @@ async function standings(league,season){
   try{const d=await getJSON(STAND+league+"/standings"+(season?"?season="+season:""));const out=[];
     const groups=d?.children?.length?d.children:(d?.standings?[d]:[]);
     groups.forEach(g=>(g.standings?.entries||[]).forEach(e=>{const v=n=>{const x=e.stats?.find(y=>y.name===n);return x&&x.value!=null?Number(x.value):NaN};
-      out.push({id:String(e.team?.id),name:e.team?.displayName||"",short:e.team?.shortDisplayName||e.team?.displayName||"",rank:v("rank"),gp:v("gamesPlayed"),w:v("wins"),d:v("ties"),l:v("losses"),gf:v("pointsFor"),ga:v("pointsAgainst"),gd:v("pointDifferential"),pts:v("points"),note:e.note?.description||"",grp:groups.length>1?(g.name||g.abbreviation||""):""})}));
+      out.push({id:String(e.team?.id),logo:e.team?.logos?.[0]?.href||"",name:e.team?.displayName||"",short:e.team?.shortDisplayName||e.team?.displayName||"",rank:v("rank"),gp:v("gamesPlayed"),w:v("wins"),d:v("ties"),l:v("losses"),gf:v("pointsFor"),ga:v("pointsAgainst"),gd:v("pointDifferential"),pts:v("points"),note:e.note?.description||"",grp:groups.length>1?(g.name||g.abbreviation||""):""})}));
     out.season=Number(d?.children?.[0]?.standings?.season||d?.season?.year)||null;
     return out.filter(x=>isFinite(x.rank)).length?out:null}catch(e){return null}}
 const groupOf=(rows,id)=>{const t=rows?.find(x=>x.id===id);return t?rows.filter(x=>x.grp===t.grp).sort((a,b)=>a.rank-b.rank):null};
@@ -705,6 +851,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
   let H=preH||findTeam(hq),A=preA||findTeam(aq,H?.league);
   if(!H)throw {msg:`"${hq}" topilmadi`};if(!A)throw {msg:`"${aq}" topilmadi`};
   if(H.id===A.id&&H.league===A.league)throw {msg:"Ikkala jamoa bir xil"};
+  if(H.league.startsWith("x.")||A.league.startsWith("x."))throw {msg:"Bu liga uchun statistika yo'q — pastda koeffitsient bo'yicha hisoblang",odds:true,hn:H.name,an:A.name};
   onStep(H.name+" va "+A.name+": natijalar yuklanmoqda…");
   const [schH,schA]=await Promise.all([getJSON(API+H.league+"/teams/"+H.id+"/schedule"),getJSON(API+A.league+"/teams/"+A.id+"/schedule")]);
   let mH=parseSchedule(schH),mA=parseSchedule(schA);
@@ -806,7 +953,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
 
   const r={homeId:H.id,awayId:A.id,home:{name:H.name,short:Hs,position:stH?`${stH.rank}-o'rin, ${stH.pts} ochko`:H.leagueName,form:formH,homeAway:tH.home.gf!=null?`Uyda: o'yiniga ${f1(tH.home.gf)} gol urib, ${f1(tH.home.ga)} o'tkazadi`:""},
     away:{name:A.name,short:As,position:stA?`${stA.rank}-o'rin, ${stA.pts} ochko`:A.leagueName,form:formA,homeAway:tA.away.gf!=null?`Safarda: o'yiniga ${f1(tA.away.gf)} gol urib, ${f1(tA.away.ga)} o'tkazadi`:""},
-    competition:ev?.header?.league?.name||leagueLabel(compLeague),kickoff:up?fmtTime(up.date):"",kickoffISO:up?up.date:null,league:compLeague,
+    competition:ev?.header?.league?.name||leagueLabel(compLeague),kickoff:up?fmtTime(up.date):"",kickoffISO:up?up.date:null,eventId:up?.id||null,league:compLeague,
     standings:tableSlice(tbComp,H.id,A.id),standingsTitle:leagueLabel(compLeague),method:method.join(" + "),
     power:RH&&RA?{h:[Math.round(100*RH[0]),Math.round(100/RH[1]),Math.round(100*Math.sqrt(RH[0]/RH[1])*(same?1:SH)),RH[3],rtH.size],a:[Math.round(100*RA[0]),Math.round(100/RA[1]),Math.round(100*Math.sqrt(RA[0]/RA[1])*(same?1:SA)),RA[3],rtA.size]}:null,
     lambdaHome:r2(lh),lambdaAway:r2(la),mu,odds:odds?.od||null,oddsSrc:odds?.src||[],swapped,
@@ -864,7 +1011,7 @@ function acInput(i,k,ph){
     items.forEach((t,n)=>{const li=el("li");li.setAttribute("role","option");li.id=ul.id+"-"+n;
       const nm=el("span","sn");const qn=q.length;const low=t.name.toLowerCase(),ql=q.toLowerCase();const at=low.startsWith(ql)?0:low.indexOf(" "+ql)>=0?low.indexOf(" "+ql)+1:-1;
       if(at>=0){nm.append(t.name.slice(0,at));nm.append(el("mark",null,t.name.slice(at,at+qn)));nm.append(t.name.slice(at+qn))}else nm.textContent=t.name;
-      li.append(nm,el("span","sl",t.leagueName));
+      li.append(nm,el("span","sl",t.leagueName+(t.league.startsWith("x.")?" · koeffitsient bo'yicha":"")));
       li.addEventListener("pointerdown",ev=>{ev.preventDefault();pick(t)});ul.append(li)});
     ul.hidden=false;inp.setAttribute("aria-expanded","true")};
   const hl=()=>[...ul.children].forEach((li,n)=>li.setAttribute("aria-selected",String(n===act)));
@@ -892,7 +1039,7 @@ const MAIN_LG=["eng.1","esp.1","ita.1","ger.1","fra.1","uefa.champions","uefa.eu
   ALL_SLUGS.filter(l=>!MAIN_LG.includes(l)).map(l=>[l,leagueLabel(l)]).sort((a,b)=>a[1].localeCompare(b[1])).forEach(([l,n])=>{const o=document.createElement("option");o.value=l;o.textContent=n;g2.append(o)});
   sel.append(g1,g2);try{const v=localStorage.getItem("fpLeague");if(v)sel.value=v}catch(e){}})();
 const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,"");
-const dayName=iso=>{try{return new Date(iso).toLocaleDateString("uz-UZ",{timeZone:"Asia/Samarkand",weekday:"long",day:"2-digit",month:"2-digit"})}catch(e){return iso.slice(0,10)}};
+const dayName=iso=>{const d=new Date(Date.parse(iso)+5*36e5);return WD[d.getUTCDay()]+", "+fmtTime(iso).split(",")[0]};
 async function loadFixtures(){
   const lg=$("lg").value,box=$("fixtures");if(!lg){box.hidden=true;return}
   try{localStorage.setItem("fpLeague",lg)}catch(e){}
@@ -924,7 +1071,7 @@ function renderAll(){
   const box=$("results");box.replaceChildren();
   if(!mine.length)box.append(el("div","empty","Hali prognoz yo'q. Yuqoriga o'yinlarni yozing va tahlil tugmasini bosing."));
   mine.forEach((m,n)=>{try{box.append(card(m,n))}catch(e){box.append(el("div","empty","Bu o'yin kartasini ko'rsatib bo'lmadi. Uni o'chirib, qayta tahlil qiling."))}});
-  renderExpress();save();
+  renderExpress();save();updateBadge();
 }
 function card(m,n){
   const r=m.r,md=model(r),H=r.home.name,A=r.away.name,Hs=r.home.short||H,As=r.away.short||A,S=md.S;
@@ -954,8 +1101,9 @@ function card(m,n){
   const g=el("div","mgrid");
   const tile=(lb,v,small,cls)=>{const t=el("div","tile");t.append(el("div","lb",lb));const vv=el("div","val"+(cls?" "+cls:""),v);if(small)vv.append(" ",el("small",null,small));t.append(vv);return t};
   const pair=s=>s&&r.nStats!==0?[(s.mu[0]+s.mu[1]).toFixed(1),s.mu[0].toFixed(1)+"–"+s.mu[1].toFixed(1)]:["—",""];
-  g.append(tile("Burchaklar",...pair(S.c),"c"),tile("Aniq zarbalar",...pair(S.sot)),tile("Jami zarbalar",...pair(S.sh)),
-    tile("Sariq kartochka",...pair(S.y)),tile("2.5 dan ko'p gol",pct(ou(md.tot,2.5,true).pw)),tile("Ikkalasi uradi",pct(md.btts)));
+  if(r.nStats!==0)g.append(tile("Burchaklar",...pair(S.c),"c"),tile("Aniq zarbalar",...pair(S.sot)),tile("Jami zarbalar",...pair(S.sh)),tile("Sariq kartochka",...pair(S.y)));
+  else g.append(tile("P1 / X / P2",pct(md.p1),pct(md.px)+" / "+pct(md.p2)),tile("1.5 dan ko'p gol",pct(ou(md.tot,1.5,true).pw)));
+  g.append(tile("2.5 dan ko'p gol",pct(ou(md.tot,2.5,true).pw)),tile("Ikkalasi uradi",pct(md.btts)));
   c.append(g);
   if(r.standings&&r.standings.rows.length){const sb=el("div","stand");
     sb.append(el("div","tlh",`Turnir jadvali · ${r.standingsTitle||""}${r.standings.grp?" · "+r.standings.grp:""} (${r.standings.size} jamoa)`));
@@ -979,7 +1127,7 @@ function card(m,n){
     r.table.filter((x,i)=>r.nStats!==0||i===0).forEach(([nm,h,a,mm])=>{const tr=el("tr");tr.append(el("td",null,nm),el("td",null,f1(h[0])+(h[1]!=null?" / "+f1(h[1]):"")),el("td",null,f1(a[0])+(a[1]!=null?" / "+f1(a[1]):"")),el("td",null,mm?f1(mm[0])+" – "+f1(mm[1]):"—"));t.append(tr)});
     wrap.append(t);det.append(wrap)}
   const fw=el("div","factors");
-  FACTORS.forEach(([k,lbl])=>{const f=(r.factors||[]).find(x=>x.key===k)||{score:0,note:""};const v=clamp(+f.score||0,-2,2);
+  if(!r.manual)FACTORS.forEach(([k,lbl])=>{const f=(r.factors||[]).find(x=>x.key===k)||{score:0,note:""};const v=clamp(+f.score||0,-2,2);
     const row=el("div","fac");row.append(el("div","fn",lbl));const dv=el("div","div");const sp=el("span");const w=Math.abs(v)/2*50;
     sp.style.width=w+"%";sp.style.left=v>=0?"50%":(50-w)+"%";sp.style.background=v>0?"var(--home)":v<0?"var(--away)":"var(--draw)";dv.append(sp);row.append(dv);
     row.append(el("div","note",(v>0?"▲ "+Hs+": ":v<0?"▲ "+As+": ":"= ")+f.note));fw.append(row)});
@@ -1017,7 +1165,7 @@ function renderExpress(){
   /* 2) kuponga qaysi o'yinlar kiradi: avto — ishonchlilar, yoki tanlangan hajm bo'yicha eng kuchlilari */
   const ok=legs.filter(x=>x.pk&&!x.go).sort((a,b)=>legStars(b.m.r,b.list[0])-legStars(a.m.r,a.list[0])||b.list[0].score-a.list[0].score);
   const auto=new Set((size==="auto"?ok.filter(x=>x.st>=2||tab==="risk").slice(0,AUTO_MAX[tab]):ok.slice(0,+size)).map(x=>x.m.id));
-  let tot=1,n=0,bk=1,allBk=true;const lines=[];
+  let tot=1,n=0,bk=1,allBk=true;const lines=[];lastCoupon={kind:tab,legs:[]};
   legs.forEach(x=>{const {m,pk,list,k}=x,H=m.r.home.name,A=m.r.away.name;
     if(!pk){const row=el("div","leg off");const d=el("div");d.append(el("div","t",H+" – "+A),el("div","m","Bu turda mos tanlov topilmadi"));row.append(el("span"),d,el("span"));L.append(row);return}
     const on=m.id in manual?manual[m.id]:auto.has(m.id);
@@ -1030,6 +1178,7 @@ function renderExpress(){
     mid.append(t,mm,meta);
     const p=el("div","p",pct(pk.eff));p.append(el("small",null,(pk.odds?"BK "+pk.odds.toFixed(2):"k. "+fair(pk.eff))));row.append(cb,mid,p);L.append(row);
     if(on){tot*=pk.eff;n++;if(pk.odds)bk*=pk.odds;else allBk=false;
+      lastCoupon.legs.push({mid:pk.id,label:pk.label,cat:pk.cat,eff:r2(pk.eff*1000)/1000,odds:pk.odds||null,home:H,away:A,ev:m.r.eventId||m.evId||null,league:m.r.league||null,ko:m.r.kickoffISO||null,hid:m.r.homeId||null,res:null});
       lines.push(`${n}. ${H} – ${A}${m.r.kickoff?" ("+m.r.kickoff+")":""}\n   ${CATNAME[pk.cat]}: ${pk.label} — ${pct(pk.eff)}, k. ${pk.odds?pk.odds.toFixed(2)+" (BK)":fair(pk.eff)}`)}});
   const sum=$("sumbox");sum.replaceChildren();
   if(!n){$("totP").textContent="—";$("totO").textContent="—";couponText="";
@@ -1053,22 +1202,228 @@ $("copy").addEventListener("click",async()=>{if(!couponText)return;const b=$("co
     const ta=document.createElement("textarea");ta.value=couponText;document.body.append(ta);ta.select();try{document.execCommand("copy");b.textContent="Nusxalandi ✓"}catch(_){b.textContent="Nusxalab bo'lmadi"}ta.remove()}
   setTimeout(()=>b.textContent="Kuponni nusxalash",2000)});
 
-$("f").addEventListener("submit",async e=>{
-  e.preventDefault();const st=$("status");
-  if(!teams.length){st.className="status err";st.textContent="Jamoalar ro'yxati yuklanmadi. Internetni tekshirib, sahifani yangilang.";return}
-  const idx=slots.map((s,i)=>i).filter(i=>slots[i].home&&slots[i].away);
-  if(!idx.length){st.className="status err";st.textContent="Kamida bitta o'yinning ikkala jamoasini yozing.";return}
-  $("go").disabled=true;st.className="status pulse";st.textContent=`${idx.length} ta o'yin tahlil qilinmoqda… har biriga 20–60 soniya.`;
+async function runAnalysis(idx){
+  const st=$("status");$("go").disabled=true;st.className="status pulse";st.textContent=`${idx.length} ta o'yin tahlil qilinmoqda… har biriga 20–60 soniya.`;
   let ok=0;const queue=[...idx];
   const worker=async()=>{while(queue.length){const i=queue.shift();const s=slots[i];const h=s.home,a=s.away;
     try{const r=await analyseMatch(h,a,t=>{s.status=t;s.cls="st";renderSlots()},s.H,s.A,s.ev);
       mine=mine.filter(m=>!(m.r.home.name===r.home.name&&m.r.away.name===r.away.name));
       mine.push({id:Date.now().toString(36)+i,r,at:new Date().toISOString(),evId:s.ev?.id||null});setSlot(i,"","");s.status="";ok++;
-    }catch(err){s.status=err&&err.msg?err.msg:"Internetdan ma'lumot olinmadi — qayta urinib ko'ring";s.cls="er"}
+    }catch(err){s.status=err&&err.msg?err.msg:"Internetdan ma'lumot olinmadi — qayta urinib ko'ring";s.cls="er";
+      if(err&&err.odds){$("oh").value=err.hn||h;$("oa").value=err.an||a;$("oddsbox").open=true}}
     renderAll()}};
   await Promise.all([worker(),worker()]);
   $("go").disabled=false;st.className="status";st.textContent=ok?`Tayyor: ${ok} ta o'yin qo'shildi.`:"Hech bir o'yin tahlil qilinmadi.";
+  if(ok&&view==="games")renderFeed();return ok;
+}
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();const st=$("status");
+  if(!teams.length){st.className="status err";st.textContent="Jamoalar ro'yxati yuklanmadi. Internetni tekshirib, sahifani yangilang.";return}
+  const idx=slots.map((s,i)=>i).filter(i=>slots[i].home&&slots[i].away);
+  if(!idx.length){st.className="status err";st.textContent="Kamida bitta o'yinning ikkala jamoasini yozing.";return}
+  await runAnalysis(idx);
 });
+
+/* ================= ILOVA QOBIG'I: bo'limlar, mavzu, xabarlar ================= */
+let view="games";
+function toast(msg){const t=el("div","toast",msg);document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function showView(v){view=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
+  document.querySelectorAll("#tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v?"page":"false"));
+  try{localStorage.setItem("fpView",v)}catch(e){}window.scrollTo(0,0);
+  if(v==="games")loadFeed(false);if(v==="history"){renderHistory();checkResults()}if(v==="tables"&&!$("tbl").children.length)loadTable()}
+$("tabbar").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)showView(b.dataset.v)});
+(function theme(){let th=null;try{th=localStorage.getItem("fpTheme")}catch(e){}
+  if(th)document.documentElement.setAttribute("data-theme",th);
+  $("themeBtn").addEventListener("click",()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);try{localStorage.setItem("fpTheme",nx)}catch(e){}})})();
+function logoURL(t){const l=t&&t.logo;if(!l)return "";if(/^https?:/.test(l))return l;if(l.startsWith("tsdb:"))return "https://r2.thesportsdb.com/images/media/team/badge/"+l.slice(5)+"/tiny";
+  return "https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/"+l+"&h=64&w=64"}
+function logoImg(url){if(!url){return el("span","nologo")}const i=document.createElement("img");i.loading="lazy";i.alt="";i.src=url;i.onerror=()=>{i.replaceWith(el("span","nologo"))};return i}
+
+/* ================= O'YINLAR LENTASI ================= */
+let feedDate=0,feedData=null,feedTimer=null;
+const dayLabel=off=>off===-1?"Kecha":off===0?"Bugun":off===1?"Ertaga":WDS[new Date(Date.now()+off*864e5+5*36e5).getUTCDay()];
+(function dates(){const bar=$("datebar");for(let off=-1;off<=5;off++){const d=new Date(Date.now()+off*864e5);
+  const b=el("button","dchip");b.type="button";b.dataset.o=off;b.setAttribute("aria-pressed",String(off===0));
+  b.append(el("span",null,dayLabel(off)),el("b",null,new Date(d.getTime()+5*36e5).toISOString().slice(8,10)));bar.append(b)}
+  bar.addEventListener("click",e=>{const b=e.target.closest(".dchip");if(!b)return;feedDate=+b.dataset.o;bar.querySelectorAll(".dchip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));loadFeed(true)})})();
+$("gscope").addEventListener("change",()=>loadFeed(true));
+$("grefresh").addEventListener("click",()=>{cache.forEach((_,k)=>{if(/scoreboard/.test(k))cache.delete(k)});loadFeed(true)});
+$("gq").addEventListener("input",()=>renderFeed());
+/* Toshkent kuni bo'yicha: ESPN sanasi AQSh vaqtida, shuning uchun qo'shni kun ham olinadi */
+function tkDay(iso){return new Date(Date.parse(iso)+5*36e5).toISOString().slice(0,10)}
+async function loadFeed(force){
+  const box=$("feed");const key=feedDate+"|"+$("gscope").value;
+  if(!force&&feedData&&feedData.key===key&&Date.now()-feedData.t<6e4){renderFeed();return}
+  box.replaceChildren(el("div","loading pulse","O'yinlar yuklanmoqda…"));
+  const want=new Date(Date.now()+feedDate*864e5+5*36e5).toISOString().slice(0,10);
+  const ds=[-1,0].map(k=>new Date(Date.parse(want)+k*864e5).toISOString().slice(0,10).replace(/-/g,""));
+  const lgs=$("gscope").value==="all"?ALL_SLUGS:MAIN_LG;const evs=[],seen=new Set();
+  for(let i=0;i<lgs.length;i+=10){const part=lgs.slice(i,i+10);
+    const res=await Promise.allSettled(part.flatMap(l=>ds.map(d=>getJSON(API+l+"/scoreboard?dates="+d).then(x=>[l,x]))));
+    res.forEach(r=>{if(r.status!=="fulfilled")return;const [l,x]=r.value;(x?.events||[]).forEach(e=>{if(seen.has(e.id)||tkDay(e.date)!==want)return;seen.add(e.id);
+      const c=e.competitions?.[0],h=c?.competitors?.find(q=>q.homeAway==="home"),a=c?.competitors?.find(q=>q.homeAway==="away");if(!h||!a)return;
+      const st=c.status||e.status||{};evs.push({id:String(e.id),date:e.date,league:l,state:st.type?.state||"pre",detail:st.type?.shortDetail||"",clock:st.displayClock||"",
+        hid:String(h.team?.id),aid:String(a.team?.id),hn:h.team?.displayName||"",an:a.team?.displayName||"",hs:h.team?.shortDisplayName||h.team?.displayName||"",as:a.team?.shortDisplayName||a.team?.displayName||"",
+        hl:h.team?.logo||"",al:a.team?.logo||"",sh:h.score,sa:a.score,hw:!!h.winner,aw:!!a.winner})})});
+    if(i===0){feedData={key,t:Date.now(),evs:[...evs]};renderFeed()}}
+  feedData={key,t:Date.now(),evs};renderFeed();
+  clearTimeout(feedTimer);if(feedDate===0&&evs.some(e=>e.state==="in"))feedTimer=setTimeout(()=>{if(view==="games")loadFeed(true)},60000);
+}
+function renderFeed(){
+  const box=$("feed");box.replaceChildren();if(!feedData)return;const q=norm($("gq").value);
+  let evs=feedData.evs.filter(e=>!q||norm(e.hn+e.an+leagueLabel(e.league)).includes(q));
+  const live=evs.filter(e=>e.state==="in").length;$("gamesNote").textContent=`${evs.length} ta o'yin`+(live?` · ${live} tasi jonli`:"")+" · Toshkent vaqti";
+  if(!evs.length){box.append(el("div","empty",q?"Qidiruv bo'yicha o'yin topilmadi.":"Bu kunda tanlangan ligalarda o'yin yo'q. «Barcha ligalar»ni tanlab ko'ring."));return}
+  const order=l=>{const i=MAIN_LG.indexOf(l);return i<0?100+ALL_SLUGS.indexOf(l):i};
+  const groups=new Map();evs.sort((a,b)=>order(a.league)-order(b.league)||a.date.localeCompare(b.date)).forEach(e=>{if(!groups.has(e.league))groups.set(e.league,[]);groups.get(e.league).push(e)});
+  groups.forEach((list,l)=>{const blk=el("div","lgblock");const hd=el("div","lghead");hd.append(el("span",null,leagueLabel(l)),el("small",null,list.length+" ta"));blk.append(hd);
+    list.forEach(e=>{const row=el("div","gm");
+      const tm=el("div","gtime"+(e.state==="in"?" live":""),e.state==="pre"?fmtTime(e.date).split(/,\s*/).pop():e.state==="in"?(e.clock||"jonli"):e.detail||"Tugadi");
+      const tw=el("div","gteams");
+      [[e.hn,e.hl,e.sh,e.hw],[e.an,e.al,e.sa,e.aw]].forEach(([n,lg,sc,w])=>{const r=el("div","gt"+(w?" win":""));r.append(logoImg(lg),el("span",null,n),el("b",null,e.state==="pre"?"":String(sc??"")));tw.append(r)});
+      const done=mine.some(m=>m.evId===e.id||m.r.eventId===e.id);
+      const b=el("button","gbtn",done?"✓ Tahlilda":e.state==="post"?"Tugagan":"Tahlil");b.type="button";if(done||e.state==="post")b.disabled=true;
+      b.addEventListener("click",()=>quickAnalyse(e,b));
+      row.append(tm,tw,b);blk.append(row)});
+    box.append(blk)});
+}
+/* Bitta bosishda: o'yin bo'sh joyga qo'yiladi va darhol tahlil qilinadi */
+async function quickAnalyse(e,btn){
+  let i=slots.findIndex(s=>!s.home&&!s.away);if(i<0){toast("5 ta joy band. Tahlil bo'limida joyni bo'shating.");return}
+  const mkT=(id,name,short)=>teams.find(x=>x.id===id)||enrich({id,name,short,abbr:"",league:e.league});
+  setSlot(i,e.hn,e.an);const sl=slots[i];sl.H=mkT(e.hid,e.hn,e.hs);sl.A=mkT(e.aid,e.an,e.as);sl.ev={id:e.id,date:e.date,league:e.league,hid:e.hid,aid:e.aid};
+  btn.disabled=true;btn.textContent="Tahlil…";toast(e.hn+" – "+e.an+": tahlil boshlandi");
+  await runAnalysis([i]);btn.textContent="✓ Tahlilda";
+}
+
+/* ================= JADVALLAR ================= */
+(function fillT(){const sel=$("tlg");ALL_SLUGS.forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=leagueLabel(l);sel.append(o)});
+  try{sel.value=localStorage.getItem("fpTable")||"eng.1"}catch(e){sel.value="eng.1"}})();
+$("tlg").addEventListener("change",()=>loadTable());$("tgo").addEventListener("click",()=>{cache.forEach((_,k)=>{if(/standings/.test(k))cache.delete(k)});loadTable()});
+async function loadTable(){const l=$("tlg").value,box=$("tbl");try{localStorage.setItem("fpTable",l)}catch(e){}
+  box.replaceChildren(el("div","loading pulse","Jadval yuklanmoqda…"));const rows=await standings(l);box.replaceChildren();
+  if(!rows){box.append(el("div","empty","Bu turnir uchun jadval yo'q (kubok yoki pley-off bosqichi)."));return}
+  const groups=[...new Set(rows.map(r=>r.grp))];
+  groups.forEach(g=>{const list=rows.filter(r=>r.grp===g).sort((a,b)=>a.rank-b.rank);const blk=el("div","lgblock");if(g)blk.append(el("div","lghead",g));
+    const wrap=el("div","tblwrap tblhost");wrap.style.marginTop="0";const t=el("table","stab");const hr=el("tr");["#","Jamoa","O'","G","D","M","To'p","±","Ochko"].forEach(x=>hr.append(el("th",null,x)));t.append(hr);
+    list.forEach(x=>{const tr=el("tr",x.note?/champions|chempion/i.test(x.note)?"zcl":/relegat|quyi/i.test(x.note)?"zrel":"zeu":"");const tn=el("td","tn");tn.append(logoImg(x.logo),x.short||x.name);
+      tr.append(el("td",null,String(x.rank)),tn,el("td",null,String(x.gp)),el("td",null,String(x.w)),el("td",null,String(x.d)),el("td",null,String(x.l)),el("td",null,x.gf+"–"+x.ga),el("td",null,(x.gd>0?"+":"")+x.gd),el("td","tp",String(x.pts)));t.append(tr)});
+    wrap.append(t);blk.append(wrap);const zs=[...new Set(list.map(x=>x.note).filter(Boolean))];if(zs.length){const z=el("div","zones","Zonalar: "+zs.join(" · "));z.style.padding="8px 12px";blk.append(z)}
+    box.append(blk)});
+}
+
+/* ================= KOEFFITSIENT BO'YICHA TAHLIL (istalgan liga) ================= */
+const numIn=id=>{const v=parseFloat(String($(id).value).replace(",","."));return isFinite(v)&&v>1.01?v:null};
+function oddsAnalysis(hn,an,o1,ox,o2,tb,tm,league){
+  const inv=1/o1+1/ox+1/o2,p1=(1/o1)/inv,px=(1/ox)/inv,p2=(1/o2)/inv;
+  const o25=tb&&tm?(1/tb)/((1/tb)+(1/tm)):null;const im=impliedLambdas(p1,px,p2,o25);
+  const odds={"1x2:1":o1,"1x2:x":ox,"1x2:2":o2};if(tb)odds["g:o:2.5"]=tb;if(tm)odds["g:u:2.5"]=tm;
+  const r={manual:true,homeId:null,awayId:null,home:{name:hn,short:hn,position:""},away:{name:an,short:an,position:""},
+    competition:league?leagueLabel(league):"Koeffitsient bo'yicha",kickoff:"",league:league||null,
+    lambdaHome:r2(im[0]),lambdaAway:r2(im[1]),mu:{},odds,oddsSrc:["siz kiritgan"],nGoals:8,nStats:0,factors:[],
+    confidence:"o'rta",method:"bukmeker koeffitsientlari (siz kiritgan, marja olib tashlangan)",marketP:[r2(p1),r2(px),r2(p2)]};
+  const md=model(r);
+  r.summary=`Statistik ma'lumot bo'lmagani uchun hisob bukmeker koeffitsientlaridan chiqarildi: marja olib tashlanganda ehtimollar ${hn} ${pct(p1)}, durang ${pct(px)}, ${an} ${pct(p2)}`+(o25!=null?`, 2.5 dan ko'p gol ${pct(o25)}`:"")+`. Shunga mos kutilgan gollar ${im[0].toFixed(2)} – ${im[1].toFixed(2)}, eng ehtimolli hisob ${md.list[0].i}:${md.list[0].j}. Gollar, foralar, taymlar va boshqa gol bozorlari shu asosda hisoblandi; burchak, kartochka va zarbalar uchun ma'lumot yo'q.`;
+  return r;
+}
+$("oddsGo").addEventListener("click",()=>{
+  const hn=$("oh").value.trim(),an=$("oa").value.trim(),o1=numIn("o1"),ox=numIn("ox"),o2=numIn("o2"),tb=numIn("otb"),tm=numIn("otm");const st=$("status");
+  if(!hn||!an){st.className="status err";st.textContent="Ikkala jamoa nomini yozing.";return}
+  if(!o1||!ox||!o2){st.className="status err";st.textContent="P1, X va P2 koeffitsientlarini kiriting (masalan 2.10).";return}
+  const inv=1/o1+1/ox+1/o2;if(inv<0.97||inv>1.25){st.className="status err";st.textContent="Koeffitsientlar mos emas: P1, X, P2 bir xil bukmekerdan olinganini tekshiring.";return}
+  const H=findTeam(hn),A=findTeam(an,H?.league);
+  const r=oddsAnalysis(H&&norm(H.name).includes(norm(hn).slice(0,4))?H.name:hn,A&&norm(A.name).includes(norm(an).slice(0,4))?A.name:an,o1,ox,o2,tb,tm,H?.league||A?.league);
+  mine=mine.filter(m=>!(m.r.home.name===r.home.name&&m.r.away.name===r.away.name));mine.push({id:Date.now().toString(36)+"o",r,at:new Date().toISOString()});
+  ["oh","oa","o1","ox","o2","otb","otm"].forEach(id=>$(id).value="");st.className="status";st.textContent="Tayyor: koeffitsient bo'yicha tahlil qo'shildi.";renderAll();
+});
+
+/* ================= TARIX VA NATIJALARNI TEKSHIRISH ================= */
+const HK="fpHistory.v1";let hist=[];try{hist=JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){hist=[]}
+const saveHist=()=>{try{localStorage.setItem(HK,JSON.stringify(hist.slice(-300)))}catch(e){}};
+let lastCoupon=null;
+$("saveCoupon").addEventListener("click",()=>{if(!lastCoupon||!lastCoupon.legs.length){toast("Kuponda o'yin yo'q");return}
+  hist.push(Object.assign({id:Date.now().toString(36),at:new Date().toISOString()},JSON.parse(JSON.stringify(lastCoupon))));saveHist();updateBadge();toast("Kupon tarixga saqlandi ✓")});
+/* Bitta chiziqni hisoblash: butun va chorak chiziqlar, qaytarish */
+function lineRes(v,L,over){const ps=isQ(L)?[L-0.25,L+0.25]:[L];const r=ps.map(l=>{const d=over?v-l:l-v;return d>1e-9?1:d<-1e-9?-1:0});
+  if(r.length===1)return r[0]>0?"won":r[0]<0?"lost":"push";const s=r[0]+r[1];return s===2?"won":s===-2?"lost":s===1?"half-won":s===-1?"half-lost":"push"}
+function settle(id,R){const g=(a,b)=>a===null||a===undefined||b===null||b===undefined?null:a+b;const hs=R.hs,as=R.as,d=hs-as,t=hs+as,yes=x=>x?"won":"lost";let m;
+  const ht=R.hth!=null&&R.hta!=null,h2h=ht?hs-R.hth:null,h2a=ht?as-R.hta:null;
+  if((m=id.match(/^1x2:(1|x|2)$/)))return yes(m[1]==="1"?d>0:m[1]==="x"?d===0:d<0);
+  if((m=id.match(/^dc:(1x|x2|12)$/)))return yes(m[1]==="1x"?d>=0:m[1]==="x2"?d<=0:d!==0);
+  const CB={"cb:1o15":d>0&&t>=2,"cb:2o15":d<0&&t>=2,"cb:1xo15":d>=0&&t>=2,"cb:x2o15":d<=0&&t>=2,"cb:1xu35":d>=0&&t<=3,"cb:x2u35":d<=0&&t<=3,"cb:1by":d>0&&as>0,"cb:2by":d<0&&hs>0,"cb:byo25":hs>0&&as>0&&t>=3};
+  if(id in CB)return yes(CB[id]);
+  if((m=id.match(/^ah:(h|a):(-?[\d.]+)$/)))return lineRes(m[1]==="h"?d:-d,-(+m[2]),true);
+  if((m=id.match(/^g:(o|u):([\d.]+)$/)))return lineRes(t,+m[2],m[1]==="o");
+  if((m=id.match(/^it(1|2):(o|u):([\d.]+)$/)))return lineRes(m[1]==="1"?hs:as,+m[3],m[2]==="o");
+  if(id==="btts:y")return yes(hs>0&&as>0);if(id==="btts:n")return yes(!(hs>0&&as>0));
+  if(id==="oe:odd")return yes(t%2===1);if(id==="oe:even")return yes(t%2===0);
+  if(id==="cs:h")return yes(as===0);if(id==="cs:a")return yes(hs===0);
+  if((m=id.match(/^cs:(\d+)-(\d+)$/)))return yes(hs===+m[1]&&as===+m[2]);
+  if(id==="wtn:h")return yes(hs>0&&as===0);if(id==="wtn:a")return yes(as>0&&hs===0);
+  if(/^(ht|h1|h2|hb|hm|htft):/.test(id)){if(!ht)return null;const hd=R.hth-R.hta,t1=R.hth+R.hta,t2=h2h+h2a;
+    if((m=id.match(/^ht:(1|x|2|1x|x2)$/)))return yes({"1":hd>0,"x":hd===0,"2":hd<0,"1x":hd>=0,"x2":hd<=0}[m[1]]);
+    if((m=id.match(/^h(1|2):(o|u):([\d.]+)$/)))return lineRes(m[1]==="1"?t1:t2,+m[3],m[2]==="o");
+    if(id==="hb:y")return yes(t1>0&&t2>0);if(id==="hb:n")return yes(!(t1>0&&t2>0));
+    if(id==="hm:1")return yes(t1>t2);if(id==="hm:2")return yes(t2>t1);if(id==="hm:x")return yes(t1===t2);
+    if((m=id.match(/^htft:(1|X|2)\/(1|X|2)$/))){const a=hd>0?"1":hd<0?"2":"X",b=d>0?"1":d<0?"2":"X";return yes(a===m[1]&&b===m[2])}}
+  if(id==="rc:y"||id==="rc:n"){const r=R.st?.r;if(!r)return null;const n=g(r[0],r[1]);return n==null?null:yes(id==="rc:y"?n>0:n===0)}
+  if((m=id.match(/^(c|sot|sh|y|f|o):(odd|even)$/))){const s=R.st?.[m[1]];if(!s)return null;return yes(((s[0]+s[1])%2===1)===(m[2]==="odd"))}
+  if((m=id.match(/^(c|sot|sh|y|f|o):(.+)$/))){const s=R.st?.[m[1]];if(!s||s[0]==null||s[1]==null)return null;const rest=m[2],sd=s[0]-s[1];let k;
+    if((k=rest.match(/^(o|u):([\d.]+)$/)))return lineRes(s[0]+s[1],+k[2],k[1]==="o");
+    if((k=rest.match(/^(h|a):(o|u):([\d.]+)$/)))return lineRes(k[1]==="h"?s[0]:s[1],+k[3],k[2]==="o");
+    if((k=rest.match(/^ah:(h|a):(-?[\d.]+)$/)))return lineRes(k[1]==="h"?sd:-sd,-(+k[2]),true);
+    if((k=rest.match(/^1x2:(1|x|2)$/)))return yes(k[1]==="1"?sd>0:k[1]==="x"?sd===0:sd<0)}
+  return null;}
+function resultFrom(d){const hc=d?.header?.competitions?.[0];if(!hc?.status?.type?.completed)return null;
+  const H=hc.competitors?.find(c=>c.homeAway==="home"),A=hc.competitors?.find(c=>c.homeAway==="away");if(!H||!A)return null;
+  const ls=(c,i)=>{const v=parseFloat(c.linescores?.[i]?.displayValue??c.linescores?.[i]?.value);return isFinite(v)?v:null};
+  const st={};for(const k of ["c","sot","sh","y","r","f","o"]){const a=statOf(d.boxscore,String(H.team?.id),STATS[k]),b=statOf(d.boxscore,String(A.team?.id),STATS[k]);if(a!=null&&b!=null)st[k]=[a,b]}
+  return {hs:+H.score,as:+A.score,hth:ls(H,0),hta:ls(A,0),st,hid:String(H.team?.id)}}
+const legDone=l=>l.res&&l.res!=="pend";
+function couponStatus(c){const rs=c.legs.map(l=>l.res||"pend");if(rs.some(r=>r==="lost"))return "lost";if(rs.some(r=>r==="pend"||r==null))return "pend";
+  return rs.every(r=>r==="push")?"push":rs.some(r=>r==="half-lost")?"half":"won"}
+let checking=false;
+async function checkResults(){if(checking)return;checking=true;let changed=0;
+  try{const todo=[];hist.forEach(c=>c.legs.forEach(l=>{if(!legDone(l)&&l.ev&&l.league&&l.ko&&Date.parse(l.ko)<Date.now()-105*60e3)todo.push(l)}));
+    const byEv=new Map();todo.forEach(l=>{if(!byEv.has(l.ev))byEv.set(l.ev,[]);byEv.get(l.ev).push(l)});
+    for(const [ev,legs] of byEv){let d;try{cache.delete(API+legs[0].league+"/summary?event="+ev);d=await getJSON(API+legs[0].league+"/summary?event="+ev)}catch(e){continue}
+      const R=resultFrom(d);if(!R)continue;
+      legs.forEach(l=>{let RR=R;if(l.hid&&R.hid!==l.hid)RR=Object.assign({},R,{hs:R.as,as:R.hs,hth:R.hta,hta:R.hth,st:Object.fromEntries(Object.entries(R.st).map(([k,v])=>[k,[v[1],v[0]]]))});
+        const s=settle(l.mid,RR);l.score=RR.hs+":"+RR.as+(RR.hth!=null?` (1-t ${RR.hth}:${RR.hta})`:"");if(s){l.res=s;changed++}else l.res="manual"})}
+  }finally{checking=false}
+  if(changed){saveHist();updateBadge();if(view==="history")renderHistory()}}
+function updateBadge(){const n=hist.filter(c=>couponStatus(c)==="pend").length;const b=$("histBadge");b.hidden=!n;b.textContent=String(n)}
+const RES_IC={won:"✓","half-won":"½✓",lost:"✗","half-lost":"½✗",push:"↺",pend:"…",manual:"?"};
+function renderHistory(){
+  const S=$("hstats"),L=$("hlist");S.replaceChildren();L.replaceChildren();
+  if(!hist.length){L.append(el("div","empty","Hali saqlangan kupon yo'q. Kupon bo'limida «Kuponni tarixga saqlash» tugmasini bosing — o'yinlar tugagach natija avtomatik tekshiriladi."));return}
+  const fin=hist.filter(c=>!["pend"].includes(couponStatus(c))),won=fin.filter(c=>couponStatus(c)==="won").length;
+  const legs=hist.flatMap(c=>c.legs).filter(l=>legDone(l)&&l.res!=="manual"&&l.res!=="push"),lw=legs.filter(l=>/won/.test(l.res)).length;
+  const st4=el("div","stats4");[[hist.length,"kupon"],[fin.length?Math.round(won/fin.length*100)+"%":"—","kupon o'tdi"],[legs.length?Math.round(lw/legs.length*100)+"%":"—","tanlov o'tdi"],[hist.filter(c=>couponStatus(c)==="pend").length,"kutilmoqda"]]
+    .forEach(([v,t])=>{const d=el("div","stat");d.append(el("b",null,String(v)),el("span",null,t));st4.append(d)});S.append(st4);
+  if(legs.length>=5){const cb=el("div","calib");cb.append(el("div","tlh","Model qanchalik to'g'ri: bergan ehtimol va haqiqiy natija"));
+    [[0,0.55,"55% gacha"],[0.55,0.7,"55–70%"],[0.7,0.85,"70–85%"],[0.85,1.01,"85% dan yuqori"]].forEach(([a,b,lbl])=>{const g=legs.filter(l=>l.eff>=a&&l.eff<b);if(!g.length)return;
+      const avg=g.reduce((s,l)=>s+l.eff,0)/g.length,hit=g.filter(l=>/won/.test(l.res)).length/g.length;const row=el("div","row2");const bw=el("div","barw");const i=document.createElement("i");i.style.width=(hit*100)+"%";bw.append(i);
+      row.append(el("span",null,lbl+` (${g.length})`),bw,el("span",null,`${pct(hit)} / ${pct(avg)}`));cb.append(row)});
+    const byCat={};legs.forEach(l=>{(byCat[l.cat]=byCat[l.cat]||[]).push(l)});
+    cb.append(el("div","tlh","Bozor turi bo'yicha o'tish"));const line=Object.entries(byCat).map(([k,g])=>`${CATNAME[k]||k}: ${Math.round(g.filter(l=>/won/.test(l.res)).length/g.length*100)}% (${g.length})`).join(" · ");cb.append(el("div","zones",line));
+    S.append(cb)}
+  const tools=el("div","feedtools");const clr=el("button","btn-s alt","Tugaganlarini o'chirish");clr.type="button";
+  clr.addEventListener("click",()=>{hist=hist.filter(c=>couponStatus(c)==="pend");saveHist();renderHistory();updateBadge()});
+  const chk=el("button","btn-s","Natijalarni tekshirish");chk.type="button";chk.addEventListener("click",()=>{toast("Natijalar tekshirilmoqda…");checkResults()});tools.append(el("span"),clr,chk);S.append(tools);
+  [...hist].reverse().forEach(c=>{const cs=couponStatus(c);const card=el("div","hcard "+(cs==="won"?"won":cs==="lost"?"lost":cs==="pend"?"pend":""));
+    const hh=el("div","hhead");const tot=c.legs.reduce((s,l)=>s*l.eff,1);
+    hh.append(el("span",null,`${fmtTime(c.at)} · ${({best:"Eng qulay",safe:"Ishonchli",mid:"Muvozanatli",risk:"Riskli"})[c.kind]||""} · ${c.legs.length} ta o'yin`),
+      el("b",null,(cs==="won"?"O'TDI ✓":cs==="lost"?"O'TMADI ✗":cs==="push"?"Qaytarildi":cs==="half"?"Qisman":"Kutilmoqda")+` · ${pct(tot)} · k. ${(1/tot).toFixed(2)}`));card.append(hh);
+    c.legs.forEach(l=>{const row=el("div","hleg");const r=l.res||"pend";row.append(el("span","ic "+(r==="manual"?"pend":r),RES_IC[r]||"…"));
+      const mid=el("div");mid.append(el("span",null,l.home+" – "+l.away),el("small",null,`${CATNAME[l.cat]||""}: ${l.label} · ${pct(l.eff)}`+(l.score?` · hisob ${l.score}`:l.ko?` · ${fmtTime(l.ko)}`:"")));row.append(mid);
+      const act=el("span");if(r==="manual"||(!l.ev&&r==="pend")){const w=el("button","mbtn","✓");w.type="button";const x=el("button","mbtn","✗");x.type="button";
+        w.addEventListener("click",()=>{l.res="won";saveHist();renderHistory();updateBadge()});x.addEventListener("click",()=>{l.res="lost";saveHist();renderHistory();updateBadge()});act.append(w," ",x)}
+      row.append(act);card.append(row)});
+    const del=el("button","mbtn","O'chirish");del.type="button";del.style.marginTop="6px";del.addEventListener("click",()=>{hist=hist.filter(x=>x!==c);saveHist();renderHistory();updateBadge()});card.append(del);
+    L.append(card)});
+}
 
 restore();renderAll();
 function netFail(){
@@ -1083,14 +1438,17 @@ function netFail(){
 }
 async function start(){
   $("liveBadge").className="live";
+  if(loadTeamsDB()>500){$("liveBadge").className="live on";$("liveTxt").textContent=`${teams.length.toLocaleString("ru-RU")} jamoa`;renderSlots();
+    probe().then(ok=>{if(!ok)return netFail();$("liveTxt").textContent=`Onlayn · ${teams.length.toLocaleString("ru-RU")} jamoa`;if(view==="games")loadFeed(true);checkResults()});return}
   let cached=false;try{const c=JSON.parse(localStorage.getItem(TEAMS_LS)||"null");cached=!!(c&&Date.now()-c.t<3*864e5&&c.list?.length>100)}catch(e){}
   if(!cached){const ok=await probe();if(!ok)return netFail()}
   loadTeams((d,t)=>{if(d<t){$("liveBadge").className="live on";$("liveTxt").textContent=`Jamoalar yuklanmoqda: ${teams.length} ta (${Math.round(d/t*100)}%)`;renderSlots()}}).then(n=>{
     if(!n)return netFail();$("liveBadge").className="live on";
-    $("liveTxt").textContent=`Internet ulangan · bazada ${n.toLocaleString("ru-RU")} ta jamoa`+(route>0?` · ${ROUTES[route].name}`:"");
-    const st=$("status");if(st.className.includes("err")||st.className.includes("pulse")){st.className="status";st.textContent=""}renderSlots()}).catch(netFail);
+    $("liveTxt").textContent=`Onlayn · ${n.toLocaleString("ru-RU")} jamoa`+(route>0?` · ${ROUTES[route].name}`:"");
+    const st=$("status");if(st.className.includes("err")||st.className.includes("pulse")){st.className="status";st.textContent=""}renderSlots();if(view==="games")loadFeed(true);checkResults()}).catch(netFail);
 }
 start();
+(()=>{let v="games";try{v=localStorage.getItem("fpView")||"games"}catch(e){}showView(["games","analyse","coupon","history","tables"].includes(v)?v:"games")})();
 })();
 </script>
 </body>
