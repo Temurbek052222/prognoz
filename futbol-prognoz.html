@@ -450,15 +450,111 @@ button:active:not([disabled]){transform:scale(.96)}
 .splash .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#2ee08f,#f5c451);animation:load 1.1s ease-in-out infinite}
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.splash{display:none}}
+
+/* =====================================================================
+   AI QATLAMI: kosmik fon, neon gradientlar, neyron tarmoq, AI belgilari
+   ===================================================================== */
+:root,:root[data-theme="light"]{
+  --bg:#f4f3ff; --surface:rgba(255,255,255,.82); --surface-2:rgba(99,102,241,.07); --line:rgba(99,102,241,.16);
+  --fg:#12122a; --muted:#5d5f85; --pitch:#7c3aed; --pitch-2:#1e1b4b;
+  --c1:#06b6d4; --c2:#7c3aed; --c3:#db2777; --neon:#7c3aed;
+  --home:#0891b2; --away:#db2777; --draw:#8b8fb5; --good:#059669;
+  --gold:#7c3aed; --gold-2:#a78bfa; --amber:#7c3aed; --amber-soft:rgba(124,58,237,.1);
+  --grad:linear-gradient(120deg,var(--c1),var(--c2) 50%,var(--c3));
+  --shadow:0 1px 2px rgba(30,27,75,.06),0 10px 30px rgba(76,29,149,.10);
+  --board:#0b0a1f; --board-fg:#67e8f9; --solid:#ffffff;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#05050f; --surface:rgba(20,22,48,.55); --surface-2:rgba(139,92,246,.09); --line:rgba(148,163,255,.14);
+  --fg:#eef0ff; --muted:#9aa0cc; --pitch:#a78bfa; --pitch-2:#0b0a1f;
+  --c1:#22d3ee; --c2:#8b5cf6; --c3:#f472b6; --neon:#22d3ee;
+  --home:#22d3ee; --away:#f472b6; --draw:#8b8fb5; --good:#34d399;
+  --gold:#a78bfa; --gold-2:#c4b5fd; --amber:#c4b5fd; --amber-soft:rgba(139,92,246,.16);
+  --shadow:0 0 0 1px rgba(148,163,255,.05) inset,0 18px 40px rgba(0,0,0,.55);--board-fg:#67e8f9;--solid:#0d0e24;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#05050f; --surface:rgba(20,22,48,.55); --surface-2:rgba(139,92,246,.09); --line:rgba(148,163,255,.14);
+  --fg:#eef0ff; --muted:#9aa0cc; --pitch:#a78bfa; --pitch-2:#0b0a1f;
+  --c1:#22d3ee; --c2:#8b5cf6; --c3:#f472b6; --neon:#22d3ee;
+  --home:#22d3ee; --away:#f472b6; --draw:#8b8fb5; --good:#34d399;
+  --gold:#a78bfa; --gold-2:#c4b5fd; --amber:#c4b5fd; --amber-soft:rgba(139,92,246,.16);
+  --shadow:0 0 0 1px rgba(148,163,255,.05) inset,0 18px 40px rgba(0,0,0,.55);--board-fg:#67e8f9;--solid:#0d0e24;color-scheme:dark}
+body{background:radial-gradient(90% 55% at 0% -5%,color-mix(in srgb,var(--c1) 22%,transparent),transparent 60%),
+  radial-gradient(80% 50% at 100% 10%,color-mix(in srgb,var(--c2) 26%,transparent),transparent 60%),
+  radial-gradient(70% 50% at 50% 110%,color-mix(in srgb,var(--c3) 16%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+#bgNet{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.appbar,main,.tabbar{position:relative;z-index:1}.tabbar{position:fixed}
+.appbar{position:sticky;background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18);color:var(--fg)}
+.appbar .brand svg{width:34px;height:34px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c1) 60%,transparent));animation:spin 18s linear infinite}
+.appbar .brand h1,.splash h1{font-family:var(--f-num);font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--fg)}
+.ai{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c2) 45%,transparent))}
+.appbar .brand h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{background:var(--surface-2);border:1px solid var(--line);color:var(--fg)}
+.live.on i{background:var(--c1);box-shadow:0 0 10px var(--c1)}
+.iconb{background:var(--surface-2);border:1px solid var(--line);color:var(--fg)}
+.vh h2{font-family:var(--f-num);font-weight:700;font-size:24px;letter-spacing:.02em;text-transform:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* aylanuvchi gradient chegara */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.mcard,.express{border:1px solid transparent;background:linear-gradient(var(--solid),var(--solid)) padding-box,conic-gradient(from var(--ang),color-mix(in srgb,var(--c1) 70%,transparent),transparent 30%,color-mix(in srgb,var(--c2) 70%,transparent) 50%,transparent 70%,color-mix(in srgb,var(--c3) 70%,transparent)) border-box;animation:rise .45s both,turn 8s linear infinite}
+@keyframes turn{to{--ang:360deg}}
+.mcard::before{background:var(--grad);height:2px}
+.lgblock,.hcard,.stat,.calib,.empty,.tile,.power,.x12{background:var(--surface);border-color:var(--line)}
+.lghead{background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 18%,transparent),transparent)}
+/* tablo */
+.digit{background:radial-gradient(120% 90% at 50% 0%,#17163a,#06061a 70%);border-color:color-mix(in srgb,var(--c1) 35%,transparent);color:#a5f3fc;text-shadow:0 0 14px rgba(34,211,238,.8),0 0 2px #e0faff}
+.digits .sep{color:var(--c2);text-shadow:0 0 12px var(--c2)}
+.digit::after{background:rgba(0,0,0,.7)}
+/* AI ishonch o'lchagichi */
+.aig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:14px;padding:12px;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 10%,transparent),color-mix(in srgb,var(--c3) 10%,transparent));border:1px solid var(--line)}
+.aring{--v:70;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(closest-side,var(--bg) 78%,transparent 80% 100%),conic-gradient(var(--c1),var(--c2) calc(var(--v)*.5%),var(--c3) calc(var(--v)*1%),color-mix(in srgb,var(--fg) 10%,transparent) 0);box-shadow:0 0 22px color-mix(in srgb,var(--c2) 35%,transparent)}
+.aring b{font:700 24px/1 var(--f-num)}.aring small{font:700 10px var(--f-num);letter-spacing:.2em;color:var(--muted)}
+.aitxt{display:grid;gap:4px;min-width:0}.ail{font:700 11px var(--f-num);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.aiv{font-weight:600;font-size:13.5px}
+.aibars{display:grid;gap:5px;margin-top:4px}.aib{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;font-size:11px;color:var(--muted);position:relative}
+.aib em{display:none}.aib i{grid-column:2;height:6px;border-radius:99px;background:var(--grad);box-shadow:0 0 10px color-mix(in srgb,var(--c2) 50%,transparent)}
+/* 1X2 */
+.donut circle:nth-of-type(2){stroke:var(--c1)}.donut circle:nth-of-type(4){stroke:var(--c3)}
+/* tavsiya va tugmalar */
+.tip{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 16%,transparent),color-mix(in srgb,var(--c2) 16%,transparent),color-mix(in srgb,var(--c3) 14%,transparent));border:1px solid color-mix(in srgb,var(--c2) 45%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--c2) 18%,transparent)}
+.tip .tl{color:var(--fg);font-weight:700}
+.btn-go,.gbtn,.tab[aria-selected="true"],.sizeb[aria-pressed="true"],.copy,.btn-s:not(.alt),.dchip[aria-pressed="true"],.chipb[aria-pressed="true"]{background:var(--grad);background-size:200% 100%;color:#fff;border-color:transparent;box-shadow:0 8px 24px color-mix(in srgb,var(--c2) 40%,transparent);animation:shine 4s ease-in-out infinite}
+@keyframes shine{50%{background-position:100% 0}}
+.gbtn[disabled]{background:var(--surface-2);color:var(--muted);box-shadow:none;animation:none}
+.savebtn{border-color:var(--c2);color:var(--fg)}
+.total .big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c2) 40%,transparent))}
+.express::before{content:"✦ AI EKSPRESS KUPON";background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars{color:var(--c1)}
+.hero.panel{background:radial-gradient(100% 70% at 0% 0%,rgba(34,211,238,.25),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(244,114,182,.22),transparent 60%),linear-gradient(160deg,#1e1b4b,#0b0a1f);border:1px solid rgba(167,139,250,.3)}
+.slot .no,.slot .vs{color:#67e8f9}
+.slot input:focus{border-color:#a78bfa;box-shadow:0 0 0 4px rgba(139,92,246,.25)}
+.aiscan{position:relative;padding-bottom:6px}.aiscan::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:40%;background:var(--grad);animation:load 1.2s ease-in-out infinite}
+.pbar .h{background:linear-gradient(90deg,var(--c1),var(--c2))}.pbar{background:var(--c3)}
+.gtime.live{color:var(--c3)}.gtime.live::before{background:var(--c3);box-shadow:0 0 8px var(--c3)}
+/* pastki menyu */
+.tabbar{background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:var(--line)}
+.tabbar button[aria-current="page"]{color:var(--fg)}
+.tabbar button[aria-current="page"] svg{stroke:url(#aig);color:var(--c1);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c1) 70%,transparent))}
+.tabbar button[aria-current="page"]::before{background:var(--grad);box-shadow:0 0 14px var(--c2)}
+/* ochilish ekrani */
+.splash{background:radial-gradient(70% 50% at 50% 40%,#1e1b4b,#05050f 75%)}
+.splash canvas{position:absolute;inset:0;width:100%;height:100%}
+.splash .in{position:relative;color:#eef0ff}
+.splash .orb{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%);animation:orb 2.4s ease-in-out infinite}
+.splash .orb svg{width:84px;height:84px;filter:drop-shadow(0 0 22px rgba(34,211,238,.7));animation:spin 6s linear infinite}
+@keyframes orb{50%{transform:scale(1.08);box-shadow:0 0 60px rgba(139,92,246,.45)}}
+.splash h1{font-size:34px;color:#eef0ff}
+.splash h1 .ai,.appbar .brand h1 .ai{background:linear-gradient(120deg,#22d3ee,#8b5cf6 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash .typing{font:500 13px var(--f-num);letter-spacing:.04em;opacity:.85;min-height:18px;text-transform:none}
+.splash .typing::after{content:"▌";animation:livep 1s infinite;color:#67e8f9}
+.splash .bar i{background:linear-gradient(90deg,#22d3ee,#8b5cf6,#f472b6)}
 </style>
 </head>
 <body>
-<div class="splash" id="splash" aria-hidden="true"><div class="in">
-  <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f5c451"/><path d="M16 9l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="#0b3d28"/><path d="M16 2v7M21.7 13.1l6.6-2.1M19.5 19.8l4.1 5.6M12.5 19.8l-4.1 5.6M10.3 13.1 3.7 11" stroke="#0b3d28" stroke-width="1.6"/></svg>
-  <h1>Futbol <span>Prognoz</span></h1><p>Tahlil · Kupon · Natija</p><div class="bar"><i></i></div></div></div>
+<div class="splash" id="splash" aria-hidden="true"><canvas id="splashNet"></canvas><div class="in">
+  <div class="orb"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#aig)" stroke-width="2.2"/><circle cx="16" cy="16" r="9" fill="url(#aig)" opacity=".18"/><path d="M16 9l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="url(#aig)"/><g stroke="url(#aig)" stroke-width="1.4" stroke-linecap="round"><path d="M16 2v7M21.7 13.1l6.6-2.1M19.5 19.8l4.1 5.6M12.5 19.8l-4.1 5.6M10.3 13.1 3.7 11"/></g><g fill="#e0f7ff"><circle cx="16" cy="2.2" r="1.4"/><circle cx="28.3" cy="11" r="1.4"/><circle cx="23.6" cy="25.4" r="1.4"/><circle cx="8.4" cy="25.4" r="1.4"/><circle cx="3.7" cy="11" r="1.4"/></g></svg></div>
+  <h1><span class="ai">AI</span> Prognoz</h1><p class="typing" id="splashTxt"></p><div class="bar"><i></i></div></div></div>
+<canvas id="bgNet" aria-hidden="true"></canvas>
 <header class="appbar">
   <div class="wrap bar">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f2b33d"/><path d="M16 9l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="#0f4430"/><path d="M16 2v7M21.7 13.1l6.6-2.1M19.5 19.8l4.1 5.6M12.5 19.8l-4.1 5.6M10.3 13.1 3.7 11" stroke="#0f4430" stroke-width="1.6"/></svg><h1>Futbol <span>Prognoz</span></h1></div>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="none" stroke="url(#aig)" stroke-width="2.2"/><circle cx="16" cy="16" r="9" fill="url(#aig)" opacity=".18"/><path d="M16 9l5.7 4.1-2.2 6.7h-7l-2.2-6.7z" fill="url(#aig)"/><g stroke="url(#aig)" stroke-width="1.4" stroke-linecap="round"><path d="M16 2v7M21.7 13.1l6.6-2.1M19.5 19.8l4.1 5.6M12.5 19.8l-4.1 5.6M10.3 13.1 3.7 11"/></g><g fill="#e0f7ff"><circle cx="16" cy="2.2" r="1.4"/><circle cx="28.3" cy="11" r="1.4"/><circle cx="23.6" cy="25.4" r="1.4"/><circle cx="8.4" cy="25.4" r="1.4"/><circle cx="3.7" cy="11" r="1.4"/></g></svg><h1><span class="ai">AI</span> Prognoz</h1></div>
     <div class="barr"><span class="live" id="liveBadge"><i></i><span id="liveTxt">Yuklanmoqda…</span></span><button class="iconb" id="themeBtn" type="button" aria-label="Yorug' yoki qorong'i mavzu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
   </div>
 </header>
@@ -486,7 +582,7 @@ button:active:not([disabled]){transform:scale(.96)}
       </div>
       <div class="fixtures" id="fixtures" hidden></div>
       <div class="slots" id="slots"></div>
-      <div class="actions"><button class="btn btn-go" id="go" type="submit">O'yinlarni tahlil qilish</button></div>
+      <div class="actions"><button class="btn btn-go" id="go" type="submit">✦ AI tahlilni boshlash</button></div>
       <div class="status" id="status" aria-live="polite"></div>
 
     </form>
@@ -1232,10 +1328,10 @@ function card(m,n){
   const na=el("div","nm a");const ca=crest(r.awayId);if(ca)na.append(ca);na.append(A);if(r.away.position)na.append(el("span","pos",r.away.position));
   const dg=el("div","digits");dg.append(el("div","digit",md.list[0].i),el("span","sep",":"),el("div","digit",md.list[0].j));
   sc.append(nh,dg,na);c.append(sc);
-  const sub=el("div","sub");sub.append("Eng ehtimolli hisob ",el("b",null,pct(md.list[0].p))," · kutilgan gol ",el("b",null,md.lh.toFixed(2)+" – "+md.la.toFixed(2))," · ishonch: "+(r.confidence||"o'rta"));c.append(sub);
+  const sub=el("div","sub");sub.append("Eng ehtimolli hisob ",el("b",null,pct(md.list[0].p))," · kutilgan gol ",el("b",null,md.lh.toFixed(2)+" – "+md.la.toFixed(2))," · ishonch: "+(r.confidence||"o'rta"));c.append(sub);c.append(aiGauge(r,md));
   if(r.power){const pw=el("div","power");const side=(cls,nm,p)=>{const d=el("div","pw "+cls);d.append(el("span","pn",nm),el("b",null,String(p[2])),el("span","pr",`ligada ${p[3]}/${p[4]} · hujum ${p[0]} · himoya ${p[1]}`));return d};
     const tot=r.power.h[2]+r.power.a[2],bar=el("div","pbar");const bh=el("span","h");bh.style.width=(100*r.power.h[2]/tot)+"%";bar.append(bh);
-    pw.append(el("div","plh","Jamoa kuchi indeksi"),side("h",Hs,r.power.h),bar,side("a",As,r.power.a));c.append(pw)}
+    pw.append(el("div","plh","✦ AI kuch indeksi"),side("h",Hs,r.power.h),bar,side("a",As,r.power.a));c.append(pw)}
   c.append(x12Block(md,Hs,As,r.odds));
   const o=r.odds||{};
   if(o["1x2:1"]){const od=el("div","odds");od.append(`Bukmeker (${(r.oddsSrc||[]).join(", ")||"BK"}): P1 `,el("b",null,o["1x2:1"].toFixed(2))," · X ",el("b",null,o["1x2:x"]?o["1x2:x"].toFixed(2):"—")," · P2 ",el("b",null,o["1x2:2"]?o["1x2:2"].toFixed(2):"—"));
@@ -1258,8 +1354,8 @@ function card(m,n){
     const zs=[...new Set(r.standings.rows.map(x=>x.z).filter(Boolean))];if(zs.length)sb.append(el("div","zones","Zonalar: "+zs.join(" · ")));
     c.append(sb)}
   const pk=pick(r,"best");
-  if(pk){const tip=el("div","tip");tip.append(el("span","tl","Kupon uchun eng kerakli tanlov · "+CATNAME[pk.cat]),el("span","tv",pk.label),el("span","tp",pct(pk.eff)+" · k. "+fair(pk.eff)+(pk.odds?" · BK "+pk.odds.toFixed(2):"")));c.append(tip)}
-  const tp=el("div","top5");tp.append(el("div","tlh","Har bozor turidan eng kuchli tanlov"));
+  if(pk){const tip=el("div","tip");tip.append(el("span","tl","✦ AI tavsiyasi · "+CATNAME[pk.cat]),el("span","tv",pk.label),el("span","tp",pct(pk.eff)+" · k. "+fair(pk.eff)+(pk.odds?" · BK "+pk.odds.toFixed(2):"")));c.append(tip)}
+  const tp=el("div","top5");tp.append(el("div","tlh","✦ AI: har bozor turidan eng kuchli signal"));
   topPicks(r,7).forEach(x=>{const row=el("div","trow");row.append(el("span","tcat",CATNAME[x.cat]),el("span","tlab",x.label));
     const p=el("span","tpp",pct(x.eff));p.append(el("small",null,x.odds?"BK "+x.odds.toFixed(2)+(x.ev>0?" ✓":""):"k. "+fair(x.eff)));row.append(p);tp.append(row)});
   c.append(tp);
@@ -1346,7 +1442,7 @@ $("copy").addEventListener("click",async()=>{if(!couponText)return;const b=$("co
   setTimeout(()=>b.textContent="Kuponni nusxalash",2000)});
 
 async function runAnalysis(idx){
-  const st=$("status");$("go").disabled=true;st.className="status pulse";st.textContent=`${idx.length} ta o'yin tahlil qilinmoqda… har biriga 20–60 soniya.`;
+  const st=$("status");$("go").disabled=true;st.className="status pulse aiscan";st.textContent=`✦ AI ${idx.length} ta o'yinni tahlil qilmoqda: kuch reytingi, statistika, bozorlar…`;
   let ok=0;const queue=[...idx];
   const worker=async()=>{while(queue.length){const i=queue.shift();const s=slots[i];const h=s.home,a=s.away;
     try{const r=await analyseMatch(h,a,t=>{s.status=t;s.cls="st";renderSlots()},s.H,s.A,s.ev);
@@ -1368,6 +1464,25 @@ $("f").addEventListener("submit",async e=>{
 });
 
 /* ================= ILOVA QOBIG'I: bo'limlar, mavzu, xabarlar ================= */
+/* AI ishonch o'lchagichi: modelning ishonchi, ma'lumot hajmi va bukmeker bilan mosligi */
+function aiGauge(r,md){const base={yuqori:0.86,"o'rta":0.7,past:0.52}[r.confidence]??0.7;
+  const data=Math.min(1,((r.nGoals??6)+(r.nStats??4))/18),edge=Math.abs(md.p1-md.p2);
+  const score=Math.round(100*clamp(0.55*base+0.25*data+0.2*Math.min(1,edge*1.6),0.3,0.97));
+  const w=el("div","aig");const ring=el("div","aring");ring.style.setProperty("--v",score);ring.append(el("b",null,String(score)),el("small",null,"AI"));
+  const t=el("div","aitxt");t.append(el("span","ail","AI ishonch darajasi"),el("span","aiv",score>=80?"Yuqori — ma'lumot yetarli, signal kuchli":score>=65?"O'rta — signal bor, ehtiyot bo'ling":"Past — ma'lumot kam yoki o'yin teng"));
+  const bars=el("div","aibars");[["Ma'lumot",data],["Signal",Math.min(1,edge*1.6)],["Model",base]].forEach(([n,v])=>{const b=el("div","aib");const f=el("i");f.style.width=Math.round(v*100)+"%";b.append(el("span",null,n),el("em",null,"",),f);bars.append(b)});
+  t.append(bars);w.append(ring,t);return w}
+/* Neyron tarmoq foni (yengil kanvas animatsiyasi) */
+function neuralNet(cv,opt){if(!cv||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ctx=cv.getContext("2d");let W,H,pts=[],run=true;
+  const N=opt?.n||34,cols=["34,211,238","139,92,246","244,114,182"];
+  const size=()=>{const d=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};size();addEventListener("resize",size);
+  for(let i=0;i<N;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:cols[i%3]});
+  const step=()=>{if(!run||!cv.isConnected)return;if(document.hidden){requestAnimationFrame(step);return}ctx.clearRect(0,0,W,H);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<13000){ctx.strokeStyle=`rgba(${a.c},${(1-d/13000)*(opt?.a||.35)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    for(const p of pts){ctx.fillStyle=`rgba(${p.c},.9)`;ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,7);ctx.fill()}
+    requestAnimationFrame(step)};step();return ()=>{run=false}}
+function typeText(node,text,ms){let i=0;node.textContent="";const t=setInterval(()=>{node.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(t)},ms||28)}
 function skeleton(n){const w=el("div","skel");w.append(el("div","sk h"));for(let i=0;i<n;i++)w.append(el("div","sk"));return w}
 /* 1X2 halqa diagramma (SVG) */
 function x12Block(md,Hs,As,odds){const box=el("div","x12");const NS="http://www.w3.org/2000/svg",R=40,C=2*Math.PI*R;
@@ -1384,7 +1499,8 @@ function x12Block(md,Hs,As,odds){const box=el("div","x12");const NS="http://www.
   [[Hs,md.p1,"var(--home)"],["Durang",md.px,"var(--draw)"],[As,md.p2,"var(--away)"]].forEach(([n,p,col])=>{
     const li=el("li");const dot=el("i");dot.style.background=col;li.append(dot,el("span",null,n),el("b",null,pct(p)));ul.append(li)});
   box.append(svg,ul);return box}
-window.addEventListener("load",()=>setTimeout(()=>{const sp=$("splash");if(sp){sp.classList.add("out");setTimeout(()=>sp.remove(),600)}},900));
+neuralNet($("splashNet"),{n:46,a:.5});neuralNet($("bgNet"),{n:30,a:.22});typeText($("splashTxt"),"Neyron model ishga tushmoqda…",32);
+window.addEventListener("load",()=>setTimeout(()=>{const sp=$("splash");if(sp){sp.classList.add("out");setTimeout(()=>sp.remove(),600)}},1500));
 let view="games";
 function toast(msg){const t=el("div","toast",msg);document.body.append(t);setTimeout(()=>t.remove(),2600)}
 function showView(v){view=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
@@ -1443,7 +1559,7 @@ function renderFeed(){
       const tw=el("div","gteams");
       [[e.hn,e.hl,e.sh,e.hw],[e.an,e.al,e.sa,e.aw]].forEach(([n,lg,sc,w])=>{const r=el("div","gt"+(w?" win":""));r.append(logoImg(lg),el("span",null,n),el("b",null,e.state==="pre"?"":String(sc??"")));tw.append(r)});
       const done=mine.some(m=>m.evId===e.id||m.r.eventId===e.id);
-      const b=el("button","gbtn",done?"✓ Tahlilda":e.state==="post"?"Tugagan":"Tahlil");b.type="button";if(done||e.state==="post")b.disabled=true;
+      const b=el("button","gbtn",done?"✓ Tayyor":e.state==="post"?"Tugagan":"✦ AI tahlil");b.type="button";if(done||e.state==="post")b.disabled=true;
       b.addEventListener("click",()=>quickAnalyse(e,b));
       row.append(tm,tw,b);blk.append(row)});
     box.append(blk)});
