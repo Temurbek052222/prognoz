@@ -10,11 +10,15 @@ async function j(u,tries=2){for(let i=0;i<tries;i++){try{const c=new AbortContro
 const html=fs.readFileSync("futbol-prognoz.html","utf8");
 const NAMES=JSON.parse(html.match(/const LEAGUE_NAMES=(\{.*?\});/)[1]);
 const E="https://site.api.espn.com/apis/site/v2/sports/soccer/";
+/* Qidiruv bazasi uchun ESPN'dagi boshqa turnirlar ham (quyi ligalar, kuboklar, terma jamoalar) */
+const MORE=["fifa.world", "uefa.champions", "eng.1", "eng.fa", "eng.league_cup", "esp.1", "esp.copa_del_rey", "usa.1", "concacaf.leagues.cup", "uefa.europa", "uefa.europa.conf", "fifa.friendly", "mex.1", "ger.1", "ger.playoff.relegation", "ger.dfb_pokal", "ita.1", "ita.coppa_italia", "fra.1", "eng.2", "ned.1", "por.1", "fra.coupe_de_france", "ksa.1", "conmebol.libertadores", "concacaf.champions", "fifa.worldq.uefa", "fifa.wcq.ply", "fifa.worldq.concacaf", "fifa.worldq.afc", "fifa.worldq.caf", "fifa.worldq.conmebol", "fifa.worldq.ofc", "uefa.nations", "uefa.champions_qual", "esp.copa_de_la_reina", "ned.cup", "sco.1", "sco.tennents", "sco.cis", "aus.1", "ksa.kings.cup", "por.taca.portugal", "tur.1", "caf.nations", "afc.champions", "afc.cup", "fifa.cwc", "concacaf.gold", "concacaf.gold_qual", "concacaf.nations.league", "concacaf.confederations_playoff", "uefa.euro", "uefa.euroq", "conmebol.america", "mex.2", "afc.asian.cup", "afc.cupq", "aff.championship", "caf.nations_qual", "caf.championship", "uefa.europa_qual", "uefa.europa.conf_qual", "afc.champions_qual", "afc.cup_qual", "rus.1", "rus.1.promotion.relegation", "bel.1", "bel.promotion.relegation", "esp.2", "ger.2", "ita.2", "fra.1.promotion.relegation", "fra.2", "por.1.promotion.relegation", "aut.1", "gre.1", "chn.1", "ned.supercup", "ger.2.promotion.relegation", "eng.trophy", "eng.3", "eng.4", "eng.5", "eng.fa_qual", "sco.1.promotion.relegation", "sco.2", "sco.2.promotion.relegation", "sco.challenge", "sco.tennents_qual", "ned.playoff.relegation", "ned.2", "ned.3.promotion.relegation", "swe.1", "swe.1.promotion.relegation", "den.1", "nor.1.promotion.relegation", "nor.1", "conmebol.sudamericana", "arg.1", "arg.copa", "arg.copa_de_la_superliga", "arg.2", "arg.3", "bra.1", "bra.2", "bra.copa_do_brazil", "bra.camp.carioca", "bra.camp.paulista", "bra.camp.gaucho", "bra.camp.mineiro", "chi.1", "chi.1.promotion.relegation", "chi.copa_chi", "uru.1", "uru.2", "col.superliga", "col.1", "col.copa", "per.1", "par.1", "ecu.1", "ven.1", "bol.ply.rel", "bol.copa", "bol.1", "jpn.1", "concacaf.central.american.cup", "concacaf.champions_cup", "hon.1", "crc.1", "gua.1", "slv.1", "afc.saff.championship", "chn.1.promotion.relegation", "ind.1", "global.gulf_cup", "caf.cosafa", "caf.champions", "caf.confed", "rsa.1", "ger.3", "fra.3", "esp.3", "ita.3", "sco.3", "sco.4", "bel.2", "por.2", "tur.2", "gre.2", "aut.2", "sui.1", "sui.2", "den.2", "swe.2", "nor.2", "jpn.2", "chn.2", "kor.1", "bra.3", "col.2", "chi.2", "rou.1", "isr.1", "cyp.1", "irl.1", "wal.1", "nir.1", "mlt.1", "tha.1", "idn.1", "mys.1", "nga.1", "gha.1", "egy.1"];
+const ORDER=[...Object.keys(NAMES),...MORE.filter(x=>!(x in NAMES))];const espnLg={};
 const teams=[],seen=new Set();let espnN=0;
-for(const slug of Object.keys(NAMES)){
+for(const slug of ORDER){
   const d=await j(E+slug+"/teams");const arr=d?.sports?.[0]?.leagues?.[0]?.teams||[];
   for(const x of arr){const t=x.team;if(!t?.id||seen.has(t.id))continue;seen.add(t.id);
     teams.push([String(t.id),t.displayName||t.name||"",t.shortDisplayName||t.displayName||"",t.abbreviation||"",slug,(t.logos?.[0]?.href||"").replace("https://a.espncdn.com/i/teamlogos/soccer/500/","")]);espnN++}
+  if(arr.length&&!(slug in NAMES))espnLg[slug]=d.sports[0].leagues[0].name||slug;
   console.log("ESPN",slug,arr.length);
 }
 
@@ -45,7 +49,7 @@ const EXTRA=[
  [4974,"Ghanaian Premier League","2026-2027","Gana · Premer-liga"],[4815,"Costa-Rica Liga FPD","2026-2027","Kosta-Rika · Primera"],
  [4818,"Honduras Liga Nacional de Futbol","2026-2027","Gonduras · Milliy liga"],[4513,"Venezuela Primera Division","2026","Venesuela · Primera"],
  [4685,"Bolivian Primera División","2026","Boliviya · Primera"],[4820,"Canadian Premier League","2026","Kanada · Premer-liga"]];
-const extraNames={};let tsdbN=0;const T0=Date.now(),BUDGET=9*60e3;
+const extraNames={};let tsdbN=0;const T0=Date.now(),BUDGET=22*60e3;
 for(const [id,name,season,uz] of EXTRA){
   if(Date.now()-T0>BUDGET){console.log("TSDB vaqt tugadi, qolgani o'tkazildi:",uz);continue}
   const slug="x."+id;extraNames[slug]=uz;const found=new Map();
@@ -54,7 +58,7 @@ for(const [id,name,season,uz] of EXTRA){
   for(const [tid,[n,s,badge]] of found){if(!tid||!n)continue;teams.push(["x"+tid,n,s,"",slug,badge?("tsdb:"+badge.replace("https://r2.thesportsdb.com/images/media/team/badge/","")):""]);tsdbN++}
   console.log("TSDB",uz,found.size);
 }
-fs.writeFileSync(OUT+"/data/teams.js","/* Futbol Prognoz jamoalar bazasi — "+new Date().toISOString().slice(0,10)+" */\nwindow.TEAMS_DB="+JSON.stringify({built:Date.now(),extra:extraNames,teams})+";\n");
+fs.writeFileSync(OUT+"/data/teams.js","/* Futbol Prognoz jamoalar bazasi — "+new Date().toISOString().slice(0,10)+" */\nwindow.TEAMS_DB="+JSON.stringify({built:Date.now(),extra:Object.assign({},espnLg,extraNames),teams})+";\n");
 console.log(`TEAMS espn=${espnN} extra=${tsdbN} leagues=${Object.keys(NAMES).length}+${EXTRA.length}`);
 
 /* 3) Shriftlar: oflayn ishlashi uchun ilova ichiga */

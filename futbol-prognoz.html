@@ -331,19 +331,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <div class="slots" id="slots"></div>
       <div class="actions"><button class="btn btn-go" id="go" type="submit">O'yinlarni tahlil qilish</button></div>
       <div class="status" id="status" aria-live="polite"></div>
-      <details class="oddsbox" id="oddsbox">
-        <summary>Koeffitsient bo'yicha tahlil — istalgan liga</summary>
-        <p>O'zbekiston, Armaniston, Misr kabi statistikasi yo'q ligalar uchun: bukmekerdagi koeffitsientlarni kiriting, ilova barcha bozorlarni shu asosda hisoblaydi.</p>
-        <div class="oddsnames"><input id="oh" placeholder="Uy jamoasi" aria-label="Uy jamoasi"><input id="oa" placeholder="Mehmon jamoa" aria-label="Mehmon jamoa"></div>
-        <div class="oddsgrid">
-          <label for="o1">P1<input id="o1" inputmode="decimal" placeholder="2.10"></label>
-          <label for="ox">X<input id="ox" inputmode="decimal" placeholder="3.30"></label>
-          <label for="o2">P2<input id="o2" inputmode="decimal" placeholder="3.40"></label>
-          <label for="otb">TB 2.5<input id="otb" inputmode="decimal" placeholder="ixtiyoriy"></label>
-          <label for="otm">TM 2.5<input id="otm" inputmode="decimal" placeholder="ixtiyoriy"></label>
-        </div>
-        <div class="actions"><button class="btn btn-go" id="oddsGo" type="button">Koeffitsient bo'yicha hisoblash</button></div>
-      </details>
+
     </form>
     </div></div>
     <div class="vh"><h2>Prognozlar</h2><small>Toshkent vaqti bilan</small></div>
@@ -851,7 +839,7 @@ async function analyseMatch(hq,aq,onStep,preH,preA,preEv){
   let H=preH||findTeam(hq),A=preA||findTeam(aq,H?.league);
   if(!H)throw {msg:`"${hq}" topilmadi`};if(!A)throw {msg:`"${aq}" topilmadi`};
   if(H.id===A.id&&H.league===A.league)throw {msg:"Ikkala jamoa bir xil"};
-  if(H.league.startsWith("x.")||A.league.startsWith("x."))throw {msg:"Bu liga uchun statistika yo'q — pastda koeffitsient bo'yicha hisoblang",odds:true,hn:H.name,an:A.name};
+  if(H.league.startsWith("x.")||A.league.startsWith("x."))throw {msg:"Bu liga uchun statistik ma'lumot manbada yo'q — tahlil qilib bo'lmaydi"};
   onStep(H.name+" va "+A.name+": natijalar yuklanmoqda…");
   const [schH,schA]=await Promise.all([getJSON(API+H.league+"/teams/"+H.id+"/schedule"),getJSON(API+A.league+"/teams/"+A.id+"/schedule")]);
   let mH=parseSchedule(schH),mA=parseSchedule(schA);
@@ -1011,7 +999,7 @@ function acInput(i,k,ph){
     items.forEach((t,n)=>{const li=el("li");li.setAttribute("role","option");li.id=ul.id+"-"+n;
       const nm=el("span","sn");const qn=q.length;const low=t.name.toLowerCase(),ql=q.toLowerCase();const at=low.startsWith(ql)?0:low.indexOf(" "+ql)>=0?low.indexOf(" "+ql)+1:-1;
       if(at>=0){nm.append(t.name.slice(0,at));nm.append(el("mark",null,t.name.slice(at,at+qn)));nm.append(t.name.slice(at+qn))}else nm.textContent=t.name;
-      li.append(nm,el("span","sl",t.leagueName+(t.league.startsWith("x.")?" · koeffitsient bo'yicha":"")));
+      li.append(nm,el("span","sl",t.leagueName+(t.league.startsWith("x.")?" · statistikasiz":"")));
       li.addEventListener("pointerdown",ev=>{ev.preventDefault();pick(t)});ul.append(li)});
     ul.hidden=false;inp.setAttribute("aria-expanded","true")};
   const hl=()=>[...ul.children].forEach((li,n)=>li.setAttribute("aria-selected",String(n===act)));
@@ -1210,7 +1198,7 @@ async function runAnalysis(idx){
       mine=mine.filter(m=>!(m.r.home.name===r.home.name&&m.r.away.name===r.away.name));
       mine.push({id:Date.now().toString(36)+i,r,at:new Date().toISOString(),evId:s.ev?.id||null});setSlot(i,"","");s.status="";ok++;
     }catch(err){s.status=err&&err.msg?err.msg:"Internetdan ma'lumot olinmadi — qayta urinib ko'ring";s.cls="er";
-      if(err&&err.odds){$("oh").value=err.hn||h;$("oa").value=err.an||a;$("oddsbox").open=true}}
+}
     renderAll()}};
   await Promise.all([worker(),worker()]);
   $("go").disabled=false;st.className="status";st.textContent=ok?`Tayyor: ${ok} ta o'yin qo'shildi.`:"Hech bir o'yin tahlil qilinmadi.";
@@ -1327,16 +1315,7 @@ function oddsAnalysis(hn,an,o1,ox,o2,tb,tm,league){
   r.summary=`Statistik ma'lumot bo'lmagani uchun hisob bukmeker koeffitsientlaridan chiqarildi: marja olib tashlanganda ehtimollar ${hn} ${pct(p1)}, durang ${pct(px)}, ${an} ${pct(p2)}`+(o25!=null?`, 2.5 dan ko'p gol ${pct(o25)}`:"")+`. Shunga mos kutilgan gollar ${im[0].toFixed(2)} – ${im[1].toFixed(2)}, eng ehtimolli hisob ${md.list[0].i}:${md.list[0].j}. Gollar, foralar, taymlar va boshqa gol bozorlari shu asosda hisoblandi; burchak, kartochka va zarbalar uchun ma'lumot yo'q.`;
   return r;
 }
-$("oddsGo").addEventListener("click",()=>{
-  const hn=$("oh").value.trim(),an=$("oa").value.trim(),o1=numIn("o1"),ox=numIn("ox"),o2=numIn("o2"),tb=numIn("otb"),tm=numIn("otm");const st=$("status");
-  if(!hn||!an){st.className="status err";st.textContent="Ikkala jamoa nomini yozing.";return}
-  if(!o1||!ox||!o2){st.className="status err";st.textContent="P1, X va P2 koeffitsientlarini kiriting (masalan 2.10).";return}
-  const inv=1/o1+1/ox+1/o2;if(inv<0.97||inv>1.25){st.className="status err";st.textContent="Koeffitsientlar mos emas: P1, X, P2 bir xil bukmekerdan olinganini tekshiring.";return}
-  const H=findTeam(hn),A=findTeam(an,H?.league);
-  const r=oddsAnalysis(H&&norm(H.name).includes(norm(hn).slice(0,4))?H.name:hn,A&&norm(A.name).includes(norm(an).slice(0,4))?A.name:an,o1,ox,o2,tb,tm,H?.league||A?.league);
-  mine=mine.filter(m=>!(m.r.home.name===r.home.name&&m.r.away.name===r.away.name));mine.push({id:Date.now().toString(36)+"o",r,at:new Date().toISOString()});
-  ["oh","oa","o1","ox","o2","otb","otm"].forEach(id=>$(id).value="");st.className="status";st.textContent="Tayyor: koeffitsient bo'yicha tahlil qo'shildi.";renderAll();
-});
+
 
 /* ================= TARIX VA NATIJALARNI TEKSHIRISH ================= */
 const HK="fpHistory.v1";let hist=[];try{hist=JSON.parse(localStorage.getItem(HK)||"[]")}catch(e){hist=[]}
