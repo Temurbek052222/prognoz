@@ -22,6 +22,13 @@ jobs:
         timeout-minutes: 40
         run: node scripts/build-data.mjs
 
+      - name: AI miya (backend) — o'tgan mavsumlar o'yinlarida o'qitish
+        timeout-minutes: 30
+        continue-on-error: true
+        env:
+          BRAIN_MIN: "22"
+        run: node scripts/train-brain.mjs
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -66,8 +73,8 @@ jobs:
                   applicationId 'uz.futbol.prognoz'
                   minSdk 24
                   targetSdk 34
-                  versionCode 13
-                  versionName '13.0'
+                  versionCode 14
+                  versionName '14.0'
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -227,3 +234,12 @@ jobs:
           name: Futbol Prognoz ${{ github.run_number }}
           files: FutbolPrognoz.apk
           make_latest: true
+
+      - name: AI miyani serverga joylash (ilova o'zi yuklab oladi)
+        if: hashFiles('build-assets/brain.json') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view ai-brain -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create ai-brain -R "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --latest=false -t "AI miya (server ma'lumoti)" -n "AI Prognoz ilovasi avtomatik yuklab oladigan o'qitilgan kalibrlash jadvallari. O'chirmang."
+          gh release upload ai-brain build-assets/brain.json --clobber -R "${{ github.repository }}"

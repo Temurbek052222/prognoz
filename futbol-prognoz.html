@@ -677,6 +677,35 @@ html.noscroll,html.noscroll body{overflow:hidden}
 @media (min-width:1500px){.cwins{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:360px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabbar button span{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.mtile,.sbody,.sheet{transition:none}}
+
+/* ===== Soddaroq menyu va oynalar ===== */
+.tabbar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.ctools .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.ctools .tab{font-size:11.5px;padding:9px 2px}
+.backb{display:inline-flex;align-items:center;gap:4px;margin:12px 0 -4px;padding:7px 12px 7px 8px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:700 13px var(--f-body);cursor:pointer}
+.backb:focus-visible,.mwin:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.mgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;padding-bottom:12px}
+.mwin{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);color:var(--fg);text-align:left;font:inherit;cursor:pointer;transition:transform .15s}
+.mwin:hover{transform:translateY(-1px)}.mwin .wi{width:46px;height:46px;border-radius:15px;display:grid;place-content:center;background:var(--grad);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--c2) 30%,transparent)}.mwin .wi svg{width:24px;height:24px}
+.mtx{display:grid;gap:3px;min-width:0}.mtx b{font-size:15.5px}.mtx small{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.mwin .chev{font-size:24px;color:var(--muted)}
+.mwin .badge{position:absolute;top:10px;left:50px}
+.big1{padding:12px 20px;font-size:15px}
+.daycp{gap:8px}.dch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dcp{display:grid;text-align:right;font:800 30px/1 var(--f-display,var(--f-body));background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.dcp small{font:600 11px var(--f-body);color:var(--muted);-webkit-text-fill-color:var(--muted);margin-top:3px}
+.dcl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.dcl b{font-size:13.5px;color:var(--fg)}.dcl span{grid-column:1;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.dcl i{grid-column:2;grid-row:1/span 2;align-self:center;font:800 15px var(--f-body);font-style:normal;color:var(--fg);font-variant-numeric:tabular-nums}
+.tgt{display:flex;flex-wrap:wrap;gap:6px}
+.stab.bt td,.stab.bt th{white-space:nowrap}.okc{color:#16a34a;font-weight:700}.fixc{color:var(--c2);font-weight:700}
+.setlist{display:grid;gap:1px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--line);margin-bottom:14px}
+.setrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;background:var(--surface)}
+.setrow b{display:block;font-size:14.5px;color:var(--fg)}.setrow small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.seg2{display:flex;padding:3px;border-radius:12px;background:var(--surface-2)}.seg2 button{border:0;background:none;padding:7px 12px;border-radius:9px;font:700 12.5px var(--f-body);color:var(--muted);cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.sw{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);position:relative;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s}
+.sw:checked{background:var(--c1)}.sw:checked::after{transform:translateX(18px)}.sw:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+@media (min-width:1000px){.homegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid>.hw{grid-column:auto!important}.homegrid>.hero2{grid-column:1/-1!important}
+  .cwins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1500px){.cwins{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -712,6 +741,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
   </section>
 
   <section class="view" id="v-analyse" hidden>
+    <button class="backb" type="button" data-back><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menyu</button>
     <div class="vh"><h2>Tahlil</h2><small>5 tagacha o'yin bir vaqtda</small></div>
     <div class="hero panel"><div class="wrap">
     <form id="f" autocomplete="off">
@@ -729,17 +759,17 @@ html.noscroll,html.noscroll body{overflow:hidden}
     </div></div>
     <div class="vh"><h2>Prognozlar</h2><small>O'yinni bosing — alohida oynada ochiladi</small></div>
     <div id="results" class="tgrid"></div>
-  <details class="disc"><summary>Ma'lumotlar va usul haqida</summary><p>Ma'lumotlar internetdan jonli olinadi (ESPN ochiq sport ma'lumotlari): NBA va NHL uchun — butun liganing mavsum natijalaridan jamoalar kuchi (raqib kuchi hisobga olingan), oxirgi 10 o'yin, uy/safar, dam olish kunlari, jarohatlar, mavsumdagi o'zaro o'yinlar, konferensiya jadvali va bukmeker chizig'i (fora, jami, g'alaba koeffitsienti); futbol uchun — ligadagi natijalar, uy/safar ko'rsatkichlari, oxirgi 8 o'yinning to'liq statistikasi (burchaklar, darvozaga aniq zarbalar, zarbalar, sariq va qizil kartochkalar, qoidabuzarliklar, offsaydlar, to'pga egalik), turnir jadvali, o'zaro o'yinlar va bukmeker koeffitsientlari. Gollar Puasson (Dixon–Coles) modeli bilan, burchak, kartochka va boshqa ko'rsatkichlar manfiy binomial taqsimot bilan hisoblanadi. Har o'yin uchun 300 dan ortiq bozor (P1/X/P2, 1X/X2/12, aziat va burchak foralari, TB/TM, individual totallar, taymlar, taym/o'yin, ikkalasi uradi, aniq hisob, kartochkalar, qoidabuzarlik, offsayd) baholanadi va eng keraklisi kuponga olinadi. Jarohatlar, ob-havo va hakam ma'lumoti manbada yo'q. Futbolda kafolat yo'q — faqat yo'qotishga tayyor pulni xavf ostiga qo'ying.</p></details>
   </section>
 
   <section class="view" id="v-coupon" hidden>
-    <div class="vh"><h2>Ekspress kuponlar</h2><small>4 ta oyna · yonga suring</small></div>
+    <div class="vh"><h2>Ekspress kuponlar</h2><small>5 ta oyna · yonga suring</small></div>
     <div class="ctools">
       <div class="tabs" role="tablist" id="tabs" aria-label="Kupon oynalari">
-        <button class="tab" role="tab" data-k="best" aria-selected="true">Eng qulay ★</button>
+        <button class="tab" role="tab" data-k="best" aria-selected="true">Qulay ★</button>
         <button class="tab" role="tab" data-k="safe" aria-selected="false">Ishonchli</button>
-        <button class="tab" role="tab" data-k="mid" aria-selected="false">Muvozanatli</button>
+        <button class="tab" role="tab" data-k="mid" aria-selected="false">O'rta</button>
         <button class="tab" role="tab" data-k="risk" aria-selected="false">Riskli</button>
+        <button class="tab" role="tab" data-k="goal" aria-selected="false">Maqsad</button>
       </div>
       <div class="cats" id="cats" role="group" aria-label="Bozor turi">
         <button type="button" class="chipb" data-c="all" aria-pressed="true">Hammasi</button>
@@ -764,16 +794,47 @@ html.noscroll,html.noscroll body{overflow:hidden}
   </section>
 
   <section class="view" id="v-history" hidden>
+    <button class="backb" type="button" data-back><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menyu</button>
     <div class="vh"><h2>Tarix</h2><small id="histNote">Natijalar avtomatik tekshiriladi</small></div>
-    <div id="learn"></div>
     <div id="hstats"></div>
     <div id="hlist"></div>
   </section>
 
   <section class="view" id="v-tables" hidden>
+    <button class="backb" type="button" data-back><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menyu</button>
     <div class="vh"><h2>Jadvallar</h2><small>Turnir jadvali va forma</small></div>
     <div class="feedtools"><select id="tlg" aria-label="Turnir"></select><span></span><button class="btn-s alt" id="tgo" type="button" aria-label="Yangilash">↻</button></div>
     <div id="tbl"></div>
+  </section>
+
+  <section class="view" id="v-menu" hidden>
+    <div class="vh"><h2>Menyu</h2><small>Barcha oynalar</small></div>
+    <div id="menuGrid" class="mgrid2"></div>
+  </section>
+
+  <section class="view" id="v-learn" hidden>
+    <button class="backb" type="button" data-back><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menyu</button>
+    <div class="vh"><h2>AI o'rganish</h2><small>Shu telefondagi natijalardan</small></div>
+    <div id="learn"></div>
+  </section>
+
+  <section class="view" id="v-brain" hidden>
+    <button class="backb" type="button" data-back><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menyu</button>
+    <div class="vh"><h2>AI miya · server</h2><small>Minglab o'yinlarda sinalgan</small></div>
+    <div id="brain"></div>
+  </section>
+
+  <section class="view" id="v-settings" hidden>
+    <button class="backb" type="button" data-back><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Menyu</button>
+    <div class="vh"><h2>Sozlamalar</h2><small>Mavzu, ma'lumotlar, ilova haqida</small></div>
+    <div class="setlist">
+      <div class="setrow"><div><b>Mavzu</b><small>Ilova ranglari</small></div><div class="seg2" id="themeSeg" role="group" aria-label="Mavzu"><button type="button" data-t="dark">Qorong'i</button><button type="button" data-t="light">Yorug'</button></div></div>
+      <div class="setrow"><div><b>Avto-o'rganish</b><small>Ilova ochiqligida kuniga 8 tagacha o'yinni o'zi tahlil qilib, natijasidan o'rganadi</small></div><input type="checkbox" id="setAuto" class="sw" aria-label="Avto-o'rganish"></div>
+      <div class="setrow"><div><b>AI miyani yangilash</b><small id="brainSt">—</small></div><button class="btn-s alt" type="button" id="setBrain">Yangilash</button></div>
+      <div class="setrow"><div><b>Keshni tozalash</b><small>Jamoalar reytingi va o'yinlar qayta yuklanadi (tahlillar va tarix saqlanadi)</small></div><button class="btn-s alt" type="button" id="setCache">Tozalash</button></div>
+    </div>
+    <details class="disc"><summary>Ma'lumotlar va usul haqida</summary><p>Ma'lumotlar internetdan jonli olinadi (ESPN ochiq sport ma'lumotlari): NBA va NHL uchun — butun liganing mavsum natijalaridan jamoalar kuchi (raqib kuchi hisobga olingan), oxirgi 10 o'yin, uy/safar, dam olish kunlari, jarohatlar, mavsumdagi o'zaro o'yinlar, konferensiya jadvali va bukmeker chizig'i (fora, jami, g'alaba koeffitsienti); futbol uchun — ligadagi natijalar, uy/safar ko'rsatkichlari, oxirgi 8 o'yinning to'liq statistikasi (burchaklar, darvozaga aniq zarbalar, zarbalar, sariq va qizil kartochkalar, qoidabuzarliklar, offsaydlar, to'pga egalik), turnir jadvali, o'zaro o'yinlar va bukmeker koeffitsientlari. Gollar Puasson (Dixon–Coles) modeli bilan, burchak, kartochka va boshqa ko'rsatkichlar manfiy binomial taqsimot bilan hisoblanadi. Har o'yin uchun 300 dan ortiq bozor (P1/X/P2, 1X/X2/12, aziat va burchak foralari, TB/TM, individual totallar, taymlar, taym/o'yin, ikkalasi uradi, aniq hisob, kartochkalar, qoidabuzarlik, offsayd) baholanadi va eng keraklisi kuponga olinadi. Jarohatlar, ob-havo va hakam ma'lumoti manbada yo'q. Futbolda kafolat yo'q — faqat yo'qotishga tayyor pulni xavf ostiga qo'ying.</p></details>
+    <p class="tabdesc" id="verTxt"></p>
   </section>
 
 </main>
@@ -790,9 +851,10 @@ html.noscroll,html.noscroll body{overflow:hidden}
     <div class="shbody" id="shBody"></div>
   </div>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Bo'limlar"><button type="button" data-v="home" aria-label="Bosh sahifa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bosh</span></button><button type="button" data-v="games" aria-label="O'yinlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5v14M3 12h18" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>O'yinlar</span></button><button type="button" data-v="analyse" aria-label="Tahlil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tahlil</span></button><button type="button" data-v="coupon" aria-label="Kupon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 8h4M10 12h4M10 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Kupon</span></button><button type="button" data-v="history" aria-label="Tarix"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tarix</span><i class="badge" id="histBadge" hidden></i></button><button type="button" data-v="tables" aria-label="Jadval"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M3 14h18M9 4v16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Jadval</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Bo'limlar"><button type="button" data-v="home" aria-label="Bosh sahifa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Bosh</span></button><button type="button" data-v="games" aria-label="O'yinlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5v14M3 12h18" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>O'yinlar</span></button><button type="button" data-v="coupon" aria-label="Kupon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 8h4M10 12h4M10 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Kupon</span></button><button type="button" data-v="menu" aria-label="Menyu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Menyu</span><i class="badge" id="histBadge" hidden></i></button></nav>
 
 <script src="data/teams.js"></script>
+<script src="data/brain.js" onerror="window.AI_BRAIN=null"></script>
 <script>
 (function(){
 "use strict";
@@ -824,7 +886,7 @@ const LS="futbolPrognozWeb.v2";
 /* ---------- saqlash ---------- */
 function save(){try{localStorage.setItem(LS,JSON.stringify({tab,cats,size,manual,alt,mine}))}catch(e){}}
 function restore(){try{const d=JSON.parse(localStorage.getItem(LS)||"null");if(!d)return;
-  if(["best","safe","mid","risk"].includes(d.tab))tab=d.tab;else if(d.tab==="value")tab="risk";if(d.cats&&d.cats in CATSETS)cats=d.cats;
+  if(["best","safe","mid","risk","goal"].includes(d.tab))tab=d.tab;else if(d.tab==="value")tab="risk";if(d.cats&&d.cats in CATSETS)cats=d.cats;
   if(d.size==="auto"||[2,3,4,5].includes(d.size))size=d.size;if(d.manual&&typeof d.manual==="object")manual=d.manual;if(d.alt&&typeof d.alt==="object")alt=d.alt;
   if(Array.isArray(d.mine))mine=d.mine.filter(m=>m&&m.r&&m.id);}catch(e){}}
 
@@ -1882,11 +1944,13 @@ function cardUS(m,n){
 }
 
 /* ================= KUPON DVIGATELI v2: AI + bukmeker konsensusi, ishonch oralig'i, optimal hajm ================= */
-const MODE_N={best:"Eng qulay",safe:"Ishonchli",mid:"Muvozanatli",risk:"Riskli"};
+const MODE_N={best:"Eng qulay",safe:"Ishonchli",mid:"Muvozanatli",risk:"Riskli",goal:"Maqsadli koeffitsient"};
+const WINS=["best","safe","mid","risk","goal"];let target=3;try{const v=+localStorage.getItem("fpTarget");if([1.5,2,3,5,10,20].includes(v))target=v}catch(e){}
 const TABS={best:"Har o'yindan ishonch oralig'ining pastki chegarasi eng baland tanlov. Hajmni AI o'zi tanlaydi: kupon ~22% dan past tushsa to'xtaydi.",
   safe:"Eng past xatoli tanlovlar: model va bukmeker rozi bo'lgan, ma'lumoti ko'p bozorlar. Koeffitsient past, o'tish ehtimoli eng yuqori.",
   mid:"50–68% ehtimolli tanlovlar, har biri ~1.5–2.0 koeffitsient. 4 tagacha o'yin.",
-  risk:"40–56% ehtimolli, koeffitsienti ~1.8–2.5 tanlovlar; bukmeker past baholaganlari ustun. 3 tagacha o'yin, umumiy koeffitsient ~6–15."};
+  risk:"40–56% ehtimolli, koeffitsienti ~1.8–2.5 tanlovlar; bukmeker past baholaganlari ustun. 3 tagacha o'yin, umumiy koeffitsient ~6–15.",
+  goal:"Kerakli umumiy koeffitsientni tanlang — AI barcha o'yin va bozorlar birikmasini ko'rib chiqib, shu koeffitsientga eng ishonchli yo'lni topadi."};
 const AUTO_MAX={best:5,safe:6,mid:4,risk:3},FLOOR={best:0.54,safe:0.62,mid:0.42,risk:0},MINTOT={best:0.22,safe:0.33,mid:0.1,risk:0.04};
 const CATSETS={all:null,res:["res","ah"],goals:["goals","pts"],half:["half","prd"],c:["c"],shots:["sot","sh"],y:["y"],other:["f","o"]};
 let cats="all",couponText="",size="auto",manual={},alt={},lastCoupons={};
@@ -1931,7 +1995,22 @@ function topPicks(r,n){const used={},out=[];
   buildMarkets(r).filter(m=>{const q=evalLeg(m,r);return q.pc>=0.58&&q.pc<=0.88&&(q.d==null||q.d<=0.15)}).map(m=>({m,s:scoreM(m,r,"best")})).sort((a,b)=>b.s-a.s)
     .forEach(x=>{if(out.length<n&&!used[x.m.cat]){used[x.m.cat]=1;out.push(x.m)}});return out}
 /* kupon tuzish: AI hajmni o'zi tanlaydi */
+/* Maqsadli koeffitsient: o'yinlar × bozorlar bo'yicha dinamik dasturlash — har koeffitsient oralig'ida ishonch oralig'i eng yuqori to'plam */
+function optimizeTarget(T){const lt=Math.log(T),hiL=Math.log(T*1.3),loL=Math.log(T*0.8),BK=0.06;
+  const C=mine.filter(m=>!started(m.r)).map(m=>{const cf=CATSETS[cats];const opts=[],band={};
+    buildMarkets(m.r).forEach(x=>{if(cf&&!cf.includes(x.cat))return;const q=evalLeg(x,m.r);if(q.pc<0.34||q.pc>0.94||(q.d!=null&&q.d>0.15))return;
+      const lo=-Math.log(q.pc),k=Math.round(lo/0.08);if(!band[k]||band[k].q.lo<q.lo)band[k]={x,q,lo}});
+    Object.values(band).forEach(o=>opts.push(o));return {m,opts}}).filter(c=>c.opts.length);
+  let st=new Map([[0,{s:0,lo:0,legs:[]}]]);
+  for(const c of C){const nx=new Map(st);
+    st.forEach(v=>c.opts.forEach(o=>{const L=v.lo+o.lo;if(L>hiL)return;const s2=v.s+Math.log(o.q.lo),k=Math.round(L/BK);const cur=nx.get(k);if(!cur||cur.s<s2)nx.set(k,{s:s2,lo:L,legs:[...v.legs,{m:c.m,o}]})}));st=nx}
+  let best=null;st.forEach(v=>{if(v.legs.length<(T>=1.6?2:1)||v.lo<loL)return;const sc=v.s-0.6*Math.abs(v.lo-lt);if(!best||sc>best.sc)best={sc,v}});
+  return best?best.v.legs:[]}
 function buildTicket(mode){
+  if(mode==="goal"){const ch=optimizeTarget(target);const ids=new Set(ch.map(c=>c.m.id));
+    const legs=ch.map(({m,o})=>({m,list:[o.x],k:0,pk:o.x,q:o.q,st:legStars(m.r,o.x),go:false}));
+    mine.filter(m=>!ids.has(m.id)).forEach(m=>legs.push({m,list:[],k:0,pk:null,q:null,st:0,go:started(m.r),skip:true}));
+    return {mode,legs,sel:ids}}
   const legs=mine.map(m=>{const list=pickList(m.r,mode,CATSETS[cats],4);const k=Math.min(alt[altKey(m,mode)]||0,Math.max(0,list.length-1));const pk=list[k]||null;
     return {m,list,k,pk,q:pk?evalLeg(pk,m.r):null,st:pk?legStars(m.r,pk):0,go:started(m.r)}});
   const ok=legs.filter(x=>x.pk&&!x.go).sort((a,b)=>(mode==="risk"?b.pk.score-a.pk.score:b.q.lo-a.q.lo));
@@ -1943,7 +2022,7 @@ function buildTicket(mode){
 function ticketEl(mode){const T=buildTicket(mode),wrap=el("article","ticket");wrap.dataset.k=mode;wrap.id="tk-"+mode;
   const legsBox=el("div","tlegs");let tot=1,lo=1,hi=1,n=0,bk=1,allBk=true;const lines=[],coupon={kind:mode,legs:[]};let agree=0,disagree=0,weak=0;
   T.legs.forEach(x=>{const {m,pk,list,k,q}=x,H=m.r.home.short||m.r.home.name,A=m.r.away.short||m.r.away.name,HN=m.r.home.name,AN=m.r.away.name;
-    if(!pk){const row=el("div","leg off");const d=el("div");d.append(el("div","t",H+" – "+A),el("div","m","Bu turda mos tanlov topilmadi"));row.append(el("span"),d,el("span"));legsBox.append(row);return}
+    if(!pk){if(x.skip)return;const row=el("div","leg off");const d=el("div");d.append(el("div","t",H+" – "+A),el("div","m","Bu turda mos tanlov topilmadi"));row.append(el("span"),d,el("span"));legsBox.append(row);return}
     const key=mode+"|"+m.id,on=key in manual?manual[key]:T.sel.has(m.id);
     const row=el("div","leg"+(on?"":" off"));const cb=document.createElement("input");cb.type="checkbox";cb.checked=on;cb.setAttribute("aria-label",HN+" – "+AN+" kuponga");
     cb.addEventListener("change",()=>{manual[key]=cb.checked;tab=mode;renderExpress()});
@@ -1961,14 +2040,19 @@ function ticketEl(mode){const T=buildTicket(mode),wrap=el("article","ticket");wr
   const head=el("div","thead2");const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 44 44");svg.setAttribute("class","tring");svg.setAttribute("aria-hidden","true");
   const c1=document.createElementNS(NS,"circle"),c2=document.createElementNS(NS,"circle");[c1,c2].forEach(c=>{c.setAttribute("cx","22");c.setAttribute("cy","22");c.setAttribute("r","18")});c1.setAttribute("class","rb");c2.setAttribute("class","rf");
   const C=2*Math.PI*18;c2.setAttribute("stroke-dasharray",`${(n?tot:0)*C} ${C}`);svg.append(c1,c2);const rt=el("div","rtxt",n?Math.round(tot*100)+"%":"—");const ring=el("div","ringw");ring.append(svg,rt);
-  const ht=el("div");ht.append(el("div","tname",MODE_N[mode]+(mode==="best"?" ★":"")),el("div","tdesc",TABS[mode]));head.append(ht,ring);wrap.append(head,legsBox);
+  const ht=el("div");ht.append(el("div","tname",MODE_N[mode]+(mode==="best"?" ★":"")),el("div","tdesc",TABS[mode]));head.append(ht,ring);wrap.append(head);
+  if(mode==="goal"){const tg=el("div","tgt");tg.setAttribute("role","group");tg.setAttribute("aria-label","Maqsadli koeffitsient");
+    [1.5,2,3,5,10,20].forEach(v=>{const b=el("button","sizeb","~"+v);b.type="button";b.setAttribute("aria-pressed",String(v===target));b.addEventListener("click",()=>{target=v;try{localStorage.setItem("fpTarget",String(v))}catch(e){}tab="goal";renderExpress()});tg.append(b)});wrap.append(tg);
+    if(mine.length&&!T.sel.size)legsBox.append(el("div","empty",`~${target} koeffitsientga mos ishonchli birikma topilmadi. Boshqa maqsadni tanlang yoki ko'proq o'yin tahlil qiling.`))}
+  wrap.append(legsBox);
   if(!mine.length){legsBox.replaceChildren(el("div","empty","Kupon tahlil qilingan o'yinlardan avtomatik tuziladi. «O'yinlar» bo'limidan «AI tahlil» tugmasini bosing."))}
   const totb=el("div","total");const a=el("div"),b=el("div");b.style.textAlign="right";
   a.append(el("div","lb","O'tish ehtimoli"),el("div","big",n?pct(tot):"—"),el("div","rng",n?`ishonch oralig'i ${Math.round(lo*100)}–${Math.round(hi*100)}%`:""));
   b.append(el("div","lb","Adolatli koeffitsient"),el("div","big",n?(1/tot).toFixed(2):"—"),el("div","rng",n&&allBk&&n>1?`bukmeker: ${bk.toFixed(2)}`:""));totb.append(a,b);wrap.append(totb);
   const sum=el("div","sumbox");
   if(n){const [rl,rc]=riskLevel(tot);sum.append(el("span","risk "+rc,rl),el("span","snote",` ${n} ta o'yin · har 100 ta shunday kupondan ~${Math.max(1,Math.round(tot*100))} tasi o'tadi.`));
-    if(size==="auto")sum.append(el("div","snote",`AI hajmni o'zi tanladi: ${n} ta — qo'shimcha o'yin o'tish ehtimolini ${pct(MINTOT[mode])} dan pastga tushirar edi yoki ishonchi yetarli emas.`));
+    if(mode==="goal")sum.append(el("div","snote",`Maqsad ~${target}: AI ${mine.length} ta o'yinning barcha bozorlari birikmasini ko'rib, ${n} ta tanlovli eng ishonchli yo'lni tanladi (koeffitsient ${(1/tot).toFixed(2)}).`));
+    else if(size==="auto")sum.append(el("div","snote",`AI hajmni o'zi tanladi: ${n} ta — qo'shimcha o'yin o'tish ehtimolini ${pct(MINTOT[mode])} dan pastga tushirar edi yoki ishonchi yetarli emas.`));
     if(agree+disagree)sum.append(el("div","snote",`Bukmeker bilan tekshiruv: ${agree} ta mos${disagree?`, ${disagree} ta farqli`:""}.`));
     if(weak)sum.append(el("div","snote warn",`${weak} ta tanlovda noaniqlik yuqori (★).`));
     if(allBk&&n>1){const evc=bk*tot-1;if(Math.abs(evc)>0.03)sum.append(el("div","snote",evc>0?`Bukmeker koeffitsienti adolatlidan yuqori (+${Math.round(evc*100)}%).`:`Bukmeker koeffitsienti adolatlidan past (${Math.round(evc*100)}%).`))}}
@@ -1987,13 +2071,13 @@ function renderExpress(){
   document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.k===tab)));
   document.querySelectorAll(".chipb").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===cats)));
   document.querySelectorAll(".sizeb").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===String(size))));
-  const W=$("cwins"),sl=W.scrollLeft;W.replaceChildren(...["best","safe","mid","risk"].map(ticketEl));W.scrollLeft=sl;
+  const W=$("cwins"),sl=W.scrollLeft;W.replaceChildren(...WINS.map(ticketEl));W.scrollLeft=sl;
   const L=lastCoupons[tab]||{};lastCoupon=L.coupon||null;couponText=L.txt||"";save()}
 function goTicket(k,smooth){tab=k;document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.k===k)));
   const t=$("tk-"+k),W=$("cwins");if(t&&W.scrollWidth>W.clientWidth+4)W.scrollTo({left:t.offsetLeft-W.offsetLeft-8,behavior:smooth?"smooth":"auto"});const L=lastCoupons[k]||{};lastCoupon=L.coupon||null;couponText=L.txt||"";save()}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;goTicket(b.dataset.k,true)});
 $("cwins").addEventListener("scroll",()=>{const W=$("cwins");if(W.scrollWidth<=W.clientWidth+4)return;const i=Math.round(W.scrollLeft/Math.max(1,W.firstElementChild?.offsetWidth||W.clientWidth));
-  const k=["best","safe","mid","risk"][clamp(i,0,3)];if(k!==tab){tab=k;document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.k===k)));const L=lastCoupons[k]||{};lastCoupon=L.coupon||null;couponText=L.txt||"";save()}},{passive:true});
+  const k=WINS[clamp(i,0,WINS.length-1)];if(k!==tab){tab=k;document.querySelectorAll("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.k===k)));const L=lastCoupons[k]||{};lastCoupon=L.coupon||null;couponText=L.txt||"";save()}},{passive:true});
 $("cats").addEventListener("click",e=>{const b=e.target.closest(".chipb");if(!b)return;cats=b.dataset.c;manual={};renderExpress()});
 $("sizes").addEventListener("click",e=>{const b=e.target.closest(".sizeb");if(!b)return;size=b.dataset.s==="auto"?"auto":+b.dataset.s;manual={};renderExpress()});
 
@@ -2082,40 +2166,68 @@ function greet(){const h=new Date(Date.now()+5*36e5).getUTCHours();return h<5?"X
 const ICO={soccer:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z"/>',nba:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 2.6 3 10.2 0 12.8M18.4 5.6c-3 2.6-3 10.2 0 12.8"/>',
   nhl:'<ellipse cx="12" cy="10" rx="8.5" ry="3.6"/><path d="M3.5 10v4c0 2 3.8 3.6 8.5 3.6s8.5-1.6 8.5-3.6v-4"/>',coupon:'<path d="M4 4h16v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z"/><path d="M10 8h4M10 12h4M10 16h4"/>',
   table:'<path d="M3 4h18v16H3zM3 9h18M3 14h18M9 4v16"/>',ai:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M6.3 7l3.4 3.2M17.7 7l-3.4 3.2M6.3 17l3.4-3.2M17.7 17l-3.4-3.2"/>',
-  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'};
 const svgI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 function renderHome(){const box=$("homeBody");if(!box)return;box.replaceChildren();const {lv,n}=learnLevel();
-  /* 1-oyna: salom va AI holati */
+  /* 1: salom va bitta asosiy harakat */
   const hero=el("section","hw hero2");const orb=el("div","lorb");orb.append(el("b",null,String(lv)),el("span",null,"daraja"));
-  const ht=el("div","hgreet");ht.append(el("div","tlh",greet()),el("h3",null,mine.length?`${mine.length} ta o'yin tahlilda, 4 ta kupon tayyor`:"Bugungi o'yinlarni AI bilan tahlil qiling"),
-    el("p",null,n?`AI ${n.toLocaleString("ru-RU")} ta natijadan o'rgangan · ${LRN.games} ta o'yin tekshirildi`:"AI har tugagan o'yindan o'rganadi — tahlil qancha ko'p bo'lsa, kupon shuncha aniqlashadi"));
-  const acts=el("div","hacts");[["O'yinlar","games"],["Kuponlar","coupon"]].forEach(([t,v],i)=>{const b=el("button",i?"btn-s alt":"btn-s",t);b.type="button";b.addEventListener("click",()=>showView(v));acts.append(b)});ht.append(acts);
-  hero.append(orb,ht);
-  /* 2-oyna: ko'rsatkichlar */
-  const kp=el("section","hw kpis");const fd=feedData&&feedData.key.startsWith(sport+"|0|")?feedData.evs:null;
-  const days=Object.values(LRN.days||{}).slice(-14),tp=days.reduce((s,d)=>[s[0]+(d.tp||0),s[1]+(d.tw||0)],[0,0]);const best=lastCoupons.best;
-  [[fd?String(fd.filter(e=>e.state!=="post").length):"…","bugungi o'yin",SPORTS[sport].n],[String(mine.length),"tahlil qilingan","5 tagacha"],
-   [best&&best.coupon.legs.length?pct(best.tot):"—","eng qulay kupon",best&&best.coupon.legs.length?best.coupon.legs.length+" ta o'yin":"kupon yo'q"],
-   [tp[0]?Math.round(100*tp[1]/tp[0])+"%":"—","AI tavsiyasi o'tdi",tp[0]?tp[0]+" ta tekshirildi":"natija kutilmoqda"]]
-   .forEach(([v,l,s])=>{const d=el("div","kpi");d.append(el("b",null,v),el("span",null,l),el("small",null,s));kp.append(d)});
-  /* 3-oyna: eng kuchli tanlovlar */
-  const tw=el("section","hw");tw.append(el("div","whead","✦ Eng kuchli tanlovlar"));
-  const picks=mine.filter(m=>!started(m.r)).map(m=>{const pk=pick(m.r,"safe");return pk?{m,pk,q:evalLeg(pk,m.r)}:null}).filter(Boolean).sort((a,b)=>b.q.lo-a.q.lo).slice(0,6);
-  if(!picks.length)tw.append(el("div","empty","Hali tanlov yo'q. «O'yinlar» oynasidan o'yinni tanlab «AI tahlil» tugmasini bosing."));
-  picks.forEach(({m,pk,q})=>{const row=el("button","hpick");row.type="button";const L=el("span","hpl");L.append(el("b",null,(m.r.home.short||m.r.home.name)+" – "+(m.r.away.short||m.r.away.name)),el("span",null,CATNAME[pk.cat]+": "+pk.label));
-    const R=el("span","hpp",pct(q.pc));R.append(el("small",null,`${Math.round(q.lo*100)}–${Math.round(q.hi*100)}%`));row.append(L,R);row.addEventListener("click",()=>openMatch(m.id,"mk"));tw.append(row)});
-  /* 4-oyna: bo'limlar oynalari */
-  const ww=el("section","hw");ww.append(el("div","whead","Oynalar"));const grid=el("div","wgrid");
-  [["soccer","Futbol","64 liga · 3698 jamoa",()=>{setSport("soccer");showView("games")}],["nba","NBA","basketbol · 30 jamoa",()=>{setSport("nba");showView("games")}],["nhl","NHL","xokkey · 32 jamoa",()=>{setSport("nhl");showView("games")}],
-   ["coupon","Kuponlar","4 ta oyna",()=>showView("coupon")],["table","Jadvallar","turnir va konferensiya",()=>showView("tables")],["ai","AI o'rganish",`${lv}-daraja`,()=>{showView("history");setTimeout(()=>$("learn").scrollIntoView({behavior:"smooth"}),50)}]]
-   .forEach(([ic,t,s,fn])=>{const b=el("button","wcard"+(ic===sport?" on":""));b.type="button";const i=el("span","wi");i.innerHTML=svgI(ic);b.append(i,el("b",null,t),el("small",null,s));b.addEventListener("click",fn);grid.append(b)});ww.append(grid);
-  /* 5-oyna: yaqin o'yinlar */
-  const up=el("section","hw");up.append(el("div","whead",`Yaqin o'yinlar · ${SPORTS[sport].n}`));
-  if(!fd)up.append(el("div","empty","O'yinlar yuklanmoqda…"));
-  else{const list=fd.filter(e=>e.state==="pre").sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);if(!list.length)up.append(el("div","empty","Bugun boshqa o'yin qolmadi. «O'yinlar» oynasida ertangi kunni tanlang."));
-    list.forEach(e=>{const row=el("div","hgame");const t=el("span","ht",fmtTime(e.date).split(/,\s*/).pop());const nm=el("span","hn");nm.append(el("b",null,(e.hs||e.hn)+" – "+(e.as||e.an)),el("small",null,leagueLabel(e.league)));
-      const done=mine.some(m=>m.evId===e.id||m.r.eventId===e.id);const b=el("button","gbtn",done?"✓":"✦ AI");b.type="button";b.disabled=done;b.setAttribute("aria-label",e.hn+" – "+e.an+" tahlil");b.addEventListener("click",()=>quickAnalyse(e,b));row.append(t,nm,b);up.append(row)})}
-  box.append(hero,kp,tw,ww,up)}
+  const ht=el("div","hgreet");const bt=BRAIN?Object.values(BRAIN.sports).reduce((a,x)=>a+x.games,0):0;
+  ht.append(el("div","tlh",greet()),el("h3",null,mine.length?`${mine.length} ta o'yin tahlilda`:"Bugun qaysi o'yinni tahlil qilamiz?"),
+    el("p",null,bt?`AI ${bt.toLocaleString("ru-RU")} ta o'tgan o'yinda sinalgan${n?` va sizning ${n.toLocaleString("ru-RU")} ta natijangizdan o'rgangan`:""}`:"Tahlil qancha ko'p bo'lsa, kupon shuncha aniqlashadi"));
+  const acts=el("div","hacts");const b1=el("button","btn-s big1",mine.length?"Yana o'yin qo'shish":"O'yinlarni ochish");b1.type="button";b1.addEventListener("click",()=>showView("games"));acts.append(b1);ht.append(acts);
+  hero.append(orb,ht);box.append(hero);
+  /* 2: kun kuponi */
+  const bc=lastCoupons.best,cw=el("section","hw daycp");const hd=el("div","dch");hd.append(el("div","whead","✦ Kun kuponi · eng qulay"));
+  if(bc&&bc.coupon.legs.length){const pr=el("div","dcp",pct(bc.tot));pr.append(el("small",null,"o'tish ehtimoli"));hd.append(pr);cw.append(hd);
+    bc.coupon.legs.slice(0,4).forEach(l=>{const r=el("div","dcl");r.append(el("b",null,l.home+" – "+l.away),el("span",null,l.label),el("i",null,pct(l.eff)));cw.append(r)});
+    if(bc.coupon.legs.length>4)cw.append(el("div","lmeta",`va yana ${bc.coupon.legs.length-4} ta`));
+    const go=el("button","btn-s alt","Barcha kuponlar (5 ta oyna) ›");go.type="button";go.addEventListener("click",()=>showView("coupon"));cw.append(go)}
+  else{cw.append(hd,el("div","empty","Kupon tahlil qilingan o'yinlardan avtomatik tuziladi. Kamida 2 ta o'yinni tahlil qiling."))}
+  box.append(cw);
+  /* 3: eng kuchli 3 tanlov */
+  const picks=mine.filter(m=>!started(m.r)).map(m=>{const pk=pick(m.r,"safe");return pk?{m,pk,q:evalLeg(pk,m.r)}:null}).filter(Boolean).sort((a,b)=>b.q.lo-a.q.lo).slice(0,3);
+  if(picks.length){const tw=el("section","hw");tw.append(el("div","whead","Eng kuchli tanlovlar"));
+    picks.forEach(({m,pk,q})=>{const row=el("button","hpick");row.type="button";const L=el("span","hpl");L.append(el("b",null,(m.r.home.short||m.r.home.name)+" – "+(m.r.away.short||m.r.away.name)),el("span",null,pk.label));
+      const R=el("span","hpp",pct(q.pc));R.append(el("small",null,`${Math.round(q.lo*100)}–${Math.round(q.hi*100)}%`));row.append(L,R);row.addEventListener("click",()=>openMatch(m.id,"mk"));tw.append(row)});box.append(tw)}}
+/* menyu: qolgan hamma narsa alohida oynalarda */
+function renderMenu(){const g=$("menuGrid");if(!g)return;g.replaceChildren();const {lv,n}=learnLevel();const pend=hist.filter(c=>couponStatus(c)==="pend").length;
+  const bt=BRAIN?Object.values(BRAIN.sports).reduce((a,x)=>a+x.games,0):0;
+  [["chart","Tahlil va prognozlar",mine.length?`${mine.length} ta o'yin tahlilda`:"Jamoalarni qo'lda kiritish","analyse"],
+   ["coupon","Kuponlar tarixi",hist.length?`${hist.length} ta kupon${pend?` · ${pend} tasi kutilmoqda`:""}`:"Saqlangan kuponlar va natijalar","history"],
+   ["table","Jadvallar","Turnir va konferensiya jadvallari","tables"],
+   ["ai","AI o'rganish",`${lv}-daraja · ${n} ta natija`,"learn"],
+   ["brain","AI miya · server",bt?`${bt.toLocaleString("ru-RU")} ta o'yinda sinalgan`:"Server ma'lumoti hali yo'q","brain"],
+   ["gear","Sozlamalar","Mavzu, kesh, ilova haqida","settings"]]
+  .forEach(([ic,t,sub,v])=>{const b=el("button","mwin");b.type="button";const i=el("span","wi");i.innerHTML=svgI(ic);const tx=el("span","mtx");tx.append(el("b",null,t),el("small",null,sub));
+    b.append(i,tx,el("span","chev","›"));if(v==="history"&&pend)b.append(el("i","badge",String(pend)));b.addEventListener("click",()=>showView(v));g.append(b)})}
+/* AI miya (server) hisoboti */
+function renderBrain(){const box=$("brain");if(!box)return;box.replaceChildren();const st=$("brainSt");
+  if(!BRAIN){box.append(el("div","empty","Server ma'lumoti hali yuklanmagan. Internetga ulanib «Yangilash»ni bosing."));const b=el("button","btn-s","Yangilash");b.type="button";b.addEventListener("click",async()=>{toast("Server bilan bog'lanilmoqda…");await refreshBrain(true);renderBrain()});box.append(b);return}
+  const SN={soccer:"Futbol",nba:"NBA",nhl:"NHL"},tot=Object.values(BRAIN.sports).reduce((a,x)=>a+x.games,0);
+  const hd=el("section","hw hero2");const orb=el("div","lorb");orb.append(el("b",null,tot>=1000?Math.round(tot/1000)+"k":String(tot)),el("span",null,"o'yin"));
+  const ht=el("div","hgreet");ht.append(el("div","tlh","Server o'qitishi"),el("h3",null,`Model ${tot.toLocaleString("ru-RU")} ta o'tgan o'yinda sinaldi`),
+    el("p",null,`Yangilangan: ${fmtTime(BRAIN.built)} · manba: ${BRAIN.src||"—"}. Har o'yin faqat undan oldingi natijalar bilan bashorat qilinib, keyin haqiqiy natija bilan solishtirilgan.`));hd.append(orb,ht);box.append(hd);
+  Object.entries(BRAIN.sports).forEach(([k,x])=>{const c=el("section","hw");c.append(el("div","whead",`${SN[k]||k} · ${x.games.toLocaleString("ru-RU")} o'yin`+(k==="soccer"?` · ${Object.keys(x.leagues||{}).length} liga`:"")));
+    const g=el("div","stats4");const imp=x.brier.raw>0?Math.round(100*(x.brier.raw-x.brier.cal)/x.brier.raw*10)/10:0;
+    [[pct(x.top.hit),"AI tavsiyasi o'tdi"],[pct(x.top.exp),"model kutgan"],[x.brier.n.toLocaleString("ru-RU"),"tekshirilgan bashorat"],[(imp>0?"+":"")+imp+"%","kalibrlash foydasi"]]
+      .forEach(([v,t])=>{const d=el("div","stat");d.append(el("b",null,v),el("span",null,t));g.append(d)});c.append(g);
+    const tb=el("div","tblwrap");const t=el("table","stab bt");const hr=el("tr");["Bozor turi","Bashorat","Model kutgan","Haqiqatda o'tdi","Holat"].forEach(h=>hr.append(el("th",null,h)));t.append(hr);
+    Object.entries(x.cats||{}).sort((a,b)=>b[1].n-a[1].n).forEach(([cat,v])=>{const d=v.hit-v.exp,tr=el("tr");
+      tr.append(el("td","tn",CATNAME[cat]||cat),el("td",null,v.n.toLocaleString("ru-RU")),el("td",null,pct(v.exp)),el("td","tp",pct(v.hit)),el("td",Math.abs(d)<0.015?"okc":"fixc",Math.abs(d)<0.015?"aniq ✓":d<0?`${Math.round(-d*100)}% pasaytirildi`:`${Math.round(d*100)}% oshirildi`));t.append(tr)});
+    tb.append(t);c.append(tb);
+    const b=x.bias;if(b&&b.n)c.append(el("p","tabdesc",`Tizimli xato: ${k==="nba"?"jami ochko":"jami gol"} o'rtacha ${sgn(r2(b.st/b.n))}, farq ${sgn(r2(b.sm/b.n))} — ilovada tuzatiladi.`));
+    box.append(c)});
+  const up=el("button","btn-s alt","Serverdan yangilash");up.type="button";up.addEventListener("click",async()=>{toast("Server bilan bog'lanilmoqda…");const ch=await refreshBrain(true);toast(ch?"AI miya yangilandi ✓":"Eng so'nggi versiya o'rnatilgan");renderBrain()});box.append(up);
+  box.append(el("p","tabdesc","Bu natijalar ilovaning asosiy modeli (jamoalar kuchi) uchun; ilovada qo'shimcha omillar va bukmeker bahosi ham qo'shiladi. Kalibrlash jadvallari har bozor turidagi ehtimollarni haqiqiy o'tish foiziga moslaydi va telefoningizdagi shaxsiy o'rganish bilan birlashtiriladi."))}
+function renderSettings(){const th=document.documentElement.getAttribute("data-theme")||"dark";document.querySelectorAll("#themeSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===th)));
+  $("setAuto").checked=!!LRN.auto;$("brainSt").textContent=BRAIN?`Yangilangan: ${fmtTime(BRAIN.built)}`:"Hali yuklanmagan";
+  $("verTxt").textContent=`AI Prognoz · ma'lumotlar: ESPN ochiq sport ma'lumotlari · ${teams.length.toLocaleString("ru-RU")} ta futbol jamoasi, NBA va NHL.`}
+$("themeSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;document.documentElement.setAttribute("data-theme",b.dataset.t);try{localStorage.setItem("fpTheme",b.dataset.t)}catch(_){}renderSettings()});
+$("setAuto").addEventListener("change",e=>{LRN.auto=e.target.checked;saveLRN();toast(LRN.auto?"Avto-o'rganish yoqildi":"Avto-o'rganish o'chirildi");if(LRN.auto)autoLearn()});
+$("setBrain").addEventListener("click",async()=>{toast("Server bilan bog'lanilmoqda…");const ch=await refreshBrain(true);toast(ch?"AI miya yangilandi ✓":"Eng so'nggi versiya o'rnatilgan");renderSettings()});
+$("setCache").addEventListener("click",()=>{try{Object.keys(localStorage).filter(k=>/^(fpR2:|fpUSR1:|fpST:)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}cache.clear();feedData=null;toast("Kesh tozalandi")});
+document.addEventListener("click",e=>{if(e.target.closest("[data-back]"))showView("menu")});
 
 /* ================= ILOVA QOBIG'I: bo'limlar, mavzu, xabarlar ================= */
 /* AI ishonch o'lchagichi: modelning ishonchi, ma'lumot hajmi va bukmeker bilan mosligi */
@@ -2158,7 +2270,8 @@ window.addEventListener("load",()=>setTimeout(()=>{const sp=$("splash");if(sp){s
 let view="games";
 function toast(msg){const t=el("div","toast",msg);document.body.append(t);setTimeout(()=>t.remove(),2600)}
 function showView(v){if(sheetOpen)closeSheet();view=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);$("sportbar").hidden=!["games","analyse","tables"].includes(v);
-  document.querySelectorAll("#tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v?"page":"false"));
+  const top=["home","games","coupon","menu"].includes(v)?v:"menu";document.querySelectorAll("#tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===top?"page":"false"));
+  if(v==="menu")renderMenu();if(v==="learn")renderLearn();if(v==="brain")renderBrain();if(v==="settings")renderSettings();
   try{localStorage.setItem("fpView",v)}catch(e){}window.scrollTo(0,0);
   if(v==="home"){renderHome();const k=sport+"|0|"+$("gscope").value;if(!feedData||feedData.key!==k){feedDate=0;document.querySelectorAll(".dchip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.o==="0")));loadFeed(false).then(()=>{if(view==="home")renderHome()}).catch(()=>{})}}
   if(v==="games")loadFeed(false);if(v==="history"){renderHistory();checkResults()}if(v==="tables"&&(!$("tbl").children.length||$("tbl").dataset.l!==$("tlg").value))loadTable()}
@@ -2348,7 +2461,7 @@ async function checkResults(){if(checking)return;checking=true;let changed=0;
 function updateBadge(){const n=hist.filter(c=>couponStatus(c)==="pend").length;const b=$("histBadge");b.hidden=!n;b.textContent=String(n)}
 const RES_IC={won:"✓","half-won":"½✓",lost:"✗","half-lost":"½✗",push:"↺",pend:"…",manual:"?"};
 function renderHistory(){
-  renderLearn();const S=$("hstats"),L=$("hlist");S.replaceChildren();L.replaceChildren();
+  const S=$("hstats"),L=$("hlist");S.replaceChildren();L.replaceChildren();
   if(!hist.length){L.append(el("div","empty","Hali saqlangan kupon yo'q. Kupon bo'limida «Kuponni tarixga saqlash» tugmasini bosing — o'yinlar tugagach natija avtomatik tekshiriladi."));return}
   const fin=hist.filter(c=>!["pend"].includes(couponStatus(c))),won=fin.filter(c=>couponStatus(c)==="won").length;
   const legs=hist.flatMap(c=>c.legs).filter(l=>legDone(l)&&l.res!=="manual"&&l.res!=="push"),lw=legs.filter(l=>/won/.test(l.res)).length;
@@ -2392,9 +2505,24 @@ const saveLRN=()=>{const seen=Object.entries(LRN.seen);if(seen.length>1500)LRN.s
   try{localStorage.setItem(LK,JSON.stringify(LRN))}catch(e){LRN.preds=LRN.preds.slice(-60);try{localStorage.setItem(LK,JSON.stringify(LRN))}catch(e2){}}};
 const skOf=r=>r.sport||"soccer";
 const BIN=p=>clamp(Math.floor((p-0.02)/0.06),0,15);
-function catStat(sk,cat){const B=LRN.cal[sk+"|"+cat];if(!B)return null;let n=0,sy=0,sp=0;B.forEach(b=>{if(!b)return;n+=b[0];sy+=b[1];sp+=b[2]});return {n,sy,sp}}
+/* AI MIYA (backend): server minglab o'tgan o'yinlarda modelni sinab tuzgan kalibrlash jadvallari.
+   Shaxsiy o'rganish ustiga qo'shiladi: global ma'lumot bozor turiga ~400 natija og'irligida, shaxsiy natijalar esa to'liq og'irlikda. */
+let BRAIN=null;const MRG=new Map();
+function setBrain(b,src){if(!b||!b.sports||b.v!==1)return false;if(BRAIN&&Date.parse(BRAIN.built)>=Date.parse(b.built))return false;BRAIN=Object.assign({src},b);LVER++;MRG.clear();return true}
+try{setBrain(window.AI_BRAIN,"ilova ichida")}catch(e){}
+try{const c=JSON.parse(localStorage.getItem("fpBrain")||"null");if(c)setBrain(c.b,"server")}catch(e){}
+const BRAIN_URL="https://github.com/Temurbek052222/prognoz/releases/download/ai-brain/brain.json";
+async function refreshBrain(force){try{const c=JSON.parse(localStorage.getItem("fpBrain")||"null");if(!force&&c&&Date.now()-c.t<12*36e5)return false}catch(e){}
+  try{cache.delete(BRAIN_URL);const b=await getJSON(BRAIN_URL);if(b&&b.sports){try{localStorage.setItem("fpBrain",JSON.stringify({t:Date.now(),b}))}catch(e){}const ch=setBrain(b,"server");if(ch){renderAll()}return ch}}catch(e){}return false}
+/* shaxsiy + global bo'laklar; w — global ulush (bukmeker koeffitsienti bor o'yinda yarmi) */
+function mergedBins(sk,cat,w){const key=sk+"|"+cat+"|"+w+"|"+LVER;if(MRG.has(key))return MRG.get(key);
+  const P=LRN.cal[sk+"|"+cat]||[],G=BRAIN?.sports?.[sk]?.cal?.[cat];let out=null;
+  if(P.length||G){let NG=0;if(G)G.forEach(b=>NG+=b[0]);const sc=G?w*Math.min(1,400/Math.max(1,NG)):0;out=[];
+    for(let i=0;i<16;i++){const p=P[i]||[0,0,0],g=G?.[i]||[0,0,0];out[i]=[p[0]+sc*g[0],p[1]+sc*g[1],p[2]+sc*g[2]]}}
+  if(MRG.size>400)MRG.clear();MRG.set(key,out);return out}
+function catStat(sk,cat,w){const B=mergedBins(sk,cat,w??1);if(!B)return null;let n=0,sy=0,sp=0;B.forEach(b=>{if(!b)return;n+=b[0];sy+=b[1];sp+=b[2]});return {n,sy,sp}}
 /* kalibrlangan ehtimol: bo'lak (bin) va butun bozor turi bo'yicha xato, kam ma'lumotda nolga yaqin */
-function calP(sk,cat,p){const B=LRN.cal[sk+"|"+cat];if(!B)return p;const C=catStat(sk,cat);const cc=(C.sy-C.sp)/(C.n+40);
+function calP(sk,cat,p,w){w=w??1;const B=mergedBins(sk,cat,w);if(!B)return p;const C=catStat(sk,cat,w);const cc=(C.sy-C.sp)/(C.n+40);
   const i=BIN(p);let n=0,d=0;[[i-1,0.5],[i,1],[i+1,0.5]].forEach(([k,w])=>{const b=B[k];if(b){n+=w*b[0];d+=w*(b[1]-b[2])}});
   const corr=(d+15*cc)/(n+15);return clamp(p+corr,0.02,0.985)}
 /* tajribaga qarab bozor turiga ishonch: 300 ta natijadan keyin model chegirmasi deyarli olib tashlanadi (agar kalibrlash yaxshi bo'lsa) */
@@ -2402,17 +2530,19 @@ function learnedTrust(sk,cat){const C=catStat(sk,cat);if(!C||C.n<30)return 0;ret
 /* aralashtirish og'irligi: model va bukmeker */
 function LW(sk,w0){const L=LRN.mk[sk];if(!L||L.length<25)return w0;const ll=w=>L.reduce((s,[pm,pk,y])=>{const p=clamp(w*pm+(1-w)*pk,0.02,0.98);return s-(y?Math.log(p):Math.log(1-p))},0);
   let bw=w0,be=1e9;for(let w=0;w<=1.0001;w+=0.05){const e=ll(w);if(e<be){be=e;bw=w}}const n=L.length;return r2(clamp((n*bw+60*w0)/(n+60),0.15,0.85))}
-function biasOf(sk){const b=LRN.bias[sk];if(!b||b.n<8)return null;const k=sk==="nba"?25:30;return {t:b.st/(b.n+k),m:b.sm/(b.n+k),n:Math.round(b.n)}}
+function biasOf(sk){const p=LRN.bias[sk]||{n:0,st:0,sm:0},g=BRAIN?.sports?.[sk]?.bias;let n=p.n,st=p.st,sm=p.sm,gn=0;
+  if(g&&g.n>50){gn=40;n+=gn;st+=g.st*gn/g.n;sm+=g.sm*gn/g.n}
+  if(n<8)return null;const k=sk==="nba"?25:30;return {t:st/(n+k),m:sm/(n+k),n:Math.round(p.n),g:gn>0}}
 function biasPois(sk,lh,la){const b=biasOf(sk);if(!b)return {used:false};const T=lh+la,f=clamp((T+b.t)/T,0.85,1.15),dm=clamp(b.m,-0.25,0.25);
   if(Math.abs(f-1)<0.01&&Math.abs(dm)<0.02)return {used:false};
-  return {used:true,lh:clamp(lh*f+dm/2,0.15,5.5),la:clamp(la*f-dm/2,0.1,5),txt:`o'rganilgan tuzatish (jami ${sgn(r2(b.t))}, farq ${sgn(r2(b.m))}; ${b.n} o'yin)`}}
+  return {used:true,lh:clamp(lh*f+dm/2,0.15,5.5),la:clamp(la*f-dm/2,0.1,5),txt:`o'rganilgan tuzatish (jami ${sgn(r2(b.t))}, farq ${sgn(r2(b.m))}; ${b.g?"server"+(b.n?" + "+b.n+" o'yin":""):b.n+" o'yin"})`}}
 function biasLin(sk){const b=biasOf(sk);if(!b)return {used:false};const t=clamp(b.t,-8,8),m=clamp(b.m,-3,3);if(Math.abs(t)<0.3&&Math.abs(m)<0.2)return {used:false};
-  return {used:true,t,m,txt:`o'rganilgan tuzatish (jami ${sgn(r2(t))}, farq ${sgn(r2(m))} ochko; ${b.n} o'yin)`}}
+  return {used:true,t,m,txt:`o'rganilgan tuzatish (jami ${sgn(r2(t))}, farq ${sgn(r2(m))} ochko; ${b.g?"server"+(b.n?" + "+b.n+" o'yin":""):b.n+" o'yin"})`}}
 function p1Pois(a,b){const A=poisPMF(a,10),B=poisPMF(b,10);let p=0;for(let i=1;i<=10;i++)for(let j=0;j<i;j++)p+=A[i]*B[j];return p}
 /* kalibrlangan bozorlar (kupon va tavsiyalar shulardan tanlanadi) */
 const CALM=new WeakMap();
-function buildMarkets(r){const c=CALM.get(r);if(c&&c.v===LVER)return c.list;const sk=skOf(r);
-  const list=buildRaw(r).map(m=>{const pc=calP(sk,m.cat,m.eff);if(Math.abs(pc-m.eff)<1e-4)return m;const t=m.pw+m.pl,x=Object.assign({},m,{raw:m.eff,eff:pc,pw:pc*t,pl:(1-pc)*t});if(x.odds)x.ev=x.pw*(x.odds-1)-x.pl;return x});
+function buildMarkets(r){const c=CALM.get(r);if(c&&c.v===LVER)return c.list;const sk=skOf(r),w=r.odds?0.5:1;
+  const list=buildRaw(r).map(m=>{const pc=calP(sk,m.cat,m.eff,w);if(Math.abs(pc-m.eff)<1e-4)return m;const t=m.pw+m.pl,x=Object.assign({},m,{raw:m.eff,eff:pc,pw:pc*t,pl:(1-pc)*t});if(x.odds)x.ev=x.pw*(x.odds-1)-x.pl;return x});
   CALM.set(r,{v:LVER,list});return list}
 /* tahlildan keyin bashoratlarni yozib qo'yish */
 function learnLog(r,auto){if(!r||!r.eventId||!r.kickoffISO)return;if(Date.parse(r.kickoffISO)<Date.now()-10*60e3)return;
@@ -2445,7 +2575,7 @@ async function learnSettle(){const now=Date.now(),due=LRN.preds.filter(P=>Date.p
     if(!R){if(now-Date.parse(P.ko)>4*864e5)LRN.preds=LRN.preds.filter(x=>x!==P);continue}
     if(P.hid&&R.hid!==P.hid)R=us?Object.assign({},R,{hs:R.as,as:R.hs,q:R.q.map(x=>[x[1],x[0]])}):Object.assign({},R,{hs:R.as,as:R.hs,hth:R.hta,hta:R.hth,st:Object.fromEntries(Object.entries(R.st).map(([k,v])=>[k,[v[1],v[0]]]))});
     learnFrom(P,R);LRN.preds=LRN.preds.filter(x=>x!==P);n++}
-  if(n){saveLRN();renderAll();if(view==="history")renderHistory()}return n}
+  if(n){saveLRN();renderAll();if(view==="history")renderHistory();if(view==="learn")renderLearn()}return n}
 /* avto-o'rganish: ilova ochiq turganda kuniga bir necha o'yinni o'zi tahlil qilib qo'yadi */
 let autoBusy=false;
 async function autoLearn(){if(autoBusy||!LRN.auto)return;autoBusy=true;
@@ -2465,7 +2595,7 @@ async function autoLearn(){if(autoBusy||!LRN.auto)return;autoBusy=true;
       try{const H=mkTeam(e.league,e.hid,e.hn,e.hs,e.hl),A=mkTeam(e.league,e.aid,e.an,e.as,e.al),ev={id:e.id,date:e.date,league:e.league,hid:e.hid,aid:e.aid};
         const r=isUS(e.league)?await analyseUS(e.league,e.hn,e.an,()=>{},H,A,ev):await analyseMatch(e.hn,e.an,()=>{},H,A,ev);
         if(!r.eventId)r.eventId=e.id;if(!r.kickoffISO)r.kickoffISO=e.date;learnLog(r,true)}catch(err){LRN.seen[e.id]=1}
-      n++;LRN.daily[today]=n;saveLRN();if(view==="history")renderLearn();await new Promise(z=>setTimeout(z,6000))}
+      n++;LRN.daily[today]=n;saveLRN();if(view==="learn")renderLearn();await new Promise(z=>setTimeout(z,6000))}
   }finally{autoBusy=false}}
 /* o'rganish paneli */
 function learnLevel(){const n=LRN.total;const lv=n<1?0:Math.min(10,Math.floor(Math.log2(1+n/40))+1);const next=40*(2**lv-1);return {lv,next,n}}
@@ -2539,8 +2669,9 @@ async function start(){
     const st=$("status");if(st.className.includes("err")||st.className.includes("pulse")){st.className="status";st.textContent=""}renderSlots();if(view==="games")loadFeed(true);checkResults()}).catch(netFail);
 }
 start();
+setTimeout(()=>{refreshBrain(false).catch(()=>{})},8000);
 setTimeout(()=>{autoLearn().catch(()=>{})},20000);setInterval(()=>{learnSettle().then(()=>autoLearn()).catch(()=>{})},20*60e3);
-(()=>{let v="home";try{v=localStorage.getItem("fpView")||"home"}catch(e){}showView(["home","games","analyse","coupon","history","tables"].includes(v)?v:"home")})();
+(()=>{let v="home";try{v=localStorage.getItem("fpView")||"home"}catch(e){}showView(["home","games","analyse","coupon","history","tables","menu","learn","brain","settings"].includes(v)?v:"home")})();
 })();
 </script>
 </body>
