@@ -3,6 +3,13 @@
 Bu repozitoriy @taklifim.uz Instagram sahifasi uchun reels tayyorlaydi va joylaydi.
 Barcha matn, narx va qoidalar uchun manba: **YORIQNOMA.md**. Undagi «Qoidalar — buni qilma» bo'limi majburiy.
 
+## ⚠️ 2026-12-19: ish serverdagi Claude Code'ga topshirildi
+
+Egasi qarori: reels tayyorlash va joylash endi **serverdagi Claude Code** zimmasida. Eski videolar
+«taxtaga o'xshash, animatsiya kam» deb topildi — yangi uslub (Remotion / Three.js + GSAP) quriladi.
+Bulutdagi eski Claude sessiyasining 4 soatlik joylash va kunlik kontent vazifalari **to'xtatilgan**.
+Quyidagi bo'limlar tarix va qoidalar manbai sifatida qoladi; yangi tartibni server Claude shu faylga yozadi.
+
 ## Hozirgi yo'nalish (sahifa egasining ko'rsatmasi)
 
 - Reellar **shablonlar haqida emas**, **Telegram botdan foydalanishni o'rgatadi**: odamni Start'dan **to'lovgacha** olib boradi.
