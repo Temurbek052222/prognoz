@@ -8,8 +8,8 @@ Barcha matn, narx va qoidalar uchun manba: **YORIQNOMA.md**. Undagi «Qoidalar �
 - Reellar **shablonlar haqida emas**, **Telegram botdan foydalanishni o'rgatadi**: odamni Start'dan **to'lovgacha** olib boradi.
 - Til **jaydari, oddiy**, lekin hurmatli («siz»). Ovoz: Azure **Madina** (`uz-UZ-MadinaNeural`). Musiqa: faqat `assets/music/wedding-nasheed.mp3`.
 - Bot suhbati **animatsiya** qilinadi (`templates/chat.html`), haqiqiy Telegram yozuvi emas.
-- Har **4 soatda** bitta yangi reel. Joylashni **GitHub Actions** bajaradi (`.github/workflows/post.yml`, kalitlar repo Secrets'da: `META_TOKEN`, `AZURE_SPEECH_KEY`).
-- **Claude'ning kunlik vazifasi — kontent yozish:** `data/queue.json` da joylanmagan reellar 8 tadan kam qolsa, «Yangi reel qo'shish» bo'yicha yangilarini yozing (kadrlarni tekshirib), tartib raqami bilan navbat oxiriga qo'shing va push qiling. Claude o'zi joylamaydi.
+- Har **4 soatda** bitta yangi reel. **2026-12-19 dan joylashni Claude bajaradi** (egasining ko'rsatmasi): rejalashtirilgan vazifa har 4 soatda «Avtomatik joylash» bo'limi bo'yicha `run-next.js` ni ishga tushiradi. Kalitlar sessiya proksisida. GitHub Actions (`post.yml`) repo Secrets'da kalit bo'lmagani uchun hozir joylay olmaydi; egasi `META_TOKEN`, `AZURE_SPEECH_KEY` ni qo'shsa, Actions ham ishlaydi (`min-gap` ikki marta joylashga yo'l qo'ymaydi).
+- **Claude'ning kunlik vazifasi — kontent yozish:** `data/queue.json` da joylanmagan reellar 8 tadan kam qolsa, «Yangi reel qo'shish» bo'yicha yangilarini yozing (kadrlarni tekshirib), tartib raqami bilan navbat oxiriga qo'shing va push qiling.
 - **Joylash nazorati (egasi ruxsat bergan, 2026-11-30):** har uyg'onishda `data/posted.jsonl` dagi oxirgi postga qarang. U **6 soatdan** eski bo'lsa va navbatda reel bo'lsa, GitHub jadvali o'tkazib yuborgan bo'ladi: workflow'ni ishga tushiring — `gh api -X POST repos/Temurbek052222/prognoz/actions/workflows/post.yml/dispatches -f ref=main` — va hisobotda qisqa ayting. Bir uyg'onishda bir martadan ortiq ishga tushirmang. Joylashni baribir Actions bajaradi.
 - Reellar navbatda **raqam tartibida** turishi kerak (4-qadamdan oldin 5-qadam chiqmasin).
 
